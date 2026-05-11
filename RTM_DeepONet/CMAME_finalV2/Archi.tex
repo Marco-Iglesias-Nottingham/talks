@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{mathtools}
+
+\newcommand{\bfu}{\mathbf u}
+\newcommand{\bfx}{\mathbf x}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\FF}{\mathcal F}
+
+\begin{document}
+
+\section{DeepONet surrogate in branch--trunk form}
+
+Let
+\[
+\bfu_{\mathrm{FM}}
+=
+(\log K,\phi,\mu,P_I,\lambda,\beta,\chi),
+\qquad 
+\mathbf z=(\bfx,t)\in D\times[0,T].
+\]
+The DeepONet surrogate approximates the forward operator
+\[
+\FF[\bfu_{\mathrm{FM}}](\bfx,t)
+=
+\begin{bmatrix}
+p[\bfu_{\mathrm{FM}}](\bfx,t)\\
+f[\bfu_{\mathrm{FM}}](\bfx,t)
+\end{bmatrix}
+\]
+by a neural operator
+\[
+\FF_s[\bfu_{\mathrm{FM}};\theta](\bfx,t)
+=
+\begin{bmatrix}
+p_s[\bfu_{\mathrm{FM}}](\bfx,t)\\
+f_s[\bfu_{\mathrm{FM}}](\bfx,t)
+\end{bmatrix}.
+\]
+
+\subsection{Branch network}
+
+The branch network encodes the input parameters into a global latent vector. Since the input contains both field-valued and scalar components, we write
+\begin{equation}
+\mathbf g
+=
+\mathcal{B}[\bfu_{\mathrm{FM}};\theta_{\mathrm{branch}}]
+=
+\mathcal{B}_{\mathrm{fields}}[\log K,\phi;\theta_{\mathrm{fields}}]
+\odot
+\mathcal{B}_{\mathrm{scalars}}[\mu,P_I,\lambda,\beta,\chi;\theta_{\mathrm{scalars}}],
+\label{eq:branch_deeponet}
+\end{equation}
+where
+\[
+\mathcal{B}_{\mathrm{fields}}[\log K,\phi;\theta_{\mathrm{fields}}]
+\in \RR^{N_{\mathrm{out}}},
+\qquad
+\mathcal{B}_{\mathrm{scalars}}[\mu,P_I,\lambda,\beta,\chi;\theta_{\mathrm{scalars}}]
+\in \RR^{N_{\mathrm{out}}},
+\]
+and $\odot$ denotes component-wise multiplication. Therefore,
+\[
+\mathbf g\in\RR^{N_{\mathrm{out}}}.
+\]
+
+\subsection{Trunk network}
+
+The trunk network takes the space--time query point
+\[
+\mathbf z=(\bfx,t)\in\RR^3
+\]
+and first maps it into a Fourier feature space:
+\begin{equation}
+\gamma(\mathbf z)
+=
+\left[
+\sin(2\pi 2^k \mathbf z),
+\cos(2\pi 2^k \mathbf z)
+\right]_{k=0}^{N_{\mathrm{freq}}-1}.
+\label{eq:fourier_embedding}
+\end{equation}
+Thus,
+\[
+\gamma(\mathbf z)\in\RR^{6N_{\mathrm{freq}}},
+\]
+and the augmented trunk input is
+\begin{equation}
+\widetilde{\mathbf z}
+=
+[\mathbf z,\gamma(\mathbf z)]
+\in\RR^{3+6N_{\mathrm{freq}}}.
+\label{eq:augmented_trunk_input}
+\end{equation}
+
+The encoder layer of the trunk network is
+\begin{equation}
+\mathbf h_{\mathrm{pre}}^{(0)}
+=
+W^{(\mathrm{enc})}\widetilde{\mathbf z}
++
+\mathbf b^{(\mathrm{enc})}.
+\label{eq:trunk_encoder}
+\end{equation}
+
+For each trunk layer $\ell=0,\ldots,N_\ell-1$, the branch output $\mathbf g$ defines a layer-wise affine gate
+\begin{equation}
+\widetilde{\mathbf g}^{(\ell)}
+=
+\mathbf a^{(\ell)}
+\odot
+\mathbf g
++
+\mathbf b_g^{(\ell)}.
+\label{eq:affine_gate}
+\end{equation}
+The hidden representation is then updated by
+\begin{equation}
+\mathbf h^{(\ell)}
+=
+\sigma
+\left(
+\mathbf h_{\mathrm{pre}}^{(\ell)}
+\odot
+\widetilde{\mathbf g}^{(\ell)}
+\right),
+\qquad
+\sigma=\mathrm{GELU}.
+\label{eq:gated_trunk_layer}
+\end{equation}
+For all layers except the final one, the next pre-activation is computed as
+\begin{equation}
+\mathbf h_{\mathrm{pre}}^{(\ell+1)}
+=
+W^{(\ell)}\mathbf h^{(\ell)}
++
+\mathbf b^{(\ell)},
+\qquad
+\ell=0,\ldots,N_\ell-2.
+\label{eq:trunk_propagation}
+\end{equation}
+
+\subsection{Pressure and filling-factor heads}
+
+The final hidden representation is split into two channel groups:
+\begin{equation}
+\mathbf h^{(N_\ell-1)}
+=
+\left[
+\mathbf h_p,
+\mathbf h_f
+\right],
+\label{eq:channel_split}
+\end{equation}
+where
+\[
+\mathbf h_p\in\RR^{N_{\mathrm{out}}^p},
+\qquad
+\mathbf h_f\in\RR^{N_{\mathrm{out}}^f},
+\qquad
+N_{\mathrm{out}}
+=
+N_{\mathrm{out}}^p
++
+N_{\mathrm{out}}^f.
+\]
+
+The pressure and filling-factor outputs are then defined by
+\begin{equation}
+p_{\mathrm{out}}[\bfu_{\mathrm{FM}}](\bfx,t)
+=
+\mathbf w_p^\top \mathbf h_p
++
+b_p,
+\label{eq:pressure_head}
+\end{equation}
+and
+\begin{equation}
+f_{\mathrm{out}}[\bfu_{\mathrm{FM}}](\bfx,t)
+=
+S
+\left(
+\mathbf w_f^\top \mathbf h_f
++
+b_f
+\right),
+\label{eq:filling_head}
+\end{equation}
+where
+\[
+S(r)=\frac{1}{1+\exp(-r)}
+\]
+is the logistic sigmoid function.
+
+\subsection{Final surrogate}
+
+The DeepONet surrogate is finally defined as
+\begin{equation}
+\mathcal{F}_s[\bfu_{\mathrm{FM}};\theta](\bfx,t)
+=
+\begin{bmatrix}
+p_s[\bfu_{\mathrm{FM}}](\bfx,t)\\[0.3em]
+f_s[\bfu_{\mathrm{FM}}](\bfx,t)
+\end{bmatrix}
+=
+\begin{bmatrix}
+p_{\mathrm{out}}[\bfu_{\mathrm{FM}}](\bfx,t)
+\mathbb{I}_{\{f_{\mathrm{out}}[\bfu_{\mathrm{FM}}](\bfx,t)>\delta\}}\\[0.3em]
+f_{\mathrm{out}}[\bfu_{\mathrm{FM}}](\bfx,t)
+\end{bmatrix}.
+\label{eq:deeponet_surrogate_branch_trunk}
+\end{equation}
+
+Here $\delta\in(0,1)$ is a threshold used to mask the pressure prediction outside the predicted saturated region. In the numerical experiments, one may take $\delta=0.9$.
+
+\subsection{Trainable parameters}
+
+The full set of trainable parameters is
+\begin{equation}
+\theta
+=
+\theta_{\mathrm{branch}}
+\cup
+\theta_{\mathrm{trunk}},
+\end{equation}
+where
+\begin{equation}
+\theta_{\mathrm{branch}}
+=
+\theta_{\mathrm{fields}}
+\cup
+\theta_{\mathrm{scalars}},
+\end{equation}
+and
+\begin{equation}
+\theta_{\mathrm{trunk}}
+=
+\left\{
+W^{(\mathrm{enc})},
+\mathbf b^{(\mathrm{enc})},
+\{W^{(\ell)},\mathbf b^{(\ell)}\}_{\ell=0}^{N_\ell-2},
+\{\mathbf a^{(\ell)},\mathbf b_g^{(\ell)}\}_{\ell=0}^{N_\ell-1},
+\mathbf w_p,b_p,
+\mathbf w_f,b_f
+\right\}.
+\end{equation}
+
+\subsection{Training loss}
+
+For a training set
+\[
+\mathcal T
+=
+\left\{
+\left(
+\bfu_{\mathrm{FM}}^{(j)},
+p^{(j)},
+f^{(j)}
+\right)
+\right\}_{j=1}^{N_{\mathrm{train}}},
+\]
+the empirical training loss is
+\begin{equation}
+\mathcal L_{\mathrm{train}}(\theta)
+=
+\frac{1}{N_{\mathrm{train}}}
+\sum_{j=1}^{N_{\mathrm{train}}}
+\left[
+\kappa
+\left\|
+f^{(j)}
+-
+f_{\mathrm{out}}^{(j)}
+\right\|_{L^2(D\times[0,T])}^2
++
+\left\|
+p^{(j)}
+-
+p_{\mathrm{out}}^{(j)}
+\right\|_{L^2(D\times[0,T])}^2
+\right],
+\label{eq:empirical_training_loss}
+\end{equation}
+where
+\[
+p_{\mathrm{out}}^{(j)}
+=
+p_{\mathrm{out}}[\bfu_{\mathrm{FM}}^{(j)}],
+\qquad
+f_{\mathrm{out}}^{(j)}
+=
+f_{\mathrm{out}}[\bfu_{\mathrm{FM}}^{(j)}].
+\]
+
+
+
+In the standard DeepONet interpretation, the branch network provides
+input-dependent coefficients, while the trunk network provides a set of
+data-driven basis functions. Formally, for a scalar output one may write
+\begin{equation}
+\mathcal{G}_s[\bfu](\mathbf z)
+=
+\sum_{r=1}^{R}
+b_r(\bfu)\,\tau_r(\mathbf z),
+\qquad
+\mathbf z=(\bfx,t),
+\label{eq:standard_deeponet}
+\end{equation}
+where $\{b_r(\bfu)\}_{r=1}^R$ are the branch outputs and
+$\{\tau_r(\mathbf z)\}_{r=1}^R$ are the trunk outputs. Thus, DeepONet may
+be viewed as learning a set of nonlinear basis functions
+$\tau_r$ over the output domain, together with input-dependent expansion
+coefficients $b_r$.
+
+
+For the present surrogate, which predicts both pressure and filling factor,
+this representation may be written as
+\begin{equation}
+p_s[\bfu_{\mathrm{FM}}](\bfx,t)
+=
+\sum_{r=1}^{R_p}
+b_r^p(\bfu_{\mathrm{FM}})
+\,\tau_r^p(\bfx,t),
+\qquad
+f_s[\bfu_{\mathrm{FM}}](\bfx,t)
+=
+S\left(
+\sum_{r=1}^{R_f}
+b_r^f(\bfu_{\mathrm{FM}})
+\,\tau_r^f(\bfx,t)
+\right),
+\label{eq:deeponet_basis_pressure_filling}
+\end{equation}
+where $S$ denotes the logistic sigmoid.
+
+
+
+The architecture used here generalises the classical representation
+\eqref{eq:standard_deeponet}. Rather than combining branch and trunk only
+through a final inner product, the branch output is used to modulate the
+hidden layers of the trunk network. Consequently, the resulting basis
+functions are no longer purely functions of the query coordinate
+$\mathbf z$ alone; instead, they become input-conditioned basis functions.
+This gives the representation
+\begin{equation}
+p_{\mathrm{out}}[\bfu_{\mathrm{FM}}](\bfx,t)
+=
+\sum_{r=1}^{R_p}
+c_r^p(\bfu_{\mathrm{FM}})
+\,
+\tau_r^p(\bfx,t;\bfu_{\mathrm{FM}}),
+\label{eq:conditioned_pressure_basis}
+\end{equation}
+and
+\begin{equation}
+f_{\mathrm{out}}[\bfu_{\mathrm{FM}}](\bfx,t)
+=
+S\left(
+\sum_{r=1}^{R_f}
+c_r^f(\bfu_{\mathrm{FM}})
+\,
+\tau_r^f(\bfx,t;\bfu_{\mathrm{FM}})
+\right).
+\label{eq:conditioned_filling_basis}
+\end{equation}
+Here, $c_r^p$ and $c_r^f$ are input-dependent coefficients, while
+$\tau_r^p$ and $\tau_r^f$ are input-conditioned coordinate features induced
+by the gated trunk network.
+
+
+
+\end{document}

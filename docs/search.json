@@ -1,0 +1,135 @@
+[
+  {
+    "objectID": "RTM_DeepOnet/index.html#research-collaboration-and-background",
+    "href": "RTM_DeepOnet/index.html#research-collaboration-and-background",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Research Collaboration and Background",
+    "text": "Research Collaboration and Background\n\nThe TeamMain reference for todayPrevious related work\n\n\nSchool of Mathematical Sciences\\(^*\\) & Composites Group (Engineering\\(^{\\dagger}\\))\n\n\n\n\n\n\n\n👥 Collaborators\n\n\nMichael Causon\\(^{*}\\), Michael Tretyakov\\(^*\\), Andreas Endruweit\\(^{\\dagger}\\), Mikhail Matveev\\(^{\\dagger}\\)\n\n\n\n\n\n\n\n\n\n\n\n\n\nSchool of Mathematical Sciences\n\n\n\n\n\n\n\n\n\n\nAdvanced Manufacturing\n\n\n\n\n\n[Iglesias et al., 2026]\n\n\n\n[Causon et al., 2024; Matveev et al., 2021]"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#app-rtm",
+    "href": "RTM_DeepOnet/index.html#app-rtm",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Resin Transfer Moulding (RTM)",
+    "text": "Resin Transfer Moulding (RTM)\n\nContextProcessDefects\n\n\n\n\nManufacturing composite materials\nUses of composite materials: Aerospace, automotive and marine industries.\nBenefits: High-performance, lightweight, flexibility to accommodate complex designs\nManufacturing Involves: A robotic system lays down fibre tapes into a tool."
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#inverse-problem-in-rtm",
+    "href": "RTM_DeepOnet/index.html#inverse-problem-in-rtm",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Inverse Problem in RTM",
+    "text": "Inverse Problem in RTM\n\nOverviewResin Injection ModelGoal 1Goal 2\n\n\nObjective: Infer physical properties of the reinforcement given pressure measurements during resin injection.\nApplication: Active control and Non-destructive Evaluation (NDE)\n\n\n\n  \n    \n  \n\n\n\n\n\n\n\n\n\n\n\n\n\n\nForward Problem:\n\n\nFind \\((\\style{color:blue}{p,\\Upsilon})\\) given \\(\\style{color:#d1002d}{u}=\\style{color:#d1002d}{(K,\\phi\\,\\mu,p_{I})}\\).\nDarcy flow: \\[\n- \\nabla \\cdot \\Big[ \\frac{ \\style{color:#d1002d}{K(\\mathbf x)}}{\\style{color:#d1002d}{\\mu}} \\nabla \\style{color:blue}{p(\\mathbf x,t)} \\Big] = 0,\\quad \\textrm{in}~ \\Omega(t) \\nonumber\n\\]\nMoving front: \\(x\\in \\Upsilon(t)\\):\n\\[\n\\frac{d \\style{color:blue}{\\Upsilon(t)}}{dt}=  -  \\frac{\\style{color:#d1002d}{K(\\mathbf x)}}{\\style{color:#d1002d}{\\phi(\\mathbf x)} \\style{color:#d1002d}{\\mu}} \\nabla \\style{color:blue}{p(\\mathbf x,t)} \\cdot \\mathbf{n}(\\mathbf x,t) \\nonumber\n\\]\n\n\n\n\n\n\nNote that \\(\\style{color:blue}{\\Upsilon(t)}\\) defines \\(\\style{color:blue}{\\Omega(t)}\\). In practice (e.g. CVFEM):\n\\[\n\\style{color:blue}{\\Omega(t)} = \\{\\mathbf x\\in D \\mid \\style{color:blue}{f(\\mathbf x,t)} = 1\\}.\n\\]\n\n\n\n\n\n\nForward operator\n\n\nPhysical parameters \\(\\style{color:#d1002d}{\\mathbf u_{\\textrm{FM}}:=(K,\\phi,\\mu,p_I)}\\):\n\\[\\mathcal{F}(\\style{color:#d1002d}{\\mathbf u_{\\textrm{FM}}})=(\\style{color:blue}{p,f})\\]\n\n\n\n\n\n\n\n\n\nInverse Problem\n\n\nFind \\(\\style{color:#d1002d}{(K(\\mathbf x),\\phi(\\mathbf x),\\mu,p_I})\\) given measurements of \\(\\style{color:blue}{p(\\mathbf x_{1},t_{1}),\\dots,p(\\mathbf x_{M},t_{M})}\\).\n\n\n\n\n\nCharacterisation of material properties (with uncertainty)\n\n\n\nCalibrated Model (for active control)\nNeeds deep learning surrogate [Iglesias et al., 2026]"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#parameterisations-of-phimathbf-x-and-kmathbf-x",
+    "href": "RTM_DeepOnet/index.html#parameterisations-of-phimathbf-x-and-kmathbf-x",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Parameterisations of \\(\\phi(\\mathbf x)\\) and \\(K(\\mathbf x)\\)",
+    "text": "Parameterisations of \\(\\phi(\\mathbf x)\\) and \\(K(\\mathbf x)\\)\n\nOverviewRace trackingCentral anomalies\n\n\nConsider two types of defects/anomalies:\n\nRace-tracking regions (very high perm/poro) at the top and bottom boundaries.\nCentral anomalies parameterised via level-set function\n\n\nParameterisation of \\(\\log K(\\mathbf x)\\)\n\\[\n\\begin{align}\\label{eq:param1}\n\\log K(\\mathbf x) &=\n\\log K_{\\mathrm{nom}}\\,\\mathbb{I}_{\\mathcal{C}_{\\mathrm{nom}}}(\\mathbf x)\n+ \\log K_{\\mathrm{def}}(\\mathbf x)\\,\\mathbb{I}_{\\mathcal{C}_{\\mathrm{def}}}(\\mathbf x)\\\\\n&+ \\log K_{B}(\\mathbf x)\\,\\mathbb{I}_{\\mathcal{RT}_{B}}(\\mathbf x)+ \\log K_{T}(\\mathbf x)\\,\\mathbb{I}_{\\mathcal{RT}_{T}}(\\mathbf x),\n\\end{align}\n\\] \\(\\mathbb{I}_{A}\\): indicator of a set \\(A\\).\nDefine \\[\nQ:= \\Big(\\overbrace{\\log K_{T},\\log K_{B},\\log K_{\\text{def}},K_{\\text{nom}}}^{perm},\\overbrace{\\phi_{T},\\phi_{B},\\phi_{\\text{nom}},\\phi_{\\text{def}}}^{poro},\\overbrace{L,\\xi_{T},\\xi_{B}}^{geometry}\\Big)  \n\\]\nParameterisation:\n\\[\n\\mathbf u=  \\big(Q,\\mu,\\,p_{I}\\big)\\xrightarrow{\\;\\;\\mathcal{P}\\;\\;}  \\mathbf u_{\\mathrm{FM}}:\n= \\big(\\log K,\\, \\phi,\\, \\mu,\\, p_I)\n\\]\n\n\nRace tracking: one-dimensional random fields \\(\\xi_T(x)\\) and \\(\\xi_B(x)\\), defining the regions \\[\n\\begin{align}\n\\mathcal{RT}_{T}=&\\big\\{\\mathbf x=(x,y)\\in D~~\\vert ~~y&gt;D_{y}-\\xi_{T}(x)  \\big\\},\\\\\n\\mathcal{RT}_{B}=&\\big\\{\\mathbf x=(x,y)\\in D~~\\vert ~~y&lt;\\xi_{B}(x)  \\big\\}.\n\\end{align}\n\\]\n\n\nFor central regions: introduce level-set function \\(L(x,y)\\) that defines those unknown regions:\n\n\\[\n\\mathcal{C}_{\\text{nom}}=\\Big\\{\\mathbf x\\in D~~\\vert ~~L(\\mathbf x)\\leq L_{*}  \\Big\\}\\setminus\\big(\\mathcal{RT}_{T}\\cup \\mathcal{RT}_{B}\\big).\n\\]"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#reparameterised-inverse-problem",
+    "href": "RTM_DeepOnet/index.html#reparameterised-inverse-problem",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Reparameterised Inverse Problem",
+    "text": "Reparameterised Inverse Problem\n\n\n\n\n\n\nForward operator\n\n\nPhysical parameters \\(\\style{color:#d1002d}{\\mathbf u_{\\textrm{FM}}:=(K,\\phi,\\mu,p_I)}\\):\n\\[\\mathcal{F}(\\style{color:#d1002d}{\\mathbf u_{\\textrm{FM}}})=(\\style{color:blue}{p,f})\\]\n\n\n\nParameterisation:\n\\[\n\\mathcal{P}(\\mathbf u) =   \\mathbf u_{\\mathrm{FM}}:= \\big(\\log K,\\, \\phi,\\, \\mu,\\, p_I)\n\\]\n\n\n\n\n\n\n\n\nOriginal Inverse Problem\n\n\nFind \\(\\style{color:#d1002d}{\\big(\\log K,\\, \\phi,\\, \\mu,\\, p_I)}\\) given measurements of \\(\\style{color:blue}{p(\\mathbf x_{1},t_{1}),\\dots,p(\\mathbf x_{M},t_{M})}\\).\n\n\n\n\n\n\n\n\n\n\nParameterised Inverse Problem\n\n\nFind \\(\\style{color:#d1002d}{u}\\) given measurements of \\(\\style{color:blue}{p(\\mathbf x_{1},t_{1}),\\dots,p(\\mathbf x_{M},t_{M})}\\).\n\n\n\n\nObservational Model\n\\[\n\\begin{align}\\label{eq:param9}\n\\mathcal{O}[p,f]= \\Big\\{ p(\\mathbf x_m,t_m)\\Big\\}_{m=1}^{M},\n\\end{align}\n\\] Parameter-to-measurements map \\[\n\\begin{align}\\label{eq:param10}\n\\mathcal{G}[\\mathbf u] := (\\mathcal{O}\\circ \\mathcal{F}\\circ \\mathcal{P})[\\mathbf u].\n\\end{align}\n\\]"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#bayesian-approach",
+    "href": "RTM_DeepOnet/index.html#bayesian-approach",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Bayesian Approach",
+    "text": "Bayesian Approach\n\nFrameworkEnsemble Kalman Inversion (EKI)UQ measures\n\n\n\n\nObservational Model\n\nObservations/measurements are modelled as \\[\n  \\begin{align}\\label{eq:inverse_problem}\n  \\mathbf{d} = \\mathcal{G}[\\mathbf u] + \\boldsymbol \\eta,\n  \\end{align}\n  \\] where \\(\\boldsymbol \\eta\\sim \\mathcal{N}(0,\\boldsymbol \\Gamma)\\) represents noise.\n\n\n\nPrior\n\n\nA prior probability measure \\(\\mathbb{P}(\\mathbf u)\\) is placed on \\(\\mathbf u\\), with independent components.\nThe spatial fields defining defect geometry and variable regional properties (i.e. \\(\\log K_{T},\\,\\log K_{B},\\,\\log K_{\\text{def}},\\,L,\\,\\xi_{T},\\,\\xi_{B}\\)) are assigned Matérn priors.\nIn physical space \\(\\mathbf u_{\\mathrm{FM}}^{(j)} = \\mathcal{P}[\\mathbf u^{(j)}]= \\big(\\log K^{(j)},\\, \\phi^{(j)},\\, \\mu^{(j)},\\, p_{I}^{(j)}\\big)\\)\n\n\n\n\n\nPosterior\n\nBayes Theorem:\n\\[\n\\begin{align}\\label{eq:pos}\n\\mathbb{P}(\\mathbf u|\\mathbf{d}^{\\dagger})\n\\propto \\mathbb{P}(\\mathbf u)\\exp\\!\\Big(-\\tfrac{1}{2}\\|\\boldsymbol \\Gamma^{-1/2}(\\mathbf{d}^{\\dagger}-\\mathcal{G}[\\mathbf u])\\|^2\\Big),\n\\end{align}\n\\]\n\nPosterior cannot be expressed in closed form: Sampling is required.\n\ne.g. Markov Chain Monte Carlo\nor Gaussian approximations, e.g. Variational Inference, Ensembla Kalman Inversion\n\n\n\n\n\n\\[\n\\mathbb{P}(\\mathbf u|\\mathbf{d}^{\\dagger})\n\\propto \\mathbb{P}(\\mathbf u)\\exp\\!\\Big(-\\tfrac{1}{2}\\|\\boldsymbol \\Gamma^{-1/2}(\\mathbf{d}^{\\dagger}-\\mathcal{G}[\\mathbf u])\\|^2\\Big),\n\\]\nMain idea: Construct particle/sample approximations of internediate measures\n\\[\\mathbb{P}(\\style{color:#d1002d}{u})=\\mathbb{P}_{0}(\\style{color:#d1002d}{u})\\mapsto \\mathbb{P}_{1}(\\style{color:#d1002d}{u})\\mapsto\\dots \\mathbb{P}_{N}(\\style{color:#d1002d}{u})=\\mathbb{P}(\\style{color:#d1002d}{u}\\vert \\style{color:blue}{d^{\\dagger}})\\]\n\n\n\n\n\n\nEKI Algorithm\n\n\nStart with samples from the prior: \\(\\{u^{(j)}\\}_{j=1}^{J}\\), \\(u^{(j)}\\sim \\mathbb{P}(u)\\)\nFor \\(n=0,\\dots, N\\):\n\nCompute \\(\\mathcal{F}^{(j)}:=\\mathcal{F}(u^{(j)})\\)\nCompute \\[\n\\displaystyle\\mathcal{C}^{\\mathcal{F}\\mathcal{F}} = \\frac{1}{J-1}\\sum_{j=1}^J\\big(\\mathcal{F}^{(j)}- \\bar{\\mathcal{F}}\\big)\\otimes\\big(\\mathcal{F}^{(j)}-\\bar{\\mathcal{F}}\\big)\\qquad\n\\displaystyle\\mathcal{C}^{u\\mathcal{F}} = \\frac{1}{J-1}\\sum_{j=1}^J\\big(u^{(j)} - \\bar{u}\\big)\\otimes\\big(\\mathcal{F}^{(j)}-\\bar{\\mathcal{F}}\\big)\n\\]\nwhere \\(\\displaystyle\\bar{\\mathcal{F}} = \\frac{1}{J}\\sum_{j=1}^J \\mathcal{F}^{(j)}\\) and \\(\\displaystyle \\bar{u} = \\frac{1}{J}\\sum_{j=1}^J u^{(j)}\\);\nUpdate each particles, at eah iteration:\n\n\\[\nu^{(j)}\\leftarrow u^{(j)}+C^{u\\mathcal{F}}(C^{\\mathcal{F}\\mathcal{F}} +\\alpha_{n}\\Gamma  )^{-1}(d^{\\dagger}+\\sqrt{\\alpha_n}\\xi-\\mathcal{F}(u^{(j)}))\\] where \\(\\xi\\sim N(0,\\Gamma)\\) and \\(\\alpha_{n}\\) is a regularisation/tempering parameter.\n\n\n\n\nEKI is derivative/Jacobian free.\nEKI is a heuristic approximate method\n\nin general it does not provide samples of the exact posterior.\n\n\nFor more details please see [Iglesias and Yang, 2021]\n\n\nPosterior Ensemble: \\[\n\\mathbf u_{\\mathrm{FM}}^{(j)} = \\mathcal{P}[\\mathbf u^{(j)}]\n= \\big(\\log K^{(j)},\\, \\phi^{(j)},\\, \\mu^{(j)},\\, p_{I}^{(j)}\\big),\n\\] QoI: \\[\n\\begin{align}\n\\overline{\\log K}(\\mathbf x) &= \\frac{1}{J}\\sum_{j=1}^{J} \\log K^{(j)}(\\mathbf x),\n\\qquad\n\\overline{\\phi}(\\mathbf x) = \\frac{1}{J}\\sum_{j=1}^{J} \\phi^{(j)}(\\mathbf x),\n\\end{align}\n\\]\nFor each ensemble member, the fields \\((\\xi_T^{(j)},\\xi_B^{(j)},L^{(j)})\\) determine race-tracking and central defect sets.\n\\[\n\\begin{align}\n\\mathbb{P}_{\\mathrm{def}}(\\mathbf x) &\\approx \\frac{1}{J}\\sum_{j=1}^{J} \\mathbb{I}_{\\mathcal{C}_{\\mathrm{def}}^{(j)}}(\\mathbf x),\n\\qquad\n\\mathbb{P}_{\\mathrm{RT}}(\\mathbf x) \\approx \\frac{1}{J}\\sum_{j=1}^{J} \\mathbb{I}_{\\mathcal{RT}_{T}^{(j)}\\cup \\mathcal{RT}_{B}^{(j)}}(\\mathbf x).\n\\end{align}\n\\] Posterior uncertainty can also be propagated to the data space:\n\\[\n\\begin{align}\n\\mathbf d^{(j)} = \\mathcal{G}[\\mathbf u^{(j)}] + \\boldsymbol \\eta^{(j)},\n\\qquad \\boldsymbol \\eta^{(j)}\\sim \\mathcal{N}(0,\\boldsymbol \\Gamma),\n\\end{align}\n\\]"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#full-modelbenchmark",
+    "href": "RTM_DeepOnet/index.html#full-modelbenchmark",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Full-ModelBenchmark",
+    "text": "Full-ModelBenchmark\n\nSynthetic set-upNumerical Results:Performance\n\n\nWe specify ``true’’ parameters\n\n\n\n\n\n\n\n\n\n \n\n\n\n\nEKI performance versus ensemble size J for two sensor layouts.\n\n\n\n\n\n\nM = 100 sensors\n\n\nM = 23 sensors\n\n\n\n\nJ\n\n\nTime (min)\n\n\nNiter\n\n\n# 𝒢 evals\n\n\nTime (min)\n\n\nNiter\n\n\n# 𝒢 evals\n\n\n\n\n\n\n500\n\n\n12.99\n\n\n9\n\n\n4500\n\n\n18.48\n\n\n13\n\n\n6500\n\n\n\n\n1000\n\n\n30.11\n\n\n11\n\n\n11000\n\n\n43.52\n\n\n16\n\n\n16000\n\n\n\n\n5000\n\n\n160.24\n\n\n12\n\n\n60000\n\n\n212.96\n\n\n16\n\n\n80000"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#emulator-of-the-forward-map-deeponet",
+    "href": "RTM_DeepOnet/index.html#emulator-of-the-forward-map-deeponet",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Emulator of the Forward Map: DeepONet",
+    "text": "Emulator of the Forward Map: DeepONet\n\nAimArchitectureTrainingPerformancePrediction Examples\n\n\n\\[\n\\mathcal{G}: \\mathbf u\n   \\xrightarrow{\\;\\;\\mathcal{P}\\;\\;} (\\log K,\\phi,\\mu,p_{I})\n   \\xrightarrow{\\;\\;\\mathcal{F}\\;\\;} (p,f)\n   \\xrightarrow{\\;\\;\\mathcal{O}\\;\\;} \\mathcal{G}(\\mathbf u).\n\\]\n\nThe forward operator must be evaluated for every proposed sample.\nCost of evaluating \\(\\mathcal{P}\\) and \\(\\mathcal{O}\\) is negligible compared to the evaluation of \\(\\mathcal{F}\\),\nEvaluation of \\(\\mathcal{F}\\) = solves the moving boundary problem (computationally intensive).\nSince \\(\\mathcal{G}\\) must be recomputed for every proposed sample during inference, direct use of \\(\\mathcal{F}\\) becomes the principal bottleneck.\nNeural operator surrogate of the forward map:\n\n\\[\n\\mathcal{F}[\\mathbf u_{\\text{FM}}](\\mathbf x,t)=\\left[\\begin{array}{c}\n    p[\\mathbf u_{\\text{FM}}](\\mathbf x,t)\\\\\n    f[\\mathbf u_{\\text{FM}}](\\mathbf x,t)\\end{array}\\right]\\approx \\left[\\begin{array}{c}\n    p_{s}[\\mathbf u_{\\text{FM}}](\\mathbf x,t)\\\\\n    f_{s}[\\mathbf u_{\\text{FM}}](\\mathbf x,t)\\end{array}\\right]=:\\mathcal{F}_{s}[\\mathbf u_{\\text{FM}};\\theta](\\mathbf x,t), \\quad \\forall (\\mathbf x,t)\\in D\\times [0,T].\n\\]\n\n\n\n\n\nBranch\n\n\n\n\nTraining Set: \\[\n\\mathcal{T} := \\Big\\{ \\big(\\mathbf u_{\\text{FM}}^{(j)}, p^{(j)}, f^{(j)}\\big) \\Big\\}_{j=1}^{N_{\\text{train}}}  \\label{eq:training}    \n\\]\nLoss: \\[\n\\mathcal{L}_{\\text{train}}(\\theta)\\approx \\frac{1}{N_{\\mathrm{train}}}\\sum_{j=1}^{N_{\\text{train}}}\\mathcal{L}\\big[p^{(j)},f^{(j)},p_{\\text{out}}^{(j)},f_{\\text{out}}^{(j)}\\big].\n\\]\nwhere \\[\n\\mathcal{L}\\big[p,f,p_{\\text{out}},f_{\\text{out}} ;\\theta\\big] := \\kappa\\,\\left\\lVert f-f_{\\mathrm{out}}\\right\\rVert_{L^{2}}^2+ \\left\\lVert p_{\\mathrm{out}}- p\\right\\rVert_{L^{2}}^2,\n\\]\n\nTraining with \\(10^4\\) samples takes around 3.5hrs on 90 CPU cores\n\n\n\n\nMetrics relative \\(L^2\\)-norm: \\[\n\\varepsilon_{p}^{(j)}\n= \\frac{\\bigl\\| p^{(j)} - p_{s}^{(j)} \\bigr\\|_{L^2}}\n     {\\bigl\\| p^{(j)} \\bigr\\|_{L^2}},\n\\qquad\n\\varepsilon_{f}^{(j)}\n= \\frac{\\bigl\\| f^{(j)} - f_{s}^{(j)} \\bigr\\|_{L^2}}\n     {\\bigl\\| f^{(j)} \\bigr\\|_{L^2}},\n\\]\n\n\n\nMean ± standard deviation of the performance metrics for different training dataset sizes.\n\n\n\n\nNtrain\n\n\nεp [×10−2]\n\n\nεf [×10−2]\n\n\n\n\n\n\n10K\n\n\n2.22 ± 1.60\n\n\n6.71 ± 3.57\n\n\n\n\n20K\n\n\n1.62 ± 1.08\n\n\n5.18 ± 2.62\n\n\n\n\n40K\n\n\n1.19 ± 0.71\n\n\n3.73 ± 1.83"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#deeponet-eki",
+    "href": "RTM_DeepOnet/index.html#deeponet-eki",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "DeepONet-EKI",
+    "text": "DeepONet-EKI\n\nEmulator UncertaintyInversion (Synthetic) ResultsPerformance\n\n\nOriginal Observational Model\n\\[\n  \\begin{align}\n  \\mathbf{d} = \\mathcal{G}[\\mathbf u] + \\boldsymbol \\eta,\n  \\end{align}\n\\]\nwhere \\(\\boldsymbol \\eta\\sim \\mathcal{N}(0,\\boldsymbol \\Gamma)\\) represents noise.\n\nWith emulator:\n\n\\[\n\\begin{align}\n    \\mathbf{d} =  \\boldsymbol{\\mathcal{G}}_{s}[\\mathbf u]  +\\overbrace{\\mathcal{G}[\\mathbf u] - \\mathcal{G}_{s}[\\mathbf u]}^{\\boldsymbol{\\varepsilon}} + \\boldsymbol \\eta, \\qquad \\boldsymbol \\eta\\sim N(0,\\boldsymbol \\Gamma),\n\\end{align}\n\\]\n\nEnhanced modelling-error framework.\n\nAssume \\(\\boldsymbol{\\varepsilon} \\perp\\!\\!\\!\\perp \\mathbf u\\), and \\(\\varepsilon \\sim N(\\bar{\\varepsilon},\\boldsymbol \\Sigma)\\).\n\n\n\\[\n\\begin{align}\n    \\mathbf{d} - \\bar{\\boldsymbol{\\varepsilon}} = \\mathcal{G}_{s}[\\mathbf u] + \\boldsymbol \\zeta, \\qquad \\boldsymbol \\zeta\\sim N(0,\\boldsymbol \\Gamma+\\boldsymbol \\Sigma). \\label{eq: surr_aug_inv}\n\\end{align}\n\\]\n\n\\(\\bar{\\boldsymbol{\\varepsilon}}\\) and \\(\\boldsymbol \\Sigma\\) estimated from test data.\n\n\n\n\n\n\n\n\n\nEKI performance, with J = 5000, Nout = 800 for two sensor layouts.\n\n\n\n\n\n\nResources\n\n\nM = 100 sensors\n\n\nM = 23 sensors\n\n\n\n\nMethod\n\n\nCPU cores\n\n\nGPUs\n\n\nTime (s)\n\n\nNiter\n\n\nTime (s)\n\n\nNiter\n\n\n\n\n\n\nDeepONet-EKI, Ntrain = 104\n\n\n20\n\n\n1\n\n\n51.976\n\n\n4\n\n\n17.753\n\n\n5\n\n\n\n\nDeepONet-EKI, Ntrain = 2 × 104\n\n\n20\n\n\n1\n\n\n72.840\n\n\n6\n\n\n23.652\n\n\n7\n\n\n\n\nDeepONet-EKI, Ntrain = 4 × 104\n\n\n20\n\n\n1\n\n\n83.736\n\n\n7\n\n\n26.664\n\n\n8\n\n\n\n\nEKI (full model)\n\n\n90\n\n\n0\n\n\n9.614 × 103\n\n\n12\n\n\n1.278 × 104\n\n\n16"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#examples-with-real-data",
+    "href": "RTM_DeepOnet/index.html#examples-with-real-data",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Examples with Real Data",
+    "text": "Examples with Real Data\n\nExperimental SettingInversion ResultsPredictionsPerformance\n\n\n\n  \n    \n  \n\n\n\n\n\n\n\n\nExp1Exp2Exp3Exp4\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nEKI performance on lab experiments (J = 5000, Nout = 800).\n\n\n\n\nExperiment\n\n\nCPU cores\n\n\nGPUs\n\n\nTime (s)\n\n\nNiter\n\n\n\n\n\n\nExperiment 1\n\n\n20\n\n\n1\n\n\n41.894\n\n\n14\n\n\n\n\nExperiment 2\n\n\n20\n\n\n1\n\n\n38.862\n\n\n14\n\n\n\n\nExperiment 3\n\n\n20\n\n\n1\n\n\n33.602\n\n\n11\n\n\n\n\nExperiment 4\n\n\n20\n\n\n1\n\n\n28.547\n\n\n10\n\n\n\n\n\nResource note: Surrogate-based runs are GPU-bound on a single NVIDIA L40 (48 GB). Twenty CPU cores were allocated to satisfy the cluster’s mem-per-cpu policy (host-memory provisioning), not for algorithmic speedup."
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#summary",
+    "href": "RTM_DeepOnet/index.html#summary",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Summary",
+    "text": "Summary\n\nDeepONet was used to produce emulator/surrogate of a Darcy flow moving boundary problem\nThe problem was used within an Ensemble Kalman Inversion framework"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#pde-constrained-inverse-problems",
+    "href": "RTM_DeepOnet/index.html#pde-constrained-inverse-problems",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "PDE-constrained Inverse Problems",
+    "text": "PDE-constrained Inverse Problems\nAim:\nuncertainty.\n\nTomography: inference of physical properties e.g.\\(\\style{color:#d1002d}{\\kappa(x)}\\)"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#apps-hub",
+    "href": "RTM_DeepOnet/index.html#apps-hub",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Application Examples",
+    "text": "Application Examples"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#EKI",
+    "href": "RTM_DeepOnet/index.html#EKI",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Inversion Framework",
+    "text": "Inversion Framework\nThe Bayesian Approach [Stuart, 2010]"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#future-work-and-opportunities-for-collaboration",
+    "href": "RTM_DeepOnet/index.html#future-work-and-opportunities-for-collaboration",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Future Work and Opportunities for Collaboration",
+    "text": "Future Work and Opportunities for Collaboration\n\nSurrogate modelling via Deep Learning (Neural Operators):\nbuild a surrogate \\(\\mathcal{F}_s(u) \\approx \\mathcal{F}(u)\\) to accelerate forward evaluations [Iglesias et al., 2026].\n\nComposites: active structural control\n\nGeophysics: early warning systems\n\nMedical imaging: predictions within clinical time-scales\n\nThermal bridges: rapid monitoring of thermal performance\n\nAlternative Bayesian approaches (e.g., MCMC) when a full posterior characterisation is required, particularly under data scarcity.\nNew or existing applications where EKI could provide efficient parameter estimation and uncertainty quantification.\n\nGeometric constraints"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#thank-you",
+    "href": "RTM_DeepOnet/index.html#thank-you",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "Thank you",
+    "text": "Thank you\nQuestions?\nScan for slides\n\nReferences"
+  },
+  {
+    "objectID": "RTM_DeepOnet/index.html#ref",
+    "href": "RTM_DeepOnet/index.html#ref",
+    "title": "DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems",
+    "section": "References",
+    "text": "References\n\n\n\n\n\n\n© Marco Iglesias – University of Nottingham\n\n\n\n\nCauson, M.E., Iglesias, M.A., Matveev, M.Y., Endruweit, A., Tretyakov, M.V., 2024. Real-time Bayesian inversion in resin transfer moulding using neural surrogates. Composites Part A: Applied Science and Manufacturing 185, 108355. https://doi.org/https://doi.org/10.1016/j.compositesa.2024.108355\n\n\nIglesias, M.A., Causon, M.E., Matveev, M.Y., Endruweit, A., Tretyakov, M.V., 2026. DeepONet-accelerated bayesian inversion for moving boundary problems. Computer Methods in Applied Mechanics and Engineering 457, 118988. https://doi.org/https://doi.org/10.1016/j.cma.2026.118988\n\n\nIglesias, M., Yang, Y., 2021. Adaptive regularisation for ensemble kalman inversion. Inverse Problems 37, 025008. https://doi.org/10.1088/1361-6420/abd29b\n\n\nMatveev, M.Y., Endruweit, A., Long, A.C., Iglesias, M.A., Tretyakov, M.V., 2021. Bayesian inversion algorithm for estimating local variations in permeability and porosity of reinforcements using experimental data. Composites Part A: Applied Science and Manufacturing 143, 106323. https://doi.org/https://doi.org/10.1016/j.compositesa.2021.106323\n\n\nStuart, A.M., 2010. Inverse problems: A bayesian perspective. Acta Numerica 19, 451–559."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Talks",
+    "section": "",
+    "text": "RTM DeepONet"
+  },
+  {
+    "objectID": "index.html#talks",
+    "href": "index.html#talks",
+    "title": "Talks",
+    "section": "",
+    "text": "RTM DeepONet"
+  }
+]

@@ -1,0 +1,222 @@
+\documentclass[tikz,border=6pt]{standalone}
+
+\usepackage{amsmath,amssymb,bm}
+\usepackage{tikz}
+\usetikzlibrary{
+  positioning,
+  calc,
+  fit,
+  arrows.meta
+}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\bfu}{\mathbf{u}}
+\newcommand{\bfx}{\mathbf{x}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\small,
+  >=Latex,
+  arr/.style={-{Latex[length=2.2mm]}, thick},
+  blk/.style={draw, rounded corners, minimum width=2.9cm, minimum height=0.9cm, fill=gray!5},
+  conv/.style={draw, rounded corners, minimum width=3.8cm, minimum height=1.05cm, fill=blue!5},
+  pool/.style={draw, rounded corners, minimum width=3.8cm, minimum height=0.85cm, fill=blue!2},
+  bott/.style={draw, rounded corners, minimum width=3.8cm, minimum height=1.05cm, fill=blue!8},
+  head/.style={draw, rounded corners, minimum width=4.1cm, minimum height=0.95cm, fill=green!6},
+  prod/.style={draw, circle, minimum size=7mm, thick, fill=orange!10},
+  neuron/.style={circle, draw, fill=purple!6, minimum size=5.0mm, inner sep=0pt},
+  dots/.style={font=\Large, inner sep=0pt},
+  box/.style={draw, rounded corners, inner sep=3mm}
+]
+
+% =======================
+% Field branch (left)
+% =======================
+\node[blk] (field_in) {$\displaystyle \big(\log K(x,y),\phi(x,y),x,y\big) \in \mathbb{R}^{4\times H \times W}$};
+
+\node[conv, below=15mm of field_in] (enc1) {DoubleConv $4\!\to\!64$ (Conv$\!\to$BN$\!\to$ReLU)$\times 2$};
+\node[pool, below=4mm of enc1] (pool1) {MaxPool $H\!\times\!W \to \frac{H}{2}\!\times\!\frac{W}{2}$};
+
+\node[conv, below=5mm of pool1] (enc2) {DoubleConv $64\!\to\!128$ (Conv$\!\to$BN$\!\to$ReLU)$\times 2$};
+\node[pool, below=4mm of enc2] (pool2) {MaxPool $\frac{H}{2}\!\times\!\frac{W}{2} \to \frac{H}{4}\!\times\!\frac{W}{4}$};
+
+\node[conv, below=5mm of pool2] (enc3) {DoubleConv $128\!\to\!256$ (Conv$\!\to$BN$\!\to$ReLU)$\times 2$};
+\node[pool, below=4mm of enc3] (pool3) {MaxPool $\frac{H}{4}\!\times\!\frac{W}{4} \to \frac{H}{8}\!\times\!\frac{W}{8}$};
+
+\node[bott, below=5mm of pool3] (bottleneck) {Bottleneck: DoubleConv $256\!\to\!512$};
+
+\node[head, below=5mm of bottleneck] (flatten) {Flatten $\Rightarrow \mathbb{R}^{512\cdot \frac{H}{8}\cdot \frac{W}{8}}$};
+\node[head, below=4mm of flatten] (headlin) {Linear $\,512\cdot\frac{H}{8}\cdot\frac{W}{8}$};
+
+% --- Group box for field branch (U-Net) ---
+\node[box, fit=(enc1)(pool1)(enc2)(pool2)(enc3)(pool3)(bottleneck)(flatten)(headlin)] (unetbox) {};
+
+% --- place label BELOW input, above unetbox ---
+\node[below=6mm of field_in.south, align=center] (unetlabel) {%
+  Field branch (U-Net encoder)
+};
+
+% --- arrow from field input down into the label ---
+\draw[arr] (field_in.south) -- (unetlabel.north);  
+
+% --- label BELOW the U-Net box ---
+\node[below=2mm of unetbox.south, align=center] (unetlabel2) {%
+  $\mathcal{B}_{\text{fields}}[\log K,\phi]\in \RR^{N_{\text{out}}}$
+};
+%\node[below=10mm of headlin] (bf) {$b_f(u_f)\in\mathbb{R}^{p}$};
+
+%\draw[arr] (field_in) -- (enc1);
+\draw[arr] (enc1) -- (pool1);
+\draw[arr] (pool1) -- (enc2);
+\draw[arr] (enc2) -- (pool2);
+\draw[arr] (pool2) -- (enc3);
+\draw[arr] (enc3) -- (pool3);
+\draw[arr] (pool3) -- (bottleneck);
+\draw[arr] (bottleneck) -- (flatten);
+\draw[arr] (flatten) -- (headlin);
+\draw[arr] (headlin) -- (unetlabel2);
+% =======================
+% Scalar branch (right) — custom connection style
+% =======================
+
+\node[blk, right=4.6cm of field_in] (scalar_in)  {$(\mu,P_{I},\lambda,\beta,\chi) \in \mathbb{R}^{5}$};
+
+% Layout params
+\coordinate (mlpX) at ($(scalar_in.south) + (0,-2.0)$);
+
+\def\nsep{0.6}     % horizontal spacing between neurons
+\def\lysep{1.2}    % base vertical spacing between layers
+
+% ---- Input layer: 5 explicit scalars ----
+\node[neuron] (in1) at ($(mlpX)+(-2*\nsep,0)$) {$\mu$};
+\node[neuron] (in2) at ($(mlpX)+(-1*\nsep,0)$) {$P_{I}$};
+\node[neuron] (in3) at ($(mlpX)+(0,0)$)        {$\lambda$};
+\node[neuron] (in4) at ($(mlpX)+(\nsep,0)$)    {$\beta$};
+\node[neuron] (in5) at ($(mlpX)+(2*\nsep,0)$)  {$\chi$};
+%\node[below=1mm of in3] {\scriptsize $\mathbb{R}^{5}$};
+
+% ---- Hidden Layer 1 (7 nodes) ----
+% ---- Hidden Layer 1: 2 nodes + dots + 2 nodes ----
+\node[neuron] (hA1) at ($(mlpX)+(-3*\nsep,-\lysep)$) {};
+\node[neuron] (hA2) at ($(mlpX)+(-2*\nsep,-\lysep)$) {};
+\node[dots]   (hAdots) at ($(mlpX)+(0,-\lysep)$) {$\cdots$};
+%\node[neuron] (hA3) at ($(mlpX)+( 2*\nsep,-\lysep)$) {};
+\node[neuron] (hA4) at ($(mlpX)+( 3*\nsep,-\lysep)$) {};
+%\node[below=1mm of hAdots] {\scriptsize Linear($d_s\!\to\!h$)+ReLU};
+
+
+% ---- Vertical dots block (more layers) ----
+\node[dots] (vhdots) at ($(mlpX)+(0,-2.2*\lysep)$) {$\vdots$};
+
+% ---- Output layer (2 nodes, dots, 2 nodes) ----
+% ---- Output layer with labels below neurons ----
+\node[neuron, fill=purple!12, label=below:$s_{1}$]   (o1) at ($(mlpX)+(-3*\nsep,-5.0*\lysep)$) {};
+\node[neuron, fill=purple!12, label=below:$s_{2}$]   (o2) at ($(mlpX)+(-2*\nsep,-5.0*\lysep)$) {};
+\node[dots] (oDots) at ($(mlpX)+(0,-5.0*\lysep)$) {$\cdots$};
+%\node[neuron, fill=purple!12, label=below:$s_{N_{\text{out}}}-1$] (o3) at ($(mlpX)+( 2*\nsep,-5.0*\lysep)$) {};
+\node[neuron, fill=purple!12, label=below:$s_{N_{\text{out}}}$]   (o4) at ($(mlpX)+( 3*\nsep,-5.0*\lysep)$) {};
+
+% ---- Connections ----
+% Input -> Hidden1: FULLY CONNECTED
+% Input -> Hidden1 (fully connected)
+\foreach \a in {in1,in2,in3,in4,in5}{
+  \foreach \b in {hA1,hA2,hA4}{
+    \draw[gray!60] (\a) -- (\b);
+  }
+}
+
+% Hidden1: for EACH node (hA1,hA2,hA3,hA4), draw THREE short stubs downward
+\foreach \n in {hA1,hA2,hA4}{
+  \draw[gray!60] (\n) -- ($(\n)+(-0.25,-1.0)$);
+  \draw[gray!60] (\n) -- ($(\n)+( 0.00,-1.0)$);
+  \draw[gray!60] (\n) -- ($(\n)+( 0.25,-1.0)$);
+}
+% Vertical dots (no direct cross-layer connections)
+
+% Hidden2: for EACH node, draw THREE short straight stubs coming in from above
+% ---- Hidden Layer 2: 2 nodes + dots + 2 nodes ----
+\node[neuron] (hB1) at ($(mlpX)+(-3*\nsep,-3.6*\lysep)$) {};
+\node[neuron] (hB2) at ($(mlpX)+(-2*\nsep,-3.6*\lysep)$) {};
+\node[dots]   (hBdots) at ($(mlpX)+(0,-3.6*\lysep)$) {$\cdots$};
+%\node[neuron] (hB3) at ($(mlpX)+( 2*\nsep,-3.6*\lysep)$) {};
+\node[neuron] (hB4) at ($(mlpX)+( 3*\nsep,-3.6*\lysep)$) {};
+%\node[below=1mm of hBdots] {\scriptsize Linear($h\!\to\!h$)+ReLU};
+
+
+% Hidden2 -> Output (fully connected; example with o1..o7 adjust as needed)
+% Hidden2 -> Output: fully connected
+\foreach \a in {hB1,hB2,hB4}{
+  \foreach \b in {o1,o2,o4}{
+    \draw[gray!60] (\a) -- (\b);
+  }
+}
+% Hidden2: for EACH node (hB1,hB2,hB3,hB4), draw THREE short stubs coming in from above
+\foreach \n in {hB1,hB2,hB4}{
+  \draw[gray!60] (\n) -- ($(\n)+(-0.25,1.0)$);
+  \draw[gray!60] (\n) -- ($(\n)+( 0.00,1.0)$);
+  \draw[gray!60] (\n) -- ($(\n)+( 0.25,1.0)$);
+  }
+
+% --- single MLP box (no inline label) ---
+\node[box, fit=(in1)(in5)(o1)(o4), inner ysep=4mm] (mlpbox) {};
+
+% label directly below (centered)
+\node[below=8mm of scalar_in.south, align=center] (mlplabel) {%
+  Scalar branch (MLP: fully connected)
+};
+
+% arrow jogs sideways, then down to avoid overlap
+% draw a vertical arrow from scalar_in downwards,
+% then stop just before the label above mlpbox
+\draw[arr] (scalar_in.south) -- ++(0,-4mm) -- ($(mlplabel.south)+(0,5mm)$);
+
+%\draw[arr] (scalar_in.south) -- ++(0,-6mm) -- ++(0,-4mm) coordinate(tmp) -- (mlplabel.south);
+
+
+% --- arrow from scalar input box to the LABEL ---
+%\draw[arr] (scalar_in.south) -- (mlplabel.south);
+% --- second label BELOW the MLP box ---
+\node[below=2mm of mlpbox.south, align=center] (mlplabel2) {%
+  $\mathbf{s}=\mathcal{B}_{\text{scalars}}[\mu, P_{I}, \lambda, \beta, \chi] \in \RR^{N_{\text{out}}}$
+};
+
+% =======================
+% Fusion (elementwise product LOWER DOWN)
+% =======================
+% Center of scalar-branch output row
+\coordinate (outs_center) at (o2.south);
+% Midpoint between headlin and scalar-branch output center
+\coordinate (fusion_anchor) at ($(headlin.south)!0.5!(outs_center)$);
+
+% Product node lower down (adjust -6.2cm as desired)
+\node[prod] (prodnode) at ($(fusion_anchor)+(0,-4.2cm)$) {$\odot$};
+
+% Arrows into the product node
+\draw[arr, densely dotted] (unetlabel2) to[out=-90, in=180] (prodnode); % field branch (dotted), into center
+% ADD this new scalar line (dotted, from the MLP box):
+\draw[arr, densely dotted] (mlplabel2) to[out=-90, in=0] (prodnode);
+
+% Label and gates box below the product
+\node[below=3.2mm of prodnode] {\scriptsize elementwise product};
+\node[blk, minimum width=5.4cm] (gates)
+      at ($(prodnode.south) + (0,-8mm)$)
+      {Branch output (gates) $\mathcal{B}[\bfu_{\text{FM}};\theta_{\text{branch}}] = \mathcal{B}_{\text{fields}}[\log K,\phi] \odot \mathcal{B}_{\text{scalars}}[\mu, P_{I}, \lambda, \beta,\chi]\in \RR^{N_{\text{out}}}$};
+      
+%\node[blk, below=8mm of prodnode, minimum width=5.4cm] (gates) {Branch output (gates) \\ $b(u_f,u_s)=b_f \odot b_s \in \mathbb{R}^{p}$};
+\draw[arr] (prodnode) -- (gates);
+
+% Group box for field branch
+%\node[box, fit=(enc1)(pool1)(enc2)(pool2)(enc3)(pool3)(bottleneck)(flatten)(headlin),
+%      label={[align=left]south:Field branch (U\hbox{-}Net encoder $\to$ vector)}] {};
+
+% Notes
+%\node[below=2mm of gates, align=left] {\scriptsize Input channels: $\color{red}{4}$ (includes positional encodings);\quad $p=\texttt{output\_dim},\ h=\texttt{scalar\_hidden}$.};
+ \node[box, fit=(current bounding box)] {};
+
+
+\end{tikzpicture}
+
+
+
+
+\end{document}

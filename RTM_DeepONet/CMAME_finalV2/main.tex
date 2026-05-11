@@ -1,0 +1,1609 @@
+\documentclass[final]{elsarticle}
+%\documentclass[preprint, 12pt]{elsarticle}
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+%\usepackage{lineno}
+%\linenumbers
+%\modulolinenumbers[1]
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{amsmath,amsthm,amssymb,amsfonts}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{mdframed}
+\usepackage{pifont}
+\usepackage[shortlabels]{enumitem}
+\usepackage{indentfirst}
+\usepackage{float}
+\usepackage{bbm}
+\usepackage{threeparttable}
+\usepackage{svg}
+\usepackage{lipsum}
+\usepackage{cite}
+\usepackage{hyperref}
+%\usepackage{subfig}
+\usepackage{tcolorbox}
+%\usepackage{algorithm}
+\usepackage[ruled,vlined]{algorithm2e}
+\SetAlgoSkip{1.5ex} 
+\SetAlgoInsideSkip{1.5ex}
+%\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.misc}
+
+%\newcommand{\SetKwInOut}[2]{%
+%  \expandafter\newcommand\csname #1\endcsname{\textbf{#2: }}%
+%}
+
+% Redefine \While to allow math/LaTeX in the condition
+\makeatletter
+%\renewcommand{\While}[1]{%
+%  \par\noindent\textbf{while} #1 \textbf{do}\par
+%}
+\makeatother
+
+\usepackage{mdframed}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=blue,
+    citecolor=blue
+}
+\usepackage{geometry}
+%\usepackage{paralist}
+
+% Graphics path
+\graphicspath{{Images/}}
+
+% Definitions and shorthands here
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\bfK}{\mathbf{K}}
+\newcommand{\bfx}{\mathbf{x}}
+%\newcommand{\bfu}{\mathbf{u}}
+\newcommand{\bfu}{u}
+\newcommand{\bfphi}{\boldsymbol \phi}
+\newcommand{\bftheta}{\boldsymbol \theta}
+\newcommand{\bfTheta}{\boldsymbol \Theta}
+\newcommand{\bfepsilon}{\boldsymbol \epsilon}
+\newcommand{\bfpsi}{\boldsymbol \psi}
+\newcommand{\bfeta}{\boldsymbol \eta}
+\newcommand{\bfzeta}{\boldsymbol \zeta}
+\newcommand{\bfSigma}{\boldsymbol \Sigma}
+\newcommand{\bfGamma}{\boldsymbol \Gamma}
+\newcommand{\bfxi}{\boldsymbol \xi}
+\usepackage{bm}
+\newcommand{\GG}{\bm{\mathcal{G}}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\OO}{\bm{\mathcal{O}}}
+\newcommand{\CC}{\mathcal{C}}
+
+%%%%% page settings as in our BIA to compare size
+% Double-spacing
+%\linespread{1.6} % not used in BIA
+
+\setlength{\textwidth}{16cm}
+\oddsidemargin=0.truecm
+\evensidemargin=0.truecm
+\setlength{\topmargin}{-1cm}
+\setlength{\textheight}{22cm}
+\usepackage{xr-hyper}
+
+\makeatletter
+
+%%%%%%%%% above is as in BIA
+
+%%%% to move figures and tables to the end
+%\usepackage[nomarkers,heads]{endfloat}
+%\renewcommand{\efloatseparator}{\mbox{}}
+
+\usepackage{booktabs}
+
+\newcommand{\rf}[1]{{\color{black}  #1}} %for Referee response 
+\newcommand{\mi}[1]{{\color{red}  #1}} % MI comments
+\newcommand{\mt}[1]{{\color{blue}  #1}} % Mt comments
+\newcommand{\mc}[1]{{\color{purple}  #1}} % Mt comments
+\newcommand{\old}[1]{{\color{blue}  #1}} % from previous paper
+\newcommand\norm[1]{\left\lVert#1\right\rVert}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%   Start   %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \let\@oddfoot\@empty
+  \let\@evenfoot\@empty
+}
+\makeatother
+
+
+%\AtBeginEnvironment{algorithm}{\setstretch{1.5}}
+%\AtEndEnvironment{algorithm}{\setstretch{1.5}}
+
+\begin{document}
+\title{DeepONet-accelerated Bayesian inversion for moving boundary problems}
+%A high-resolution DeepONet-accelerated Bayesian inverse framework for Resin Transfer Moulding
+\author[addr1]{M. A. Iglesias}
+\ead{Marco.Iglesias@nottingham.ac.uk}
+
+\author[addr1]{M. E. Causon}
+%\ead{pmymc12@nottingham.ac.uk}
+
+\author[addr2]{M. Y. Matveev}
+%\ead{Mikhail.Matveev@nottingham.ac.uk}
+
+\author[addr2]{A. Endruweit}
+%\ead{Andreas.Endruweit@nottingham.ac.uk}
+
+\author[addr1]{M.V. Tretyakov}
+%\ead{Michael.Tretyakov@nottingham.ac.uk}
+                 
+\address[addr1]{School of Mathematical Sciences, University of Nottingham, UK}
+\address[addr2]{Composites Group, Faculty of Engineering, University of Nottingham, UK}
+
+
+
+\begin{abstract}
+ This work demonstrates that neural operator learning provides a powerful and flexible framework for building fast, accurate emulators of moving boundary problems, enabling their integration into digital twin platforms. To this end, a Deep Operator Network (DeepONet) architecture is employed to construct an efficient surrogate model for a moving boundary problem in single-phase Darcy flow through porous media. The surrogate enables rapid and accurate approximation of complex flow dynamics and is coupled with an Ensemble Kalman Inversion (EKI) algorithm to solve Bayesian inverse problems. 
+
+The proposed inversion framework is demonstrated by estimating the permeability and porosity of fibre reinforcements for composite materials manufactured via the Resin Transfer Moulding (RTM) process. Using both synthetic and experimental in-process data, the DeepONet surrogate accelerates inversion by several orders of magnitude compared with the full-model EKI. This computational efficiency permits real-time, accurate, high-resolution estimation of local variations in permeability, porosity, and other parameters, thereby supporting effective monitoring and control of RTM processes as well as other applications involving moving boundary problems. Unlike prior approaches for RTM inversion that learn mesh-dependent mappings, the proposed DeepONet surrogate generalises across spatial and temporal domains, allowing evaluation at arbitrary sensor configurations without retraining, and represents a significant step towards practical industrial deployment of digital twins.
+
+
+\end{abstract}
+
+\begin{keyword}
+Moving boundary problems, Neural operators, DeepONet, Bayesian inverse problem, ensemble Kalman inversion, Resin transfer moulding. 
+%B: Permeability; C: Computational modelling; C: Statistical properties/methods; E: Resin Transfer Moulding
+
+\end{keyword}
+
+\maketitle
+\section{Introduction} \label{sec: Intro}
+
+Moving boundary problems in porous-media flow arise in many applications, including composites manufacturing and subsurface flow processes \citep{Advani,hydro,Woods2015}. These systems are commonly modelled as viscous flow through porous media governed by Darcy’s law. While forward simulation for prescribed geometry, material properties, and boundary conditions is well established, in practice key inputs such as permeability and porosity are uncertain. This leads to discrepancies between model predictions and experimental observations. The corresponding inverse problem seeks to estimate unknown material properties from in-process measurements, typically consisting of sparse and noisy pressure and flow-front data. The unknown permeability and porosity are modelled as spatial fields, so the inverse problem is posed in an infinite-dimensional setting, with function-valued parameters inferred from finite sensor data.
+
+
+As an industrially relevant case study, this work focuses on Resin Transfer Moulding (RTM), a widely used process for manufacturing fibre-reinforced composites \citep{Advani}. In RTM, a dry fibrous reinforcement is first placed in a rigid mould, after which the tool is closed and a liquid thermoset resin is injected under pressure to impregnate the porous preform. Once filling is complete, the part is cured in-mould and subsequently demoulded and finished. Component quality depends strongly on complete and uniform impregnation. In practice, stochastic fibre arrangements and preform deformation induce anomalous variations in permeability and porosity.  These variations can give rise to defects such as race-tracking, defined as uncontrolled resin flow along mould edges, as well as other flow irregularities, which in turn lead to irregular front propagation and the formation of dry regions \citep{Andreas,Andreas2,Matveev2}. These effects motivate the development of inversion methods capable of estimating spatially varying permeability and porosity during injection, enabling the identification of anomalies and, if performed in real time, the adjustment of process controls to prevent defect formation. Fast inversion is thus particularly desirable for process monitoring, active control, and digital twin integration. In this work, an efficient inversion framework for moving-boundary porous-media flow is developed using neural operator surrogates.
+
+
+%In practice, stochastic fibre arrangements, preform deformation, and race-tracking (RT) phenomena, which refer to uncontrolled resin flow along mould edges, lead to irregular front propagation and possible dry regions \citep{Andreas,Andreas2,Matveev2}. These effects motivate the development of inversion methods capable of estimating spatially varying permeability and porosity during injection. Fast inversion is particularly desirable for process monitoring, active control, and digital twin integration. In this work, an efficient inversion framework for moving-boundary porous-media flow is developed using neural operator surrogates.
+
+
+\subsection{Related work}
+
+Machine learning approaches have been explored for accelerating inversion and defect detection in RTM. Early studies employed decision trees and genetic algorithms to identify irregular flow behaviour \citep{Advani4,Advani6,Advani7}. More recent work has applied deep learning models, including convolutional neural networks and encoder–decoder architectures, to infer permeability structure and race-tracking defects from pressure measurements \citep{González,González2,González4}. Physics-informed neural networks and related architectures have also been used to estimate permeability fields from flow-front images \citep{PINNs,Hanna,stieber2023inferring}. While these approaches have demonstrated predictive capability, they are typically deterministic and do not address the inherent ill-posedness and uncertainty of the inverse problem \citep{Kaipio,Stuart}.
+
+Bayesian inversion provides a principled framework for uncertainty quantification by modelling permeability and porosity as random fields conditioned on observational data \citep{Stuart}. Direct posterior sampling using Markov chain Monte Carlo (MCMC) methods is generally computationally prohibitive for moving-boundary flow models. Ensemble Kalman inversion (EKI) offers a practical derivative-free alternative and has been successfully applied to RTM for probabilistic identification of heterogeneous material properties in both virtual and laboratory settings \citep{Iglesias_2018,Matveev,MarcoYang}. While EKI significantly reduces computational cost relative to MCMC, it still requires a large number of forward model evaluations and therefore remains too expensive for real-time use with high-fidelity moving-boundary solvers.
+
+To further reduce cost, surrogate models have been introduced within Bayesian inversion frameworks \citep{MC}. Existing surrogate-based RTM inversion approaches, however, typically rely on low-dimensional parameterisations of permeability and porosity. This reduces computational complexity but restricts geometric expressiveness and ties the surrogate to the specific parametrisation and discretisation used in training, thereby limiting generalisation across defect geometries, parameter ranges, and sensor configurations. To address this bottleneck in the infinite-dimensional Bayesian setting, the present work replaces repeated forward solves with a learned neural operator surrogate of the forward moving-boundary model.
+
+
+Neural operators are deep learning models that learn mappings between function spaces and provide discretisation-invariant surrogates for parametric PDE solution operators \citep{kovachki2023neuraloperator}. Representative architectures include the Fourier Neural Operator and Deep Operator Network (DeepONet) \citep{li2021fourierneuraloperatorparametric,lu2021learning}. Neural operator surrogates are increasingly used to accelerate inverse problems by replacing repeated forward solves with learned operator evaluations \citep{kaltenbach2023semisupervised,cao2024dino}. Existing applications of neural operator surrogates for inverse problems have focused predominantly on fixed-domain settings, including elliptic and parabolic PDEs arising in elasticity, diffusion, and related problems. More recently, neural operators have also been applied to problems involving evolving interfaces, such as free-surface and multiphase flows \citep{LANTERI2025106773}. Nevertheless, applications to Bayesian inverse problems governed by moving-boundary PDEs remain limited. In particular, the systematic use of operator-learning surrogates for Bayesian inversion in porous-media moving boundary problems has not been extensively explored. 
+
+Among neural operator architectures, this work employs the Deep Operator Network (DeepONet) \citep{lu2021learning,LI2025128675,Lu2022}. The choice is motivated by several considerations. First, DeepONet provides a flexible framework for learning nonlinear mappings between function spaces without requiring a structured grid or Fourier representation, which is advantageous for problems involving irregular geometries and moving boundaries. Second, its branch–trunk architecture naturally separates the representation of input fields from spatial query locations, enabling efficient evaluation of quantities of interest at arbitrary locations without retraining. This property is particularly important in the present inverse problem, where measurement configurations may vary across experiments. Finally, DeepONet has demonstrated strong performance in operator learning for nonlinear PDEs with limited training data, making it well suited for integration within computationally intensive Bayesian inversion workflows.
+
+
+
+\subsection{Contributions}\label{subsec:ContribOutline}
+
+This work demonstrates that neural operators (specifically the DeepONet architecture) can serve as accurate and computationally efficient surrogates for moving-boundary problems, enabling substantial acceleration of the associated inverse problems. The proposed framework embeds a DeepONet surrogate within a surrogate-accelerated Bayesian inversion procedure based on EKI to perform function-space (infinite-dimensional) inference of spatially varying permeability and porosity fields in RTM directly from in-process measurements. The unknown parameters are treated as heterogeneous random fields that may contain sharp discontinuities associated with defects and race-tracking regions, so that both distributed material properties and defect geometry are inferred simultaneously.
+The neural operator surrogate approximates the parameter-to-measurements map between function spaces. Although trained on a fixed computational mesh, it can be evaluated at arbitrary spatial locations, allowing deployment with different sensor configurations without retraining. The framework is validated using both synthetic and laboratory experimental data, demonstrating generalisation beyond the training distribution and robustness under experimental noise and modelling mismatch. Results show that posterior approximations obtained with the full moving-boundary model, which require hours of computation, can be reduced to seconds using the surrogate while preserving accuracy in the recovered heterogeneous fields and defective zones.
+Whilst the primary focus is real-time function-valued inversion and process monitoring, the trained DeepONet surrogates are also applicable to other computationally intensive RTM tasks, including rapid process design evaluation and passive or active control strategies, such as optimisation of inlet configurations and pressure schedules.
+
+
+The remainder of the manuscript is organised as follows. Section~\ref{sec:mainInversion} introduces the inverse problem and parametrisation. Section~\ref{sec:virtual_EKI} presents full-model EKI benchmarks highlighting computational cost. To overcome the computational cost of repeated forward solves in this infinite-dimensional Bayesian setting, a  DeepONet surrogate is introduced in Section~\ref{sec: Surrogate}, and Section~\ref{subsec: SurrogateEKI} presents surrogate-accelerated inversion results for synthetic and laboratory data. Conclusions are given in Section~\ref{sec: Conclusions}. Additional tests and computational results and comparison are available in the \textit{Supplementary Material}. 
+
+
+\section{Inversion framework for resin infusion in RTM}\label{sec:mainInversion}
+
+
+\subsection{The forward resin injection model}\label{sec:forward_operator}
+
+
+The initially dry reinforcement occupies a domain $D$ whose boundary $\partial D$ is partitioned into an inlet $\partial D_I$, where resin is injected at constant pressure, an outlet $\partial D_0$, where a constant vent pressure is applied, and impermeable sections $\partial D_N$ representing the mould walls, on which the normal flow velocity vanishes. The permeability is assumed isotropic and represented by a scalar field $K(\bfx)$, while the porosity is denoted by $\phi(\bfx)$. Both fields may vary spatially over $D$. The formulation can be extended to anisotropic permeability; see \citep{Advani,MichaelMinho}.
+
+
+
+Resin, with viscosity $\mu$, is injected into the domain $D$ at an inlet pressure, $p_I(t)$, that is uniform along the inlet boundary $\partial D_I$. On the moving flow front, the pressure is maintained at a constant value, $p_0$, which for simplicity is taken as $p_0 = 0$ Pa (corresponding to vacuum in the mould tool). The flow is assumed to be isothermal, and curing of the resin is neglected, so that the viscosity remains constant. As the injection proceeds, the resin fills a time-dependent subdomain, $\Omega(t) \subseteq D$, enclosed by the inlet, $\partial D_I$, the evolving front, $\Upsilon(t)$, and the corresponding parts of the impermeable boundary, $\partial D_N$. This work focuses on the two-dimensional case with $D=[0,D_{x}]\times [0,D_{y}]$, with inlet and vent located on opposite edges as shown in Figure \ref{fig:PDE_setting}. 
+
+
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.7\linewidth]{Fig1.png}
+    \caption{Two-dimensional setting of the resin infusion problem.}
+    \label{fig:PDE_setting}
+\end{figure*}
+Within the saturated region $\Omega(t)$, the resin pressure $p$ satisfies
+\begin{align}
+-\nabla \cdot \left(\frac{K(\bfx)}{\mu}\nabla p(\bfx,t)\right) = 0,
+\qquad \bfx \in \Omega(t),
+\label{eq:incompressibility}
+\end{align}
+with boundary conditions
+\begin{align}
+p(\bfx,t)
+&= p_I(t),
+&& \bfx \in \partial D_I, \; t \ge 0, \label{eq:BC1}
+\\
+p(\bfx,t)
+&= p_0,
+&& \bfx \in \partial D_0 \cup \Upsilon(t), \; t > 0,\label{eq:BC2}
+\\
+\nabla p(\bfx,t)\cdot \mathbf{n}(\bfx)
+&= 0,
+&& \bfx \in \partial D_N, \; t \ge 0,\label{eq:BC3}
+\end{align}
+and the kinematic front condition
+\begin{align}
+V(\bfx,t)
+&= -\frac{K(\bfx)}{\mu\,\phi(\bfx)}
+   \nabla p(\bfx,t)\cdot \mathbf{n}_\Upsilon(\bfx,t),
+&& \bfx \in \Upsilon(t), \; t \ge 0.
+\label{eq:PDE_start}
+\end{align}
+Here, $\mathbf{n}_\Upsilon$ and $\mathbf{n}$ denote the outward unit normals to the moving front and to the impermeable boundary, respectively, and $V$ is the normal velocity of the front. Formally, assuming a smooth parameterisation of $\Upsilon(t)$,
+\begin{align}
+V(\bfx,t)
+= \frac{d}{dt}\Upsilon(t)\cdot \mathbf{n}_\Upsilon(\bfx,t),
+\label{eq:PDE_moving}
+\end{align}
+so that the front speed equals the normal component of the interface velocity. Hence \eqref{eq:PDE_start} combined with \eqref{eq:PDE_moving} yields a governing equation for the points described by $\Upsilon(t)$, coupled with Eqs. \eqref{eq:incompressibility} to \eqref{eq:BC3}. This system is solved over a finite time horizon $[0,T]$ corresponding to the filling process.
+
+Unlike earlier studies that assume constant inlet pressure \citep{Iglesias_2018,Matveev,MC}, a time-dependent inlet model is used to capture experimentally observed start-up transients:
+\begin{eqnarray}\label{eq:press}
+p_{I}(t)=\chi P_{I}+(P_{I}-\chi P_{I})\Big(1-e^{-(t/\lambda)^\beta}\big),
+\end{eqnarray}
+where $P_{I}$ denotes the asymptotic inlet pressure; $\chi\in [0,1]$  is a dimensionless parameter representing the initial fraction of $P_{I}$ at $t=0$; and $\lambda>0$ and $\beta>0$ are calibration parameters controlling the time scale and shape of the pressure rise, respectively. This formulation captures the gradual increase of the inlet pressure observed in practice and provides a more realistic description of resin flow propagation.
+
+Given a fixed tool geometry, the Darcy flow model expressed in Eqs.~\eqref{eq:incompressibility} to \eqref{eq:press} defines a mapping from the inputs $\bfu_{\text{FM}}$ to the solution of the moving–boundary problem:
+\begin{align}
+\bfu_{\text{FM}}(\bfx)
+:= \big(\log K(\bfx),\, \phi(\bfx),\, \mu,\, P_I,\, \lambda,\, \beta,\, \chi\big)
+\longmapsto \big(p(\bfx,t),\, \Upsilon(t)\big).
+\label{eq:fwd_inputs}
+\end{align}
+The permeability is parameterised on the natural log scale, using $\log K(\bfx)$ in place of $K(\bfx)$, since the log parametrisation enforces positivity, accommodates large variations commonly observed in permeability fields, and simplifies statistical modelling (see Section \ref{subsec:BayesApproach}). 
+
+
+\subsection{The forward operator}\label{sec:fop}
+
+
+Since the inlet boundary $\partial D_I$ and the impermeable boundary $\partial D_N$ are known, the output $\big(p(\bfx,t),\, \Upsilon(t)\big)$ in \eqref{eq:fwd_inputs} can equivalently be expressed as $\big(p(\bfx,t),\, \Omega(t)\big)$. 
+To obtain a formulation amenable to operator learning, the problem is expressed in terms of a functional representation of the evolving saturated region via a \emph{filling factor}
+$f : D \times [0,T] \to [0,1]$ that represents resin saturation and characterises the saturated domain through
+\[
+\Omega(t) = \{\bfx \in D \mid f(\bfx,t) = 1\}.
+\]
+With the aid of the filling factor, the resin infusion problem is formulated as the evaluation of the \emph{forward operator} 
+\begin{align}\label{eq:forward}
+\mathcal{F}:\mathcal{U}\to\mathcal{Y},
+\qquad
+\mathcal{F}[\bfu_{\mathrm{FM}}]
+=
+\begin{bmatrix}
+p[\bfu_{\mathrm{FM}}]\\
+f[\bfu_{\mathrm{FM}}]
+\end{bmatrix},
+\end{align}
+defined on the following input space
+\begin{align}
+\mathcal{U} := \Big\{\, \bfu_{\mathrm{FM}} \ \Big|\ &
+\log K \in L^\infty(D),\ 
+\log K_{\min}\le \log K(\bfx)\le \log K_{\max}\ \text{a.e. in }D,\notag\\
+& \phi \in L^\infty(D),\ 
+0<\phi_{\min}\le \phi(\bfx)\le \phi_{\max}<1\ \text{a.e. in }D,\notag\\
+& \mu \in [\mu_{\min},\mu_{\max}],\ 
+P_I \in [P_{I,\min},P_{I,\max}],\notag\\
+& \lambda \in [\lambda_{\min},\lambda_{\max}],\ 
+\beta \in [\beta_{\min},\beta_{\max}],\ 
+\chi \in [0,1]\ \Big\}.
+\end{align}
+
+For each fixed time $t$, the pressure satisfies the mixed-boundary Darcy problem defined by Eqs. \eqref{eq:incompressibility}
+to \eqref{eq:BC3} on $\Omega(t)$. Since $K$ is bounded and uniformly positive over $\mathcal U$, the operator is uniformly elliptic. Under the modelling assumption that $\Omega(t)$ remains a bounded Lipschitz domain with a Dirichlet boundary portion of positive measure, existence and uniqueness of a weak solution $p(\cdot,t)\in H^1(\Omega(t))$ is assumed. Extending $p$ by $p_0$ outside $\Omega(t)$ yields a globally defined field in $H^1(D)$. In time, pressure is treated as a space--time field on $D$, and it is assumed that
+\[
+p \in L^\infty(0,T;H^1(D)) \cap C([0,T];L^2(D)).
+\]
+The filling factor is indicator-type and belongs to $L^\infty(D\times(0,T))$, so 
+\[
+\mathcal{Y} \subset
+\big(L^\infty(0,T;H^1(D)) \cap C([0,T];L^2(D))\big)
+\times L^\infty(D\times(0,T)).
+\]
+It is assumed that the forward operator $\mathcal{F}:\mathcal{U}\to\mathcal{Y}$ is continuous with respect to the inputs in the corresponding function-space topologies. A complete analytical well-posedness theory for moving-boundary Darcy flow with strongly heterogeneous coefficients is not currently available; these assumptions are standard in computational RTM modelling and are supported by the observed stability of the numerical scheme. Numerical evaluations use a control-volume finite element method (CVFEM), in which the Darcy problem is solved on the saturated region $\Omega(t)$ and the front is advanced explicitly using Eqs. \eqref{eq:PDE_start} and \eqref{eq:PDE_moving}; see \citep{Zenodo,Advani,MichaelMinho}.
+
+
+
+
+
+\subsection{Parametrisation and priors of permeability and porosity} \label{sec:parameterisation}
+
+To incorporate modelling assumptions on the variability of permeability and porosity induced by potential defects in the RTM setting considered here, the fields are parameterised via a structured geometric representation with associated priors. The permeability $K_{\mathrm{nom}}$ and porosity $\phi_{\mathrm{nom}}$ are assumed nominally uniform, and two defect types are considered: (i) race-tracking regions located near the top and bottom boundaries of the domain $D$, and (ii) interior defect regions with altered properties. To simplify the modelling approach, race-tracking regions are treated as porous media with higher permeability and porosity than nominal \citep{Advani,Matveev,MC}. Their variable widths are described by one-dimensional random fields $\xi_T(x)$ and $\xi_B(x)$, defining the regions
+\begin{eqnarray}\label{eq:geo1}
+\mathcal{RT}_{T}=&\big\{\bfx=(x,y)\in D~~\vert ~~y>D_{y}-\xi_{T}(x)  \big\},\\
+\mathcal{RT}_{B}=&\big\{\bfx=(x,y)\in D~~\vert ~~y<\xi_{B}(x)  \big\}. \label{eq:geo2}
+\end{eqnarray}
+The log-permeabilities in the race-tracking region are denoted by $\log K_T(\bfx)$ and $\log K_B(\bfx)$, while interior deviations are represented by $\log K_{\mathrm{def}}(\bfx)$; all are treated as spatially varying fields to reflect defect severity. Interior defects are represented using a level-set field $L(\bfx)$ with threshold $L_*$, defining the central defect region
+\begin{eqnarray}\label{eq:C_def}
+\mathcal{C}_{\text{def}}=\Big\{\bfx\in D~~\vert ~~L(\bfx)>L_{*}  \Big\}\setminus\big(\mathcal{RT}_{T}\cup \mathcal{RT}_{B}\big),
+\end{eqnarray}
+while the nominal (defect-free) region of the reinforcement is given by
+\begin{eqnarray}\label{eq:geo3}
+\mathcal{C}_{\text{nom}}=\Big\{\bfx\in D~~\vert ~~L(\bfx)\leq L_{*}  \Big\}\setminus\big(\mathcal{RT}_{T}\cup \mathcal{RT}_{B}\big).
+\end{eqnarray}
+Figure~\ref{fig:level_set} shows a sample realisation of the level-set field and the resulting central defect region obtained by thresholding. Figure~\ref{fig:GeometryConfig} illustrates the corresponding race-tracking regions defined by the random fields $\xi_T$ and $\xi_B$. Given this geometry, the log-permeability field is defined by
+\begin{align}\label{eq:param1}
+\log K(\bfx) &=
+\log K_{\mathrm{nom}}\,\mathbb{I}_{\mathcal{C}_{\mathrm{nom}}}(\bfx)
++ \log K_{\mathrm{def}}(\bfx)\,\mathbb{I}_{\mathcal{C}_{\mathrm{def}}}(\bfx)
++ \log K_{B}(\bfx)\,\mathbb{I}_{\mathcal{RT}_{B}}(\bfx)
++ \log K_{T}(\bfx)\,\mathbb{I}_{\mathcal{RT}_{T}}(\bfx),
+\end{align}
+where $\mathbb{I}_{A}$ denotes the indicator of a set $A$. Porosity is defined analogously by
+\begin{align}\label{eq:param2}
+\phi(\bfx) =
+\phi_{\mathrm{nom}}\,\mathbb{I}_{\mathcal{C}_{\mathrm{nom}}}(\bfx)
++ \phi_{\mathrm{def}}\,\mathbb{I}_{\mathcal{C}_{\mathrm{def}}}(\bfx)
++ \phi_{B}\,\mathbb{I}_{\mathcal{RT}_{B}}(\bfx)
++ \phi_{T}\,\mathbb{I}_{\mathcal{RT}_{T}}(\bfx).
+\end{align}
+Unlike permeability, porosity is taken piecewise constant within each region, since its variability is typically smaller and difficult to identify reliably \citep{MC}.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.9\linewidth]{Fig2.jpg}
+    \caption{Left: realisation of a Gaussian random field used as the level-set function. Right: corresponding thresholded geometry with  $L_{*}=1$.}
+    \label{fig:level_set}
+\end{figure*}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.8\linewidth]{Fig3.png}
+    \caption{Configuration of the geometry: central defect region obtained from the level-set function together with the race-tracking regions $\mathcal{RT}_{B}$ and $\mathcal{RT}_{T}$ defined by the random fields $\xi_{B}$ and $\xi_{T}$.}
+    \label{fig:GeometryConfig}
+\end{figure*}
+
+
+Equations \eqref{eq:param1} and \eqref{eq:param2} together with definitions from Eqs. \eqref{eq:geo1} to \eqref{eq:geo3} provide a parametrisation, which maps 
+\begin{eqnarray}\label{eq:param4}
+ \Big(\log K_{T},\log K_{B},\log K_{\text{def}},K_{\text{nom}},\phi_{T},\phi_{B},\phi_{\text{nom}},\phi_{\text{def}},L,\xi_{T},\xi_{B}\Big)  \longmapsto (\log K,\phi)
+\end{eqnarray}
+
+Collect all unknown fields and scalar parameters into a single parameter variable
+\begin{align}\label{eq:param6}
+\bfu =  \big(\log K_{T},\,\log K_{B},\,\log K_{\text{def}},\,L,\,\xi_{T},\,\xi_{B},\mu,\,P_{I},\,\lambda,\,\beta,\,\chi,\, K_{\text{nom}},\,\phi_{\text{nom}},\,\phi_{\text{def}},\,\phi_{T},\,\phi_{B}\big)
+\end{align}
+and define the parametrisation operator $\mathcal{P}:\mathcal{X}\to \mathcal{U}$ by
+\begin{align}\label{eq:param7}
+\mathcal{P}[\bfu]
+:= \bfu_{\mathrm{FM}}
+= \big(\log K,\, \phi,\, \mu,\, P_I,\, \lambda,\, \beta,\, \chi\big),
+\end{align}
+which maps inversion parameters to forward-model inputs. The parameter space $\mathcal{X}$ is chosen so that $\mathcal{P}[\bfu]\in\mathcal{U}$. In particular, $\log K_T$, $\log K_B$, $\log K_{\mathrm{def}}$, $L$, $\xi_T$, and $\xi_B$ are spatial fields, and their priors are selected so that the induced $(\log K,\phi)$ satisfy the admissibility conditions of the forward model.
+
+\subsection{The Bayesian approach} \label{subsec:BayesApproach}
+
+The objective is to infer $\bfu$ from measurements of the pressure field $p[\bfu_{\mathrm{FM}}]$. Measurements consist of pressure observations at sensor locations $\{\bfx_m\}_{m=1}^M \subset D$ and times $\{t_n\}_{n=1}^N \subset [0,T]$. Since $p(\cdot,t)\in H^1(D)$ need not be defined pointwise, sensor readings are interpreted as mollified point evaluations, written with slight abuse of notation as $p(\bfx_m,t_n)$. The observation operator $\OO:\mathcal{Y}\to\mathbb{R}^{MN}$ is
+\begin{align}\label{eq:param9}
+\OO[p,f]
+= \Big\{ p(\bfx_m,t_n)\Big\}_{m=1,n=1}^{M,N},
+\end{align}
+and the parameter-to-measurements map is
+\begin{align}\label{eq:param10}
+\GG[\bfu] := (\OO \circ \FF \circ \mathcal{P})[\bfu].
+\end{align}
+Measurements are modelled as
+\begin{align}\label{eq:inverse_problem} 
+\mathbf{d} = \GG[\bfu] + \bfeta,
+\end{align}
+where $\bfeta$ represents noise. The noise accounts for sensor inaccuracies and is assumed Gaussian with zero mean and known diagonal covariance matrix $\bfGamma$, i.e. $\bfeta \sim \mathcal{N}(0,\bfGamma)$. Extensions to correlated noise models (non-diagonal $\bfGamma$) can be incorporated when such information is available.
+
+A prior probability measure $\mathbb{P}(\bfu)$ is placed on $\bfu$, with independent components. The complete prior specification including all distributional choices, hyperparameter values, covariance models, discretisation details, and numerical implementation is provided in \ref{app:Priors}. In particular, the spatial fields defining defect geometry and variable regional properties (i.e.\ $\log K_{T},\,\log K_{B},\,\log K_{\text{def}},\,L,\,\xi_{T},\,\xi_{B}$) are assigned Matérn priors with hyperparameters chosen so that realisations are almost surely continuous and the induced $(\log K,\phi)$ are admissible inputs for the forward model. The choice of hyperparameters, in particular the correlation length, is guided by mesoscopic length scales of the reinforcement and, where available, by statistical characterisation of preform geometry and permeability variability \citep{variability}. Notably, such hyperparameters can be incorporated into the Bayesian formulation and inferred jointly with the unknown fields within a hierarchical framework \citep{Dunlop,Matveev}. No additional finite-dimensional parametrisation (such as truncated Karhunen–Loève or other basis expansions) is introduced; these quantities are inferred directly as function-valued unknowns within a function-space Bayesian framework.
+
+The parametrisation induces a pushforward prior on the forward-model inputs, $\mathbb{P}_{\mathrm{FM}}=\mathcal{P}_{\#}\mathbb{P}$. Representative prior samples of $(\log K,\phi)$ are shown in Fig.~\ref{fig:priorK_phi}, illustrating the range of spatial behaviours captured by the prior, including variability in defect shape, size, and race-tracking width.
+%The level-set technique described here can also be used to model a wider variety of defect types. 
+
+
+By Bayes’ theorem \citep{Stuart}, the posterior measure satisfies
+\begin{align}\label{eq:pos}
+\mathbb{P}(\bfu|\mathbf{d}^{\dagger})
+\propto \mathbb{P}(\bfu)\exp\!\Big(-\tfrac{1}{2}\|\bfGamma^{-1/2}(\mathbf{d}^{\dagger}-\GG[\bfu])\|^2\Big),
+\end{align}
+with normalising constant chosen so that this defines a probability measure. The formulation is understood in the function-space (infinite-dimensional) Bayesian setting and is used here at a formal level. Posterior well-posedness is typically established under continuity of $\GG$, but for level-set geometric parametrisations continuity in the chosen topology is generally not expected. Related Bayesian level-set inversion results show that measurability of $\GG$ is sufficient for posterior stability \citep{IglesiasLuStuart2016,Dunlop}. It is therefore assumed that $\GG$ is measurable and the posterior well defined.
+
+The geometric parametrisation is not injective: different combinations of the level-set field $L$ and the race-tracking width fields $(\xi_T,\xi_B)$ may generate identical permeability and porosity fields $(\log K,\phi)$, and hence identical forward-model inputs $\bfu_{\mathrm{FM}}$. This structural non-identifiability arises from the thresholding and region-based construction of the coefficients. In the Bayesian setting this does not invalidate inference; rather, it may lead to a posterior on $\bfu$ that is multimodal or supported on non-unique parameter sets. The primary quantities of interest, however, are defined through the pushforward posterior under the parametrisation map, i.e.\ the posterior measure on $\bfu_{\mathrm{FM}}=(\log K,\phi,\mu,P_I,\lambda,\beta,\chi)$ and on derived physical fields and predictions. These are invariant under non-unique preimages in the parametrisation. The prior acts as a regulariser by restricting admissible geometries and field regularity, and no constraints beyond the stated priors are imposed.
+
+
+
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.9\linewidth]{Fig4.png}
+    \caption{Five prior samples of log-permeability $\log K^{(j)}$ (top panels) and porosity $\phi^{(j)}$ (bottom panels) obtained via Eq.~\eqref{eq:param7}, given $\bfu^{(j)} \sim \mathbb{P}(\bfu)$.}
+    \label{fig:priorK_phi}.
+\end{figure*}
+
+
+
+\subsection{Approximation of the posterior}\label{subsec:approx}
+
+The posterior measure defined in Eq.~\eqref{eq:pos} is characterised through the prior measure and the nonlinear parameter-to-measurements map $\GG$. Except in special cases, this measure cannot be characterised in closed form and its numerical exploration requires repeated forward-model evaluations. In the present setting, each forward evaluation involves the numerical solution of the moving-boundary Darcy problem defined by Eqs.  \eqref{eq:incompressibility} to \eqref{eq:press} and is therefore computationally demanding. As a result, posterior exploration with general-purpose sampling methods such as MCMC or Sequential Monte Carlo would require a very large number of forward solves and is not practical for the computational budgets considered here.
+
+The inversion is formulated in a function-space setting, where the unknown includes spatial fields and the posterior is a probability measure on an infinite-dimensional space, without projection onto a prescribed finite-dimensional basis. Any finite-dimensional representation arises only through discretisation of the forward model. Consequently, inversion algorithms should exhibit dimension-robust behaviour; methods whose performance deteriorates with parameter dimension are therefore not well suited here. Ensemble Kalman inversion (EKI) \citep{MarcoYang} is consequently adopted to obtain a particle-based approximation of the posterior measure. In this function-space formulation, the EKI update acts on all components of the parameter, including both scalar quantities and function-valued spatial fields, updating the latter over the full domain rather than through a reduced finite-dimensional coefficient parametrisation, with discretisation entering only through the forward solver. 
+
+The choice of EKI is motivated by the absence of adjoint solvers and by the non-smooth, non-differentiable parametrisation. For the forward operator considered here, adjoint and linearised solvers are not readily available. Moreover, the parametrisation of permeability and porosity defined via Eq. \eqref{eq:param4} involves level-set thresholding and random fields describing race-tracking and defect regions, so that the parameter-to-measurements map is not differentiable. While smooth relaxations could be introduced, they would substantially increase model complexity and are unnecessary for the present objectives. EKI provides a derivative-free, ensemble-based update that relies only on forward model evaluations.
+
+
+EKI does not in general produce exact samples from the Bayesian posterior measure, but rather an ensemble approximation obtained through iterative Gaussian updates in parameter space. More accurate posterior characterisation could in principle be obtained using advanced MCMC or variational methods, including likelihood-informed and geometric approaches \citep{beskos2016geometric,cui2016dimensionindependent,lan2019adaptive,povala2022variational,frank2022geometricVI}, which typically require gradient information or adjoint models that are not available in the present setting. 
+
+Rigorous analysis of ensemble Kalman methods in the linear forward model setting with Gaussian priors and noise shows that the mean-field ensemble dynamics coincide with the exact Bayesian posterior evolution in that regime, meaning that under appropriate assumptions the ensemble statistics match the true posterior for linear problems \citep{CalvelloStuart2025}. Outside this setting, particularly for nonlinear forward maps and non-Gaussian priors, EKI should be regarded as an approximate inference method based on iterative Gaussian updates. This does not preclude its use in such settings, but it may introduce bias and variance underestimation, especially for strongly nonlinear or multimodal posteriors. In the present work, the prior is Gaussian for the spatial fields through Matérn measures, but non-Gaussian for several scalar parameters, for which uniform distributions are used. EKI is adopted here as a computationally efficient, derivative-free approximation method that provides stable and accurate ensemble-based posterior summaries in practice rather than exact posterior samples. The focus of this work is surrogate-accelerated inversion for moving-boundary flow problems rather than comparative assessment of inversion algorithms.
+
+
+The EKI scheme used here is summarised in \ref{app: EKI} and detailed in \citep{MarcoYang,Iglesias_2018}. Starting from an ensemble $\{\bfu^{(j)}\}_{j=1}^J$ drawn from the prior measure $\mathbb{P}(\bfu)$, the method generates a sequence of ensembles through empirical covariance updates involving predicted data. The resulting ensemble defines a discrete empirical measure that approximates the posterior.
+
+Each ensemble member is mapped to forward-model inputs through the parametrisation operator,
+\[
+\bfu_{\mathrm{FM}}^{(j)} = \mathcal{P}[\bfu^{(j)}]
+= \big(\log K^{(j)},\, \phi^{(j)},\, \mu^{(j)},\, P_{I}^{(j)},\, \lambda^{(j)},\, \beta^{(j)},\, \chi^{(j)}\big),
+\]
+and posterior expectations of quantities of interest are approximated by ensemble averages. In particular, posterior mean fields are estimated as
+\begin{align}
+\overline{\log K}(\bfx) &= \frac{1}{J}\sum_{j=1}^{J} \log K^{(j)}(\bfx),
+\qquad
+\overline{\phi}(\bfx) = \frac{1}{J}\sum_{j=1}^{J} \phi^{(j)}(\bfx),
+\end{align}
+with analogous expressions for pointwise posterior standard deviations.
+
+The geometric parametrisation further enables posterior summaries of defect regions. For each ensemble member, the fields $(\xi_T^{(j)},\xi_B^{(j)},L^{(j)})$ determine race-tracking and central defect sets via Eqs.~\eqref{eq:geo1} to \eqref{eq:geo3}. Pointwise posterior probabilities of central defects and race-tracking regions are approximated by ensemble frequencies,
+\begin{align}
+\mathbb{P}_{\mathrm{def}}(\bfx) &\approx \frac{1}{J}\sum_{j=1}^{J} \mathbb{I}_{\mathcal{C}_{\mathrm{def}}^{(j)}}(\bfx),
+\qquad
+\mathbb{P}_{\mathrm{RT}}(\bfx) \approx \frac{1}{J}\sum_{j=1}^{J} \mathbb{I}_{\mathcal{RT}_{T}^{(j)}\cup \mathcal{RT}_{B}^{(j)}}(\bfx).
+\end{align}
+
+Posterior uncertainty can also be propagated to the data space by evaluating the forward map on the ensemble,
+\begin{align}
+\mathbf d^{(j)} = \GG[\bfu^{(j)}] + \bfeta^{(j)}, 
+\qquad \bfeta^{(j)}\sim \mathcal{N}(0,\bfGamma),
+\end{align}
+yielding predictive distributions for the sensor measurements.
+
+It is emphasised that EKI is formulated at the infinite-dimensional level, with the posterior defined as a measure on function-valued parameters. Any finite-dimensional representation arises solely through discretisation of the forward model, so that samples of the inferred fields $\log K(\bfx)$ and $\phi(\bfx)$ are represented numerically on the computational mesh only at the final stage.
+
+\section{Full model Benchmark}\label{sec:virtual_EKI}
+
+
+
+
+
+
+
+
+For benchmarking purposes, EKI is first applied to the \emph{full} forward model, and virtual experiments are considered  with synthetic data being generated from a known ground–truth reinforcement under prescribed injection conditions.
+
+\subsection{Ground truth and synthetic data}
+
+A square reinforcement domain with dimensions $D_x = D_y = 0.3\,\mathrm{m}$ is considered. The nominal permeability and porosity are set to $K_{\text{nom}}^{\dagger}=4\times10^{-10}\,\text{m}^2$ and $\phi_{\text{nom}}^{\dagger}=0.73$, respectively, representative of random glass-fibre mats. The corresponding ground-truth fields $\log K^{\dagger}$ and $\phi^{\dagger}$ are shown in the left panels of Fig.~\ref{fig:full_EKI1}. They include a circular inclusion with permeability $1.2\times10^{-10}\,\text{m}^2$ and porosity $0.62$, and a rectangular inclusion with permeability $4\times10^{-11}\,\text{m}^2$ and porosity $0.62$. Three race-tracking regions ($\mathbf{A}$ to $\mathbf{C}$ in Fig.~\ref{fig:full_EKI1}) are prescribed along the flow-parallel boundaries with widths $(7.5,\,15,\,7.5)$ mm, permeabilities $(2.5,\,4.0,\,4.0)\times10^{-9}\,\text{m}^2$, and porosity $\phi_T^{\dagger}=\phi_B^{\dagger}=0.91$.
+
+The geometry is intentionally simple but lies outside the typical support of the prior (see~\ref{app:Priors}), which favours smoother Matérn-type random fields. This out-of-prior configuration is used as a stress test for inversion robustness under covariate shift.
+
+The true viscosity is $\mu^{\dagger}=0.092\,\mathrm{Pa}\cdot\mathrm{s}$ and the inlet pressure follows Eq.~\eqref{eq:press} with parameters
+\[
+(P_I^{\dagger},\,\lambda^{\dagger},\,\beta^{\dagger},\,\chi^{\dagger})
+= (109.12\,\mathrm{kPa},\,1.114,\,0.42,\,0.66).
+\]
+The full ground-truth input is
+\[
+\bfu_{\mathrm{FM}}^{\dagger}
+=\big(\log K^{\dagger},\,\phi^{\dagger},\,\mu^{\dagger},\,P_I^{\dagger},\,\lambda^{\dagger},\,\beta^{\dagger},\,\chi^{\dagger}\big).
+\]
+
+The fields $\log K^{\dagger}$ and $\phi^{\dagger}$ are first defined on a $120\times120$ grid and then transferred to the unstructured mesh of 2,973 nodes (Fig.~\ref{fig:Meshes}) using nearest-neighbour interpolation to preserve sharp interfaces. Reference solutions $\FF[\bfu_{\mathrm{FM}}^{\dagger}] = \big(p[\bfu_{\mathrm{FM}}^{\dagger}],\, f[\bfu_{\mathrm{FM}}^{\dagger}]\big)$ are then computed on this mesh using the CVFEM solver \citep{Zenodo}. Virtual measurements are generated by applying the observation operator under two sensor layouts (Fig.~\ref{fig:Meshes}): a dense configuration ($M=100$) and an experimental configuration ($M=23$). In practice, the observation operator is implemented as nearest-neighbour extraction of the simulated pressure from the reference solution at the mesh nodes closest to each sensor location. Observation times consist of $N=34$ time steps selected within $[0,110]\,\mathrm{s}$ to capture the main stages of front propagation.
+
+Synthetic data $\mathbf{d}^{\dagger}$ are obtained by adding Gaussian noise to these sampled pressures,
+\[
+\mathbf{d}^{\dagger}
+= \Big\{p[\bfu_{\mathrm{FM}}^{\dagger}](\bfx_{m},t_{n})\Big\}_{m=1,n=1}^{M,N}
++ \bfeta^{\dagger},
+\]
+where $\bfeta^{\dagger}\in\mathbb{R}^{MN}$ is centred Gaussian noise with diagonal covariance
+\begin{equation}\label{eq:noise}
+\bfGamma =
+\mathrm{diag}\!\Big(\big[\sigma_0\,\max\{\GG[\bfu_{\text{FM}}^\dagger],\,100\,\mathrm{Pa}\}\big]^2\Big).
+\end{equation}
+The noise level is set to $\sigma_0=0.025$, corresponding to $2.5 \%$ relative noise with a minimum variance floor of $100\,\mathrm{Pa}$ to avoid unrealistically small uncertainties for weak signals. This is consistent with the pressure-sensor precision used in the laboratory experiments (Section~\ref{sec: Lab}).
+
+ \begin{figure}[h]
+    \centering
+    \includegraphics[width=1.0\linewidth]{Fig5.png}
+ \caption{Left: locations of pressure sensors for a dense configuration with $M=100$. 
+Middle: locations of pressure sensors for a sparse configuration with $M=23$, corresponding to the experimental setup. 
+Right: FEM mesh used for the CVFEM simulations.}
+    \label{fig:Meshes}
+\end{figure}
+
+
+
+\subsection{Inversion setup and outputs}\label{inv_outputs}
+
+An all-at-once inversion strategy is used, in which measurements from all observation times are assimilated simultaneously; a sequential variant could also be employed \citep{Iglesias_2018,MC}. EKI is applied as described in Section~\ref{subsec:approx}. After convergence, the posterior ensemble $\{\bfu^{(j)}\}_{j=1}^J$ is mapped through the parametrisation $\mathcal{P}$ to obtain samples of the physical inputs $\{\bfu_{\mathrm{FM}}^{(j)}\}_{j=1}^J$. Posterior means and standard deviations of permeability and porosity, together with posterior probabilities of central defects and race-tracking regions, are then computed from this ensemble.
+
+To assess sensitivity to ensemble size, results are reported for $J\in\{500,1000,5000\}$. Computations were performed on the University of Nottingham HPC system using a parallel MATLAB implementation of the CVFEM solver \citep{Zenodo} coupled with EKI, with forward evaluations distributed across 90 CPU cores. The number of EKI iterations, wall–clock times, and parameter-to-measurement evaluations are summarised in Table~\ref{tab:full_EKI}.
+
+Posterior means, standard deviations, and defect probabilities are shown in Fig.~\ref{fig:full_EKI1} for the dense sensor layout ($M=100$) and in Fig.~\ref{fig:full_EKI2} for the sparse layout ($M=23$), together with prior statistics computed from $J=5000$ samples (Section~\ref{sec:parameterisation}). The dense configuration yields reconstructions closest to the ground truth, with accurate localisation of both central defects and race-tracking regions. Under sparse sensing, accuracy decreases but the main geometric features remain identifiable, indicating robustness under practical sensor constraints. For $M=100$, results are relatively insensitive to ensemble size, with $J=500$ already adequate. For $M=23$, larger ensembles improve reconstruction quality, with $J=5000$ performing best. However, the timings in Table~\ref{tab:full_EKI} show that full-model EKI remains computationally expensive even with parallelisation, motivating the surrogate-accelerated approach introduced next.
+
+Additional results for the marginal posterior distributions of scalar parameters (viscosity, inlet–pressure parameters, and regional porosities/permeabilities) are reported in Section S1 of the \textit{Supplementary Material}. Since the primary quantities of interest are the spatial log–permeability and porosity fields, these scalar posteriors are not examined in detail here. In brief, several scalar parameters are only weakly constrained by pressure data and remain prior-dominated, reflecting structural non-identifiability in the governing equations. In particular, permeability and viscosity are primarily informed through their ratio (hydraulic conductivity), rather than individually.
+
+Although acceptable reconstructions can be obtained with moderate ensemble sizes, the results above indicate that larger ensembles are preferable, especially under sparse sensing. The resulting computational cost of full-model EKI quickly becomes prohibitive. The next section therefore introduces a DeepONet surrogate for the parameter-to-measurements map $\GG$, enabling substantial acceleration of EKI while maintaining posterior accuracy.
+
+
+
+\begin{table}[ht]
+\centering
+\caption{EKI performance versus ensemble size $J$ for two sensor layouts.}
+\label{tab:eki_perf_J}
+\begin{tabular}{@{}r ccc ccc@{}}
+\toprule
+& \multicolumn{3}{c}{$M=100$ sensors} & \multicolumn{3}{c}{$M=23$ sensors} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$J$ & Time (min) & $N_{\text{iter}}$ & \#~$\GG$ evals & Time (min) & $N_{\text{iter}}$ & \#~$\GG$ evals \\
+\midrule
+500  & 12.99 & 9 & 4500 & 18.48 & 13 & 6500 \\
+1000 & 30.11 & 11 & 11000 & 43.52 & 16 & 16000\\
+5000 & 160.24 & 12 & 60000 & 212.96 & 16 & 80000 \\
+\bottomrule
+\end{tabular}\label{tab:full_EKI}
+\end{table}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.9\linewidth,clip,trim=0 2cm 0 0]{Fig6.png}
+    \caption{Results for the $M=100$ sensor configuration. First column: ground–truth log-permeability, $\log K^{\dagger}$, and porosity, $\phi^{\dagger}$. Second column: prior statistics. Third to fifth columns: posterior statistics obtained with ensemble sizes $J=500$, $J=1000$, and $J=5000$, respectively. From top to bottom: mean of log-permeability, $\overline{\log K}$, mean of porosity, $\overline{\phi}$, standard deviation of log-permeability, $\mathrm{STD}(\log K)$, standard deviation of porosity, $\mathrm{STD}(\phi)$, probability of central defects, $\mathbb{P}_{\mathrm{def}}$, and probability of race-tracking, $\mathbb{P}_{\mathrm{RT}}$. The geometry of the true central defects is shown in white in the fifth row, while the true race-tracking geometry is shown in the bottom row.}    \label{fig:full_EKI1}
+\end{figure*}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.9\linewidth,clip,trim=0 2cm 0 0]{Fig7.png}
+     \caption{Results for the $M=23$ sensor configuration. See detailed description in Fig.~\ref{fig:full_EKI1}.}   
+    \label{fig:full_EKI2}
+\end{figure*}
+
+
+
+
+\section{Surrogate modelling via neural operators} \label{sec: Surrogate}
+
+The primary computational bottleneck of EKI, and of sampling-based methods more generally, arises from the need to evaluate the parameter-to-measurement map $\GG$ a large number of times. Following from Eq. \eqref{eq:param10}, this involves the following compositions:
+\[
+\GG : \bfu 
+   \xrightarrow{\;\;\mathcal{P}\;\;} (\log K,\phi,\mu,P_{I},\lambda,\beta,\chi)
+   \xrightarrow{\;\;\FF\;\;} (p,f)
+   \xrightarrow{\;\;\OO\;\;} \GG(\bfu).
+\]
+Thus, the forward operator must be evaluated for every proposed sample. Note that the cost of evaluating $\mathcal{P}$ and  $\OO$ is negligible compared to the evaluation of $\FF$, which requires solving the moving boundary problem described in Section~\ref{sec:forward_operator}, making it computationally intensive. Since $\GG$ must be recomputed for every proposed sample during inference, direct use of $\FF$ becomes the principal bottleneck.
+
+To alleviate the computational cost of repeated forward solves in the Bayesian inversion procedure, a neural operator surrogate of the forward map is constructed. Specifically, a neural operator $\FF_{s}$ with trainable parameters $\theta$ is introduced to approximate $\FF$:
+\begin{eqnarray}
+\FF[\bfu_{\text{FM}}](\bfx,t)=\left[\begin{array}{c}
+    p[\bfu_{\text{FM}}](\bfx,t)\\
+    f[\bfu_{\text{FM}}](\bfx,t)\end{array}\right]\approx \left[\begin{array}{c}
+    p_{s}[\bfu_{\text{FM}}](\bfx,t)\\
+    f_{s}[\bfu_{\text{FM}}](\bfx,t)\end{array}\right]=:\FF_{s}[\bfu_{\text{FM}};\theta](\bfx,t), \quad \forall (\bfx,t)\in D\times [0,T].
+\end{eqnarray}
+In contrast to most existing approaches for RTM inversion (see e.g. \citep{stieber2023inferring,MC,González} and references therein), the goal is not to approximate a fixed discretisation of the PDE, but rather to approximate the operator $\FF$ itself, that is, the pressure and filling factors at any point in space and time. This operator-learning perspective ensures that the surrogate captures the mapping between inputs and outputs at a functional level, thereby generalising across discretisations, domains, and experimental setups. This is particularly useful in the RTM setting, where sensor locations and observation times may vary between experiments. 
+
+A powerful approach for such operator learning is the DeepONet, first proposed by \citet{lu2021learning}. DeepONet extends classical neural networks to learn mappings between function spaces, thereby providing a principled way to approximate nonlinear operators. Since its introduction, DeepONet and its variants have been successfully applied to a broad range of problems, including solving parametric PDEs \citep{lu2021learning,LI2025128675,Lu2022}. In this work, a variant of DeepONet is employed to construct $\FF_{s}$ as a surrogate for the costly operator $\FF$. Once trained offline, $\FF_{s}$ yields sub-second evaluations of the forward map, making it ideally suited for use in EKI. 
+
+Although the inversion is formulated in an infinite-dimensional setting, the input parameter $\bfu_{\mathrm{FM}}$ consists of both function-valued components $(\log K,\phi)$ and a small number of scalar parameters $(\mu,P_I,\lambda,\beta,\chi)$. The forward map $\FF$ therefore acts on a product space combining infinite-dimensional function inputs with finite-dimensional components. The operator-learning task remains inherently infinite-dimensional, as both the dominant inputs and outputs are field-valued, with the latter evolving over space and time. Neural operator architectures, and in particular DeepONet, naturally accommodate such mixed inputs through separate encoding branches, as described below. In particular, different inlet pressure conditions, fluid viscosities, and sensor configurations can be treated within a single emulator. While alternative neural operator architectures could also be employed, DeepONet provides a direct and modular construction for the mixed-input, query-based setting considered here.
+
+
+\subsection{Building the DeepONet} \label{subsec: Data}
+
+The DeepONet architecture consists of a branch network that encodes the input $\bfu_{\text{FM}}$ and a trunk network that encodes the query spatio-temporal location $(\bfx,t)$ on which the predictions (pressure and filling factor) are required. Both trunk and branch networks typically contain several hidden layers and, in the standard version of DeepONet, their output layers are combined through an inner product. In this work, a variant inspired by the Extended DeepONet recently proposed by \citet{LI2025128675} is adopted, where the output of the branch network is not only combined with the trunk output but is also used to modulate each of the hidden layers of the multilayer perceptron (MLP) for the trunk network. This richer interaction between branch and trunk improves expressiveness and allows the surrogate to better capture complex nonlinear operator mappings. A comparison between the standard (vanilla) DeepONet and the extended variant is provided in Section~S2 of the \textit{Supplementary Material}. %The results show that the extended architecture achieves consistently lower validation errors for both pressure and filling-factor predictions across the considered training configurations. In particular, the extended formulation yields improved accuracy for moderate latent dimensions, while maintaining stable performance as the latent dimension increases. This behaviour is attributed to the enhanced coupling between input-dependent features and coordinate embeddings introduced by the layer-wise modulation.
+
+\paragraph{Branch network}  
+The branch network encodes the inputs $\bfu_{\text{FM}}$ into a latent representation $\mathcal{B}(\bfu_{\text{FM}}) \in \mathbb{R}^{N_{\text{out}}}$. Recall that each input $\bfu_{\text{FM}} = (\log K, \phi, \mu, P_{I}, \lambda, \beta, \chi)$ contains two functional components $(\log K, \phi)$ and five scalar components $(\mu, P_{I}, \lambda, \beta, \chi)$. Accordingly, two input branch networks are employed: (1) a convolutional U-Net encoder applied to the field inputs $(\log K,\phi)$, yielding $\mathcal{B}_{\text{fields}}$, and (2) a MLP applied to the scalar inputs $(\mu, P_{I}, \lambda, \beta, \chi)$, yielding $\mathcal{B}_{\text{scalars}} \in \mathbb{R}^{N_{\text{out}}}$. The scalar MLP consists of 3 hidden layers.  
+
+For the field encoder, the raw inputs $(\log K, \phi)$ are augmented with positional encodings of the spatial grid coordinates before being passed to the U-Net. Incorporating positional information is standard practice in neural operator learning and related architectures, as it provides the network with explicit knowledge of spatial location and scale. This enrichment helps the branch network disentangle spatial variability in the input fields and facilitates alignment with the trunk network that processes spatio-temporal queries.  
+
+The two branch outputs are then combined multiplicatively:  
+\begin{equation}
+\mathcal{B}[\bfu_{\text{FM}};\theta_{\text{branch}}] 
+= \mathcal{B}_{\text{fields}} \odot \mathcal{B}_{\text{scalars}},
+\end{equation}
+where $\odot$ denotes element-wise multiplication, and $\theta_{\text{branch}}$ is the combined set of trainable parameters for $\mathcal{B}_{\text{fields}}$ and $\mathcal{B}_{\text{scalars}}$. An overview of the full architecture is shown in Fig.~\ref{fig:deeponet_architecture}.
+
+% ==== Preamble (add to your LaTeX preamble) ====
+% \usepackage{tikz}
+% \usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.misc}
+
+% ==== Figure ====
+\begin{figure}
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  >=Latex,
+  arr/.style={-{Latex[length=2.2mm]}, thick},
+  blk/.style={draw, rounded corners, minimum width=2.9cm, minimum height=0.9cm, fill=gray!5},
+  conv/.style={draw, rounded corners, minimum width=3.8cm, minimum height=1.05cm, fill=blue!5},
+  pool/.style={draw, rounded corners, minimum width=3.8cm, minimum height=0.85cm, fill=blue!2},
+  bott/.style={draw, rounded corners, minimum width=3.8cm, minimum height=1.05cm, fill=blue!8},
+  head/.style={draw, rounded corners, minimum width=4.1cm, minimum height=0.95cm, fill=green!6},
+  prod/.style={draw, circle, minimum size=7mm, thick, fill=orange!10},
+  neuron/.style={circle, draw, fill=purple!6, minimum size=5.0mm, inner sep=0pt},
+  dots/.style={font=\Large, inner sep=0pt},
+  box/.style={draw, rounded corners, inner sep=3mm}
+]
+
+% =======================
+% Field branch (left)
+% =======================
+\node[blk] (field_in) {$\displaystyle \big(\log K(x,y),\phi(x,y),x,y\big) \in \mathbb{R}^{4\times H \times W}$};
+
+\node[conv, below=15mm of field_in] (enc1) {DoubleConv $4\!\to\!64$ (Conv$\!\to$BN$\!\to$ReLU)$\times 2$};
+\node[pool, below=4mm of enc1] (pool1) {MaxPool $H\!\times\!W \to \frac{H}{2}\!\times\!\frac{W}{2}$};
+
+\node[conv, below=5mm of pool1] (enc2) {DoubleConv $64\!\to\!128$ (Conv$\!\to$BN$\!\to$ReLU)$\times 2$};
+\node[pool, below=4mm of enc2] (pool2) {MaxPool $\frac{H}{2}\!\times\!\frac{W}{2} \to \frac{H}{4}\!\times\!\frac{W}{4}$};
+
+\node[conv, below=5mm of pool2] (enc3) {DoubleConv $128\!\to\!256$ (Conv$\!\to$BN$\!\to$ReLU)$\times 2$};
+\node[pool, below=4mm of enc3] (pool3) {MaxPool $\frac{H}{4}\!\times\!\frac{W}{4} \to \frac{H}{8}\!\times\!\frac{W}{8}$};
+
+\node[bott, below=5mm of pool3] (bottleneck) {Bottleneck: DoubleConv $256\!\to\!512$};
+
+\node[head, below=5mm of bottleneck] (flatten) {Flatten $\Rightarrow \mathbb{R}^{512\cdot \frac{H}{8}\cdot \frac{W}{8}}$};
+\node[head, below=4mm of flatten] (headlin) {Linear $\,512\cdot\frac{H}{8}\cdot\frac{W}{8}$};
+
+% --- Group box for field branch (U-Net) ---
+\node[box, fit=(enc1)(pool1)(enc2)(pool2)(enc3)(pool3)(bottleneck)(flatten)(headlin)] (unetbox) {};
+
+% --- place label BELOW input, above unetbox ---
+\node[below=6mm of field_in.south, align=center] (unetlabel) {%
+  Field branch (U-Net encoder)
+};
+
+% --- arrow from field input down into the label ---
+\draw[arr] (field_in.south) -- (unetlabel.north);  
+
+% --- label BELOW the U-Net box ---
+\node[below=2mm of unetbox.south, align=center] (unetlabel2) {%
+  $\mathcal{B}_{\text{fields}}[\log K,\phi]\in \RR^{N_{\text{out}}}$
+};
+%\node[below=10mm of headlin] (bf) {$b_f(u_f)\in\mathbb{R}^{p}$};
+
+%\draw[arr] (field_in) -- (enc1);
+\draw[arr] (enc1) -- (pool1);
+\draw[arr] (pool1) -- (enc2);
+\draw[arr] (enc2) -- (pool2);
+\draw[arr] (pool2) -- (enc3);
+\draw[arr] (enc3) -- (pool3);
+\draw[arr] (pool3) -- (bottleneck);
+\draw[arr] (bottleneck) -- (flatten);
+\draw[arr] (flatten) -- (headlin);
+\draw[arr] (headlin) -- (unetlabel2);
+% =======================
+% Scalar branch (right) — custom connection style
+% =======================
+
+\node[blk, right=4.6cm of field_in] (scalar_in)  {$(\mu,P_{I},\lambda,\beta,\chi) \in \mathbb{R}^{5}$};
+
+% Layout params
+\coordinate (mlpX) at ($(scalar_in.south) + (0,-2.0)$);
+
+\def\nsep{0.6}     % horizontal spacing between neurons
+\def\lysep{1.2}    % base vertical spacing between layers
+
+% ---- Input layer: 5 explicit scalars ----
+\node[neuron] (in1) at ($(mlpX)+(-2*\nsep,0)$) {$\mu$};
+\node[neuron] (in2) at ($(mlpX)+(-1*\nsep,0)$) {$P_{I}$};
+\node[neuron] (in3) at ($(mlpX)+(0,0)$)        {$\lambda$};
+\node[neuron] (in4) at ($(mlpX)+(\nsep,0)$)    {$\beta$};
+\node[neuron] (in5) at ($(mlpX)+(2*\nsep,0)$)  {$\chi$};
+%\node[below=1mm of in3] {\scriptsize $\mathbb{R}^{5}$};
+
+% ---- Hidden Layer 1 (7 nodes) ----
+% ---- Hidden Layer 1: 2 nodes + dots + 2 nodes ----
+\node[neuron] (hA1) at ($(mlpX)+(-3*\nsep,-\lysep)$) {};
+\node[neuron] (hA2) at ($(mlpX)+(-2*\nsep,-\lysep)$) {};
+\node[dots]   (hAdots) at ($(mlpX)+(0,-\lysep)$) {$\cdots$};
+%\node[neuron] (hA3) at ($(mlpX)+( 2*\nsep,-\lysep)$) {};
+\node[neuron] (hA4) at ($(mlpX)+( 3*\nsep,-\lysep)$) {};
+%\node[below=1mm of hAdots] {\scriptsize Linear($d_s\!\to\!h$)+ReLU};
+
+
+% ---- Vertical dots block (more layers) ----
+\node[dots] (vhdots) at ($(mlpX)+(0,-2.2*\lysep)$) {$\vdots$};
+
+% ---- Output layer (2 nodes, dots, 2 nodes) ----
+% ---- Output layer with labels below neurons ----
+\node[neuron, fill=purple!12, label=below:$s_{1}$]   (o1) at ($(mlpX)+(-3*\nsep,-5.0*\lysep)$) {};
+\node[neuron, fill=purple!12, label=below:$s_{2}$]   (o2) at ($(mlpX)+(-2*\nsep,-5.0*\lysep)$) {};
+\node[dots] (oDots) at ($(mlpX)+(0,-5.0*\lysep)$) {$\cdots$};
+%\node[neuron, fill=purple!12, label=below:$s_{N_{\text{out}}}-1$] (o3) at ($(mlpX)+( 2*\nsep,-5.0*\lysep)$) {};
+\node[neuron, fill=purple!12, label=below:$s_{N_{\text{out}}}$]   (o4) at ($(mlpX)+( 3*\nsep,-5.0*\lysep)$) {};
+
+% ---- Connections ----
+% Input -> Hidden1: FULLY CONNECTED
+% Input -> Hidden1 (fully connected)
+\foreach \a in {in1,in2,in3,in4,in5}{
+  \foreach \b in {hA1,hA2,hA4}{
+    \draw[gray!60] (\a) -- (\b);
+  }
+}
+
+% Hidden1: for EACH node (hA1,hA2,hA3,hA4), draw THREE short stubs downward
+\foreach \n in {hA1,hA2,hA4}{
+  \draw[gray!60] (\n) -- ($(\n)+(-0.25,-1.0)$);
+  \draw[gray!60] (\n) -- ($(\n)+( 0.00,-1.0)$);
+  \draw[gray!60] (\n) -- ($(\n)+( 0.25,-1.0)$);
+}
+% Vertical dots (no direct cross-layer connections)
+
+% Hidden2: for EACH node, draw THREE short straight stubs coming in from above
+% ---- Hidden Layer 2: 2 nodes + dots + 2 nodes ----
+\node[neuron] (hB1) at ($(mlpX)+(-3*\nsep,-3.6*\lysep)$) {};
+\node[neuron] (hB2) at ($(mlpX)+(-2*\nsep,-3.6*\lysep)$) {};
+\node[dots]   (hBdots) at ($(mlpX)+(0,-3.6*\lysep)$) {$\cdots$};
+%\node[neuron] (hB3) at ($(mlpX)+( 2*\nsep,-3.6*\lysep)$) {};
+\node[neuron] (hB4) at ($(mlpX)+( 3*\nsep,-3.6*\lysep)$) {};
+%\node[below=1mm of hBdots] {\scriptsize Linear($h\!\to\!h$)+ReLU};
+
+
+% Hidden2 -> Output (fully connected; example with o1..o7 adjust as needed)
+% Hidden2 -> Output: fully connected
+\foreach \a in {hB1,hB2,hB4}{
+  \foreach \b in {o1,o2,o4}{
+    \draw[gray!60] (\a) -- (\b);
+  }
+}
+% Hidden2: for EACH node (hB1,hB2,hB3,hB4), draw THREE short stubs coming in from above
+\foreach \n in {hB1,hB2,hB4}{
+  \draw[gray!60] (\n) -- ($(\n)+(-0.25,1.0)$);
+  \draw[gray!60] (\n) -- ($(\n)+( 0.00,1.0)$);
+  \draw[gray!60] (\n) -- ($(\n)+( 0.25,1.0)$);
+  }
+
+% --- single MLP box (no inline label) ---
+\node[box, fit=(in1)(in5)(o1)(o4), inner ysep=4mm] (mlpbox) {};
+
+% label directly below (centered)
+\node[below=8mm of scalar_in.south, align=center] (mlplabel) {%
+  Scalar branch (MLP: fully connected)
+};
+
+% arrow jogs sideways, then down to avoid overlap
+% draw a vertical arrow from scalar_in downwards,
+% then stop just before the label above mlpbox
+\draw[arr] (scalar_in.south) -- ++(0,-4mm) -- ($(mlplabel.south)+(0,5mm)$);
+
+%\draw[arr] (scalar_in.south) -- ++(0,-6mm) -- ++(0,-4mm) coordinate(tmp) -- (mlplabel.south);
+
+
+% --- arrow from scalar input box to the LABEL ---
+%\draw[arr] (scalar_in.south) -- (mlplabel.south);
+% --- second label BELOW the MLP box ---
+\node[below=2mm of mlpbox.south, align=center] (mlplabel2) {%
+  $\mathbf{s}=\mathcal{B}_{\text{scalars}}[\mu, P_{I}, \lambda, \beta, \chi] \in \RR^{N_{\text{out}}}$
+};
+
+% =======================
+% Fusion (elementwise product LOWER DOWN)
+% =======================
+% Center of scalar-branch output row
+\coordinate (outs_center) at (o2.south);
+% Midpoint between headlin and scalar-branch output center
+\coordinate (fusion_anchor) at ($(headlin.south)!0.5!(outs_center)$);
+
+% Product node lower down (adjust -6.2cm as desired)
+\node[prod] (prodnode) at ($(fusion_anchor)+(0,-4.2cm)$) {$\odot$};
+
+% Arrows into the product node
+\draw[arr, densely dotted] (unetlabel2) to[out=-90, in=180] (prodnode); % field branch (dotted), into center
+% ADD this new scalar line (dotted, from the MLP box):
+\draw[arr, densely dotted] (mlplabel2) to[out=-90, in=0] (prodnode);
+
+% Label and gates box below the product
+\node[below=3.2mm of prodnode] {\scriptsize elementwise product};
+\node[blk, minimum width=5.4cm] (gates)
+      at ($(prodnode.south) + (0,-8mm)$)
+      {Branch output (gates) $\mathcal{B}[\bfu_{\text{FM}};\theta_{\text{branch}}] = \mathcal{B}_{\text{fields}}[\log K,\phi] \odot \mathcal{B}_{\text{scalars}}[\mu, P_{I}, \lambda, \beta,\chi]\in \RR^{N_{\text{out}}}$};
+      
+%\node[blk, below=8mm of prodnode, minimum width=5.4cm] (gates) {Branch output (gates) \\ $b(u_f,u_s)=b_f \odot b_s \in \mathbb{R}^{p}$};
+\draw[arr] (prodnode) -- (gates);
+
+% Group box for field branch
+%\node[box, fit=(enc1)(pool1)(enc2)(pool2)(enc3)(pool3)(bottleneck)(flatten)(headlin),
+%      label={[align=left]south:Field branch (U\hbox{-}Net encoder $\to$ vector)}] {};
+
+% Notes
+%\node[below=2mm of gates, align=left] {\scriptsize Input channels: $\color{red}{4}$ (includes positional encodings);\quad $p=\texttt{output\_dim},\ h=\texttt{scalar\_hidden}$.};
+ \node[box, fit=(current bounding box)] {};
+
+
+\end{tikzpicture}
+\caption{Architecture of the DeepONet branch network. The field branch (left) is a U-Net encoder that processes spatially distributed inputs consisting of the log-permeability, porosity, and positional encodings of the spatial coordinates. Each \emph{DoubleConv} block denotes two successive convolutional layers with batch normalisation (BN) and ReLU activations. The scalar branch (right) is a fully connected multilayer perceptron (MLP) acting on global scalar parameters. The outputs of the two branches are combined via element-wise multiplication to form a gating vector that modulates the trunk network.}
+
+%\caption{Architecture of the DeepONet variant. The left branch (U-Net encoder) processes spatially distributed inputs (log-permeability, porosity, and coordinates), the right branch (MLP) processes scalar parameters (viscosity, inlet pressure, etc.), and their outputs are fused via element-wise product. \color{red}{This needs work}}
+\label{fig:deeponet_architecture}
+\end{figure}
+
+The use of two distinct branch networks is consistent with recent extensions of DeepONet for multi-modal and multi-input operators (e.g., MIONet \citep{MIONet}, U-DeepONet \citep{UDeepONet}, EDeepONet \citep{LI2025128675}). These studies highlight that treating heterogeneous inputs (fields vs.\ scalars, or functions vs.\ parameters) with separate encoders improves both expressivity and training efficiency, as each encoder can be tailored to the nature of the input. While both branch networks can, in principle, be chosen as multilayer perceptrons, for highly variable fields a CNN-based architecture is often preferable to efficiently extract spatial features. Here, the CNN-based encoder extracts spatial correlations from the field data $(\log K,\phi)$, while the MLP is well suited for the lower-dimensional scalar parameters. The multiplicative fusion then captures their joint effect in the latent representation. In summary, the branch network provides a \emph{global context} vector that conditions the surrogate model on the full set of physical parameters.  
+
+\paragraph{Trunk network}  
+The trunk network takes as input the space-time coordinates $(\bfx,t) \in D \times [0,T] \subset \mathbb{R}^3$, which are first mapped into a higher-dimensional Fourier feature space. This embedding enriches the representation of both spatial and temporal variations by providing sinusoidal basis functions at multiple frequencies. The embedded input is then processed by a sequence of fully connected layers. The trunk network consists of $N_{\ell}$ affine layers in total (including the encoder layer), which defines its depth and is varied in our experiments.
+  
+At each layer, the pre-activations are modulated by a shared gating signal provided by the branch network output $\mathcal{B}[\bfu_{\text{FM}};\theta_{\text{branch}}]$. The gating is applied in an affine, element-wise manner (FiLM-style) and followed by a nonlinear GELU activation. This procedure is repeated across all trunk layers, producing a hidden representation that integrates the coordinate information with the branch-supplied modulation.  
+
+Finally, the hidden representation is split into two disjoint channel groups: one of dimension $N_{\text{out}}^{p}$ for the pressure head and one of dimension $N_{\text{out}}^{f}$ for the filling-factor head. The filling-factor output is obtained by applying a logistic sigmoid to the corresponding linear head, ensuring values lie in $[0,1]$. Each slice is thus mapped to a scalar output through its dedicated linear layer. The detailed forward pass of the trunk is summarised in Algorithm~\ref{alg:trunk}. In summary, the trunk network provides a \emph{local coordinate embedding} that captures spatial–temporal variability, modulated by the global context supplied by the branch. 
+
+\SetAlgoNlRelativeSize{-1}
+%\renewcommand{\baselinestretch}{1.5}
+\SetKwInput{KwInput}{Input}
+\SetKwInput{KwOutput}{Output}
+
+
+\begin{algorithm}
+\caption{Forward pass of the trunk network}
+\label{alg:trunk}
+\LinesNumbered
+\DontPrintSemicolon
+\KwInput{
+Augmented trunk input $\mathbf{z}=(\bfx,t)\in\mathbb{R}^{3}$;
+shared branch gate $\mathbf g=\mathcal{B}[\bfu_{\text{FM}};\theta_{\text{branch}}] \in\RR^{N_{\mathrm{out}}}$;
+number of trunk layers $N_\ell$;
+Number of Fourier frequencies $N_{\mathrm{freq}}$;
+output dimensions $(N_{\mathrm{out}}^{p},N_{\mathrm{out}}^{f})$ with
+$N_{\mathrm{out}}=N_{\mathrm{out}}^{p}+N_{\mathrm{out}}^{f}$.
+}
+
+\BlankLine
+\textbf{Fourier embedding of trunk input:} $\gamma(\mathbf{z}) \gets
+\Big[
+\sin(2\pi\,2^k \mathbf{z}),
+\cos(2\pi\,2^k \mathbf{z})
+\Big]_{k=0}^{N_{\mathrm{freq}}-1}
+\in \mathbb{R}^{6N_{\mathrm{freq}}}$
+\BlankLine
+
+\textbf{Augment trunk input:} $\tilde{\mathbf{z}} \gets [\mathbf{z},\gamma(\mathbf{z})]
+\in \mathbb{R}^{3+6N_{\mathrm{freq}}}$
+\BlankLine
+\textbf{Encoder layer:}
+\[
+\mathbf h_{\mathrm{pre}}^{(0)} \gets W^{(\mathrm{enc})}\tilde{\mathbf z}+b^{(\mathrm{enc})}
+\]
+\BlankLine
+
+\For{$\ell = 0$ \KwTo $N_{\ell}-1$}{
+    Form shared affine gate: $\tilde{\mathbf g}^{(\ell)} \gets a^{(\ell)}\odot \mathbf g + b_g^{(\ell)}$
+    
+    Apply gating and activation: $\mathbf h^{(\ell)} \gets \mathrm{GELU}\!\left(\mathbf h_{\mathrm{pre}}^{(\ell)}\odot \tilde{\mathbf g}^{(\ell)}\right)$
+    
+    \If{$\ell < N_{\ell}-1$}{
+        Next linear layer: $\mathbf h_{\mathrm{pre}}^{(\ell+1)} \gets W^{(\ell)}\mathbf h^{(\ell)} + b^{(\ell)}$        
+    }
+}
+
+\BlankLine
+\textbf{Channel split:} $\mathbf h_p \gets \mathbf h^{(N_\ell-1)}_{1:N_{\mathrm{out}}^{p}},
+\qquad
+\mathbf h_f \gets \mathbf h^{(N_\ell-1)}_{N_{\mathrm{out}}^{p}+1:N_{\mathrm{out}}}$
+\BlankLine
+
+\textbf{Output heads:}
+\[
+p_{\mathrm{out}} \gets w_p^\top \mathbf h_p + b_p,
+\qquad
+f_{\mathrm{out}} \gets \textrm{Sigmoid}(w_f^\top \mathbf h_f + b_f)
+\]
+\BlankLine
+
+\KwOutput{ Outputs $(p_{\text{out}}[\bfu_{\text{FM}}], f_{\text{out}}[\bfu_{\text{FM}}]) \in \mathbb{R}^2$.}
+\end{algorithm}
+
+
+The set of trunk network parameters given in Algorithm~\ref{alg:trunk} is denoted by
+\[
+\theta_{\mathrm{trunk}}
+=
+\Big\{
+W^{(\mathrm{enc})}, b^{(\mathrm{enc})},
+\{W^{(\ell)}, b^{(\ell)}\}_{\ell=0}^{N_\ell-2},
+\{a^{(\ell)}, b_g^{(\ell)}\}_{\ell=0}^{N_\ell-1},
+w_p, b_p, w_f, b_f
+\Big\}.
+\]
+
+and the total set of trainable parameters by $\theta = \theta_{\text{branch}} \cup \theta_{\text{trunk}}$. The surrogate is finally defined as
+\begin{align}
+\mathcal{F}_{s}[\bfu_{\text{FM}};\theta](\bfx,t)
+:= 
+\begin{bmatrix} 
+p_{s}[\bfu_{\text{FM}}](\bfx,t) \\[0.3em]
+f_{s}[\bfu_{\text{FM}}](\bfx,t)
+\end{bmatrix} %\nonumber \\
+= 
+\begin{bmatrix} 
+p_{\text{out}}[\bfu_{\text{FM}}](\bfx,t)\;\mathbb{I}_{ f_{\text{out}}[\bfu_{\text{FM}}](\bfx,t) > \delta } \\[0.3em]
+f_{\text{out}}[\bfu_{\text{FM}}](\bfx,t)
+\end{bmatrix}.
+\label{eq:deep10}
+\end{align}
+
+
+
+
+
+
+In words, surrogate predictions for the pressure field are obtained by masking the raw pressure output of the DeepONet using an indicator function that enforces $f_{\text{out}}[\bfu_{\text{FM}}](\bfx,t)>\delta$. As a result, pressure values are retained only in regions where the network predicts that the flow front has passed. This construction is motivated by the physical assumption that pressure is defined only within the saturated region of the domain, corresponding to $f>0$. In the present work, the threshold is set to $\delta=0.9$ which reflects a conservative criterion for classifying a point as saturated, ensuring that pressure predictions are retained only where the network predicts a high degree of confidence that the front has passed. Values of $\delta$ closer to zero were observed to admit spurious pressure predictions in regions close to the interface, while values too close to unity led to unnecessary erosion of the predicted saturated region. In practice, surrogate predictions were found to be robust to moderate variations of $\delta$ in the range $[0.8,0.95]$, with $\delta=0.9$ providing a good balance between robustness to noise in the filling-factor prediction and accurate localisation of the moving front.
+
+
+
+
+\subsection{Training the DeepONet}\label{sec:training}
+
+For training, losses are based on the squared $L^{2}$-error on the spatio-temporal domain $D\times [0,T]$. For pressure, this is defined by 
+\begin{eqnarray}\label{eq:train1}
+\norm{p_{\mathrm{out}}- p}_{L^{2}}^2= \int_{0}^{T}\!\!\int_{D} 
+\Big( p(\bfx,t) - p_{\mathrm{out}}(\bfx,t) \Big)^2 \, d\bfx \, dt,
+\end{eqnarray}
+and a similar expression holds for the filling factor. The overall loss function is given by
+\begin{eqnarray}\label{eq:train2}
+\mathcal{L}\big[p,f,p_{\text{out}},f_{\text{out}} ;\theta\big] := \kappa\,\norm{f-f_{\mathrm{out}}}_{L^{2}}^2
++ \norm{p_{\mathrm{out}}- p}_{L^{2}}^2,
+\end{eqnarray}
+where $\kappa > 0$ is a weighting parameter that balances the contribution of the filling factor and pressure terms. In this work, $\kappa=0.05$ is used as a baseline value, selected to ensure that the two loss components are of comparable magnitude during training. The sensitivity of the method to this parameter is assessed in the \textit{Supplementary Material} Section~S2, where additional experiments with $\kappa=0.005$ and $\kappa=0.5$ are reported. These results indicate that the method is reasonably robust to moderate variations of $\kappa$, while extreme values tend to bias the optimisation towards either pressure or filling-factor accuracy.
+ 
+% measure notation
+Let $\pi$ denote the joint law induced by sampling $\bfu_{\mathrm{FM}}\sim\mathbb{P}(\bfu_{\mathrm{FM}})$ and setting $(p,f)=\mathcal{F}(\bfu_{\mathrm{FM}})$, i.e.
+\(
+\pi := \mathbb{P}(\bfu_{\mathrm{FM}})\otimes \mathcal{F}_{*}\mathbb{P}(\bfu_{\mathrm{FM}}).
+\)
+The training process is then formulated as the minimisation of the expected loss:
+\begin{eqnarray}\label{eq:train3}
+\mathcal{L}_{\text{train}}(\theta):= \mathbb{E}^{\pi}\,\mathcal{L}\big[p,f,p_{\text{out}},f_{\text{out}} ;\theta\big],
+\end{eqnarray}
+where the dependence on $\theta$ arises through the DeepONet trainable parameters that produce the predictions $p_{\mathrm{out}}$ and $f_{\mathrm{out}}$.
+
+To approximate Eq. \eqref{eq:train3}, a set of training samples of the form
+\begin{eqnarray}\label{eq:train4}
+\mathcal{T} := \Big\{ \big(\bfu_{\text{FM}}^{(j)}, p^{(j)}, f^{(j)}\big) \Big\}_{j=1}^{N_{\text{train}}}  \label{eq:training}    
+\end{eqnarray}
+is considered, where, for convenience of notation, the definitions $p^{(j)} := p[\bfu_{\text{FM}}^{(j)}]$ and $f^{(j)} := f[\bfu_{\text{FM}}^{(j)}]$ are used. 
+Analogously, the network predictions are denoted by $p_{\mathrm{out}}^{(j)} := p_{\mathrm{out}}[\bfu_{\text{FM}}^{(j)}]$ and $f_{\mathrm{out}}^{(j)} := f_{\mathrm{out}}[\bfu_{\text{FM}}^{(j)}]$. In Eq.~\eqref{eq:training}, $\bfu_{\text{FM}}^{(j)}\sim \mathbb{P}(\bfu_{\text{FM}})$, i.e. $\bfu_{\text{FM}}^{(j)}$ are samples from the prior on $\bfu_{\text{FM}}$ and, consequently, $(p^{(j)}, f^{(j)})\sim \FF_{*}\mathbb{P}(\bfu_{\text{FM}})$.%, where $\FF_{*}\mathbb{P}(\bfu_{\text{FM}})$.
+
+With this training set, the expected loss is approximated via the empirical risk:
+\begin{eqnarray}\label{eq:train5}
+\mathcal{L}_{\text{train}}(\theta)\approx \frac{1}{N_{\mathrm{train}}}\sum_{j=1}^{N_{\text{train}}}\mathcal{L}\big[p^{(j)},f^{(j)},p_{\text{out}}^{(j)},p_{\text{out}}^{(j)}\big].
+\end{eqnarray}
+
+
+
+\subsubsection{Discretisation}
+
+
+During training, evaluating the loss integrals in Eq.~\eqref{eq:train1} over the full space--time domain is computationally expensive. As is standard in FEM, the spatial $L^2$ inner product is %first 
+approximated using a quadrature rule, i.e., a diagonal approximation of the $L^2$ inner-product matrix, yielding a nodal weighted sum over the mesh \citep{ZienkiewiczTaylor}. This deterministic quadrature is then approximated in a stochastic manner during training by subsampling space-time points, resulting in a Monte Carlo approximation of the loss integrals, as commonly employed in neural operator and physics-informed learning settings \citep{Raissi2019PINNs,kovachki2024Chap9}. Concretely, let $\{\bfx_i\}_{i=1}^{S}$ denote the mesh nodes with the associated weights $\{w_i\}_{i=1}^{S}$ of the %lumped mass 
+diagonal approximation of inner-product matrix, where $w_i>0$ and $\sum_{i=1}^{S} w_i = |D|$, and let $\{t_\ell\}_{\ell=1}^{N_t}$ be uniformly sampled time instances in $[0,T]$. The $L^2$-error is then approximated as
+\[
+\norm{p_{\mathrm{out}}^{(j)}- p^{(j)}}_{L^{2}}^2
+\;\approx\; \frac{T}{N_t}\sum_{\ell=1}^{N_t}\sum_{i=1}^{S} w_i\,
+\bigl(p^{(j)}(\bfx_i,t_\ell)-p_{\mathrm{out}}^{(j)}(\bfx_i,t_\ell)\bigr)^2,
+\]
+with an analogous expression for the filling factor.
+
+
+\subsubsection{Implementation details}
+DeepONet models are implemented in PyTorch and trained with Distributed Data Parallel (DDP) across 3 NVIDIA L40 GPUs (48~GB each) on the Tier 2 Midlands Plus HPC. A batch size of 32 per GPU is used, with data loading handled by DistributedSampler to ensure disjoint, epoch-wise shuffling across ranks. Inputs to the field branch network are normalised to the interval $[0,1]$ on a per-channel basis, while the branch scalars and the pressure targets are standardised. The filling-factor targets are naturally bounded in the interval $[0,1]$ by construction, and therefore no additional scaling or transformation is applied to these outputs during training.  
+
+
+
+Training is performed with weighted Adam, using an initial learning rate of $3\times 10^{-4}$ and a scheduler that halves the learning rate when the validation curve plateaus. Network parameters are checkpointed every 50 epochs, and evaluation metrics are computed offline on the testing set. All models are trained up to a maximum of 450 epochs, which serves as a common upper bound for reporting training time across architectures. 
+
+
+
+
+\subsubsection{Surrogate evaluation metrics}\label{sec:eval_metrics}
+The DeepONet-based surrogate performance is tested on an unseen set of $N_{\text{test}}=10^4$ samples of the form given in Eq.~\eqref{eq:train4}, disjoint from the training set. For each test sample, the relative $L^2$-error is computed, and the mean and standard deviation is reported over the test set:
+\begin{eqnarray}\label{eq:metrics}
+\varepsilon_{p}^{(j)}
+= \frac{\bigl\| p^{(j)} - p_{s}^{(j)} \bigr\|_{L^2}}
+       {\bigl\| p^{(j)} \bigr\|_{L^2}},
+\qquad
+\varepsilon_{f}^{(j)}
+= \frac{\bigl\| f^{(j)} - f_{s}^{(j)} \bigr\|_{L^2}}
+       {\bigl\| f^{(j)} \bigr\|_{L^2}},
+\end{eqnarray}
+where $p_{s}^{(j)}$ and $f_{s}^{(j)}$ are surrogate predictions (see Eq. \eqref{eq:deep10}) obtained using inputs from test samples. The relative $L^2$-error is a natural metric for operator surrogates, as it normalises by the signal energy of each test case, ensuring scale invariance and allowing for fair comparison across heterogeneous samples. For the evaluation of the metrics in Eq.~\eqref{eq:metrics}, the $L^2$ norms are computed using the full discretised $L^2$ inner product induced by the finite element mass matrix on the computational mesh, without stochastic subsampling or quadrature approximation. In this way, the reported errors reflect the surrogate accuracy with respect to the full numerical solution.
+
+
+\subsection{DeepONet performance}
+
+Results are reported for a model with latent dimension $N_{\text{out}}=800$ with $N_{\text{out}}^{p} = N_{\text{out}}^{f} = N_{\text{out}}/2$, trunk depth $N_{\ell}=6$ and $N_{\mathrm{freq}}=6$. An ablation study examining the effect of the trunk depth $N_{\ell}$ and latent output dimension $N_{\text{out}}$ is provided in the \textit{Supplementary Material} Section~S2. The DeepONet is trained using datasets of size $N_{\text{train}} \in \{10{,}000, 20{,}000, 40{,}000\}$, with smaller datasets obtained by random subsampling of the full $40{,}000$-sample training set.  Corresponding training times and parameter counts $|\theta|$ are reported in Table~\ref{table:metrics0}. Generating the full training dataset required approximately $1.8$~hours of wall-clock time using the same computational resources described in Section~\ref{sec:virtual_EKI}. For each dataset, the samples are randomly split into 90\% for training and 10\% for validation. The aim here is to understand the effect of training data size on surrogate accuracy, which will be investigated further in the context of the inverse problem. Training data size is practically relevant since, in realistic scenarios (e.g., 3D simulations \citep{3D}), each training sample may be very costly to generate, and data availability can be sparse. However, it is noted that the training cost associated with large datasets could potentially be reduced by adopting more efficient sampling strategies. In particular, recent work on optimal experimental design for operator learning has shown that training data can be generated in a goal-oriented manner to improve data efficiency \citep{XU2026118675}. Incorporating such strategies in the present setting is a promising direction for future work, especially given the computational cost of generating training data from moving-boundary simulations.
+ 
+
+For the case with $N_{\text{train}}=40{,}000$, the top panel of Fig.~\ref{fig:curves} shows the training and validation curves of the loss per epoch. The validation plateaus after epoch 350 with no clear signs of overfitting. A similar trend is observed for the validation $L^2$-losses in the bottom panel of Fig.~\ref{fig:curves}, where reducing the training set size leads to a higher plateau value of the loss. This is further confirmed in Table~\ref{table:metrics1}, which reports the mean $\pm$ standard deviation of the relative $L^2$-errors for the filling factor and pressure over the validation set. The larger training set achieves the best accuracy, with average errors of $1.19\%$ in pressure predictions and $3.73\%$ in the filling factor.
+
+
+The higher error in the filling factor is expected: unlike pressure, which is a relatively smooth quantity across space and time, the filling factor represents the propagation of a sharp saturation front. Small misalignments in the predicted location of this front can result in disproportionately large $L^2$-errors, even if the overall dynamics are captured well. In other words, the surrogate must learn to reproduce highly non-smooth, discontinuous behaviour, which is inherently more challenging.  
+
+Although the validation loss plateaus after approximately 350 epochs, the surrogate selection criterion is the relative $L^2$ error computed using the full discretised norm. For $N_{\mathrm{train}}=4\times10^{4}$, this test metric continues to decrease up to 450 epochs (e.g., $\epsilon_p$ from $1.26$ to $1.19$ and $\epsilon_f$ from $3.92$ to $3.73$ in Table~\ref{table:metrics1}), hence the 450-epoch checkpoint is retained. Training beyond 450 epochs was not pursued because improvements in the full test-set relative $L^2$ errors after 350 epochs were marginal compared with the variability across test samples, and additional optimisation may increase the risk of overfitting without commensurate gains. 
+
+To illustrate predictive capability, the top panel of Fig.~\ref{fig:Em1} shows $\log K$ and $\phi$ fields from a representative test case. Together with the scalar inputs 
+$$(\mu, P_{I}, \lambda, \beta, \chi)=( 0.1074\,\text{Pa}\cdot \text{s}, 118.86\,\text{kPa},1.1358,  0.2625,  0.5537),$$
+these fields produce the corresponding CVFEM simulator outputs (ground truth), surrogate predictions, and absolute errors for both pressure and filling factor, evaluated at the 2973 mesh nodes. For brevity, five representative time steps are shown. The surrogate captures the pressure distribution and the saturation front with high fidelity, demonstrating accurate recovery of both smooth fields and sharp fronts.
+
+
+The numerical results indicate that $N_{\text{train}}=40{,}000$ and $N_{\text{out}}=800$ provide a good compromise between accuracy, model complexity, and training time. This configuration is adopted for the remainder of this work. The choice of latent dimension is supported by the ablation study in Supplementary Section~S2, which shows that increasing $N_{\text{out}}$ improves accuracy up to $N_{\text{out}}=800$, beyond which the gains are marginal relative to the additional computational cost. Similarly, the selection of a 6-layer trunk ($N_{\ell}=6$) is guided by the same ablation study, which demonstrates that increasing trunk depth enhances predictive performance up to this level, with diminishing returns for deeper architectures. The resulting model, comprising a U-Net for the field branch, a 3-layer MLP for the scalar branch, and a 6-layer trunk, represents a balanced trade-off between representational capacity and computational efficiency, while remaining sufficiently expressive to capture fine-scale features in the input fields, including sharp transitions associated with race-tracking regions.
+
+\subsection{Effect of input variability on operator learning}\label{subsec:variability}
+
+The required training dataset size depends not only on the parametrisation of the input fields but also on their variability. To isolate this effect, a simplified setting is considered in which only the log-permeability field is modelled as a Gaussian random field with Mat\'ern covariance, while porosity is treated as a scalar parameter rather than a spatially varying field. This construction yields spatially continuous input fields and removes discontinuities associated with the geometric parametrisation.
+
+The results, reported in the \textit{Supplementary Material} Section~S2, show that large training datasets are still required when the marginal variance of the input field is high, even in the absence of complex parametrisations or discontinuities. In particular, achieving low approximation error in this setting requires both a large number of training samples and a high-capacity DeepONet model. In contrast, when the marginal variance is reduced, comparable accuracy can be obtained with significantly smaller training size.
+
+These observations indicate that the difficulty of the learning problem is not governed solely by the regularity of the input fields. Instead, it is strongly influenced by the variability and contrast of the permeability, i.e.\ the ratio between its maximum and minimum values. High-variance fields lead to sharper pressure gradients and more complex front dynamics, whereas lower-variance fields result in more uniform front propagation and behaviour closer to that of a standard Darcy flow on a fixed domain.
+
+This experiment highlights that, in the present moving-boundary setting, the effective complexity of the operator is driven primarily by coefficient contrast and variability rather than nominal smoothness. This provides further insight into the training requirements observed for the full problem and supports the discussion in Section \ref{sec:fop} regarding the limited regularity of the forward map.
+
+\begin{table}[t]
+\centering
+\caption{Model complexity, $\vert \theta\vert$, and training time for varied training set size, $N_{\text{train}}$, and latent dimension, $N_{\text{out}}$ and trunk network depth $N_{\ell}$. Results for varying $N_{\text{out}}$ and $N_{\ell}$ are discussed in \textit{Supplementary Material} Section~S2.}
+\label{tab:train_time_dataset}
+\begin{tabular}{c c c c  c}
+\toprule
+$N_{\text{out}}$ &$N_{\text{train}}$ &$N_{\ell}$ & $\vert \theta\vert$ & Training time \\
+\midrule
+800 &$1.0 \times 10^4$ &6& 100M & 3.6h \\
+800 &$2.0 \times 10^4$ &6& 100M & 6.9h \\
+400 &$4.0 \times 10^4$ &6 & 52M & 9.6h \\
+800 &$4.0 \times 10^4$ &6& 100M & 13.2h \\
+1600&$4.0 \times 10^4$ &6& 202M &  21.3h \\
+800 &$4.0 \times 10^4$ &4& 98.9M & 12h \\
+800 &$4.0 \times 10^4$ &2& 97.6M & 10.5h \\
+\bottomrule
+\end{tabular}\label{table:metrics0}
+\end{table}
+
+
+\begin{table}[t]
+\centering
+\caption{Mean/standard deviation of performance metrics defined in Eq.~\eqref{eq:metrics}, vs. epochs for varied dataset sizes.}
+\label{tab:dataset_size}
+\begin{tabular}{r c c c c c c }
+\toprule
+Epoch & \multicolumn{2}{c}{$N_{\text{train}}= 10^{4}$} & \multicolumn{2}{c}{$N_{\text{train}}= 2\times 10^{4}$} & \multicolumn{2}{c}{$N_{\text{train}}= 4\times 10^{4}$} \\
+
+\cmidrule(lr){2-7}
+ & $\epsilon_{p}\,\,[\times 10^{-2}]$ & $\epsilon_{f}\,\,[\times 10^{-2}]$& $\epsilon_{p}\,\,[\times 10^{-2}]$ & $\epsilon_{f}\,\,[\times 10^{-2}]$ & $\epsilon_{p}\,\,[\times 10^{-2}]$ & $\epsilon_{f}\,\,[\times 10^{-2}]$  \\
+\midrule
+50 & 3.75 $\pm$ 1.59 & 10.39 $\pm$ 2.85 & 3.15 $\pm$ 1.28 & 9.39 $\pm$ 2.56 & 2.39 $\pm$ 0.99 & 6.53 $\pm$ 2.05 \\
+100 & 3.08 $\pm$ 1.48 & 8.83 $\pm$ 2.84 & 2.27 $\pm$ 1.10 & 6.94 $\pm$ 2.36 & 1.70 $\pm$ 0.85 & 5.16 $\pm$ 2.01 \\
+150 & 2.89 $\pm$ 1.45 & 8.69 $\pm$ 2.79 & 2.32 $\pm$ 1.01 & 7.33 $\pm$ 2.19 & 1.71 $\pm$ 0.77 & 5.06 $\pm$ 1.87 \\
+200 & 2.31 $\pm$ 1.51 & 6.88 $\pm$ 3.10 & 1.84 $\pm$ 1.03 & 5.52 $\pm$ 2.40 & 1.39 $\pm$ 0.74 & 4.31 $\pm$ 1.82 \\
+250 & 2.46 $\pm$ 1.50 & 7.64 $\pm$ 3.09 & 1.74 $\pm$ 1.07 & 5.34 $\pm$ 2.53 & 1.34 $\pm$ 0.74 & 4.22 $\pm$ 1.83 \\
+300 & 2.35 $\pm$ 1.58 & 7.10 $\pm$ 3.39 & 1.70 $\pm$ 1.07 & 5.39 $\pm$ 2.59 & 1.27 $\pm$ 0.73 & 3.99 $\pm$ 1.78 \\
+350 & 2.24 $\pm$ 1.59 & 6.71 $\pm$ 3.49 & 1.64 $\pm$ 1.06 & 5.00 $\pm$ 2.50 & 1.26 $\pm$ 0.72 & 3.92 $\pm$ 1.81 \\
+400 & 2.24 $\pm$ 1.59 & 6.74 $\pm$ 3.47 & 1.62 $\pm$ 1.07 & 5.04 $\pm$ 2.58 & 1.22 $\pm$ 0.71 & 3.80 $\pm$ 1.81 \\
+450 & 2.22 $\pm$ 1.60 & 6.71 $\pm$ 3.57 & 1.62 $\pm$ 1.08 & 5.18 $\pm$ 2.62 & 1.19 $\pm$ 0.71 & 3.73 $\pm$ 1.83 \\
+
+\bottomrule
+\end{tabular} \label{table:metrics1}
+\end{table}
+
+
+
+
+
+
+%06:32:13 (hh:mm:ss) D=200
+%14:18:41 (hh:mm:ss) D=400
+
+ \begin{figure*}
+    \centering
+    \includegraphics[width=0.6\linewidth]{Fig8.png}
+    \includegraphics[width=0.6\linewidth]{Fig9.png}
+    \caption{Top: Training and validation losses over 300 epochs with $N_{\text{train}}=4\times 10^4$ and $N_{\text{out}}=800$. Bottom: validation loss for varied training set sizes with $N_{\text{out}}=800$ fixed.}
+    \label{fig:curves}
+\end{figure*}
+
+
+
+ \begin{figure*}
+    \centering
+    \includegraphics[width=0.43\linewidth]{Fig10.png}
+    \includegraphics[width=0.86\linewidth]{Fig11.png}
+    \includegraphics[width=0.86\linewidth]{Fig12.png}
+    \caption{Top to bottom: Log-permeability and porosity, sampled from the chosen prior; CVFEM simulation and surrogate prediction for the pressure field at various observation times, along with the absolute error between them; CVFEM simulation and surrogate prediction for the filling factor at various observation times, along with the absolute error between them.}
+    \label{fig:Em1}
+\end{figure*}
+
+
+\section{DeepONet-accelerated inversion} \label{subsec: SurrogateEKI}
+
+
+With the DeepONet surrogate forward model $\mathcal{F}_{s}(\bfu)$, and thus the surrogate parameter-to-measurements map $\GG_{s}=\OO\circ \FF_{s}\circ \mathcal{P}$, EKI can be used to infer the posterior distribution of $\bfu$. However, naively replacing the true parameter-to-measurements map $\GG$ with a surrogate $\GG_{s}$ can introduce bias and overconfidence in the inferred parameters. To address this, surrogate–model discrepancy is explicitly incorporated into the inversion rather than treating $\GG_{s}$ as exact. Specifically, the enhanced modelling-error framework of  \citet{OfflineUQ} is adopted, in which the discrepancy between the high-fidelity forward map and $\GG_{s}$ is characterised offline and propagated through the likelihood during EKI.
+
+For consistency with the inversion performed using the full forward model, EKI is also employed in the surrogate-accelerated setting. It is emphasised, however, that the DeepONet surrogate is not intrinsically tied to EKI and could, in principle, be combined with alternative Bayesian inversion methodologies. Despite the differentiability of the DeepONet architecture itself, the overall parameter-to-observable map remains non-differentiable due to the parametrisation of the permeability and porosity fields, which involves level-set representations and piecewise-defined random fields. Consequently, derivative-based sampling methods, such as gradient-informed or geometric MCMC techniques, are not directly applicable without additional smoothing or reformulation, making a derivative-free ensemble-based approach a natural choice in the present setting.
+
+
+When employing the surrogate within the inversion, the observation model of Eq.~\eqref{eq:inverse_problem} is rewritten in terms of the surrogate:  
+\begin{align}
+    \mathbf{d} =  \boldsymbol{\mathcal{G}}_{s}[\bfu]  + \boldsymbol{\varepsilon} + \bfeta, \qquad \bfeta \sim N(0,\bfGamma),
+\end{align}
+where $\boldsymbol{\varepsilon} := \GG[\bfu] - \GG_{s}[\bfu]$ denotes the surrogate error. The enhanced modelling-error framework works under the assumption that this surrogate error is independent of the inputs $\bfu$, and is normally distributed, i.e.\ $\bm{\varepsilon} \sim N(\bm{\bar{\varepsilon}},\bfSigma)$. By defining $\bfzeta := \bm{\varepsilon} - \bm{\bar{\varepsilon}} + \bfeta$, the observation model can be equivalently expressed as  
+\begin{align}
+    \mathbf{d} - \bar{\boldsymbol{\varepsilon}} = \GG_{s}[\bfu] + \bfzeta, \qquad \bfzeta \sim N(0,\bfGamma+\bfSigma). \label{eq: surr_aug_inv}
+\end{align}
+In practice, $\bar{\boldsymbol{\varepsilon}}$ and $\bfSigma$ are estimated using the sample mean and covariance of surrogate errors computed over a sufficiently large collection of test cases.  
+
+In the framework proposed here, the unseen testing data are used to compute surrogate errors and their corresponding statistics at the measurement points for each sensor configuration. Since the testing and training data are drawn from the same prior distribution of inputs, these errors can be readily obtained by evaluating  
+\[
+\GG_{s}(\bfu^{(j)}) = \OO \circ \mathcal{F}_{s} \circ \mathcal{P}(\bfu^{(j)})
+\]
+for each test sample and comparing with the corresponding high-fidelity outputs, generating the set $\{\GG[\bfu^{(j)}]-\GG_{s}[\bfu^{(j)}]\}_{j=1}^{N_{\text{test}}}$. In other words, error statistics are built directly from test-set predictions without requiring additional forward simulations.  
+
+%For the surrogate with $N_{\text{out}}=400$ and $N_{\text{train}}=40{,}000$, Figure~\ref{fig:surrogate_statistics} (see Appendix~\ref{app: SurrogateError}) illustrates the estimated mean error $\bar{\varepsilon}$ and the standard deviation $\sqrt{\mathrm{diag}(\Sigma)}$. These statistics quantify where the surrogate is more or less reliable across the measurement domain.  
+
+The surrogate-augmented inverse formulation in Eq.~\eqref{eq: surr_aug_inv} is solved in exactly the same way as the original inverse problem described in Section \ref{subsec:BayesApproach}, using Algorithm~\ref{al: EKI} in \ref{app: EKI}. The only changes are the use of surrogate evaluations $\GG_s$, the shifted data $\mathbf{d} - \bm{\bar{\varepsilon}}$, and the inflated covariance $\bfGamma + \bfSigma$. The inclusion of $\bfSigma$ effectively down-weights information from sensor locations, where the surrogate is less accurate, thereby mitigating bias and overconfidence in the inferred posterior.
+
+
+
+\subsection{Synthetic experiments with DeepONet-accelerated EKI} \label{sec: Virtual}
+EKI is applied using the surrogate with $N_{\text{out}}=800$, $N_{\ell}=6$, $\kappa=0.05$ and varying training set sizes. The same synthetic data and initial ensemble of $J=5000$ from Section~\ref{sec:virtual_EKI} are employed. To ensure seamless integration with the surrogate, both DeepONet and EKI are implemented in PyTorch. Unlike the full-model inversions (which exploited CPU parallelism across $\sim$90 cores), all surrogate-based inversions are executed on a single NVIDIA L40 GPU (48~GB); parallelism arises from GPU tensor operations rather than multi-core CPUs. Although the computational bottleneck is GPU-bound, 20 CPU cores were requested solely to provide sufficient host memory under the system’s \texttt{mem-per-cpu} policy (3.85~GB per core, i.e., $\approx 77$~GB total). This headroom was required for data loading and assembling ensemble/observation covariance objects; the extra CPU cores were not used for algorithmic speed-up.
+
+
+As in Section~\ref{inv_outputs}, posterior statistics are computed for all inferred variables. Figure~\ref{fig:example_test1} shows the results of the DeepONet-accelerated EKI inversion for the sensor configuration with $M=100$, while Fig.~\ref{fig:example_test2} displays results for $M=23$ across different surrogate training sizes. For reference, the posterior results from the full-model EKI with $J=5000$ are also included.  Additional diagnostics for the inferred scalar parameters, including posterior histograms, posterior predictive distributions are provided in the \textit{Supplementary Material} (Section S3). The results show that log-permeability and porosity can be inferred very accurately with the DeepONet surrogate when a sufficiently large training set is employed. This effect is most pronounced for the case with fewer sensors ($M=23$): here the inversion problem is more ill-posed, so surrogate accuracy plays a greater role, and larger training sets lead to visibly improved reconstructions. For $M=100$, even $N_{\text{train}}=10{,}000$ produced satisfactory reconstructions. In all cases, race-tracking is well recovered, and central defects are identified within the regions of highest posterior probability.  
+
+The overall inversion performance is summarised in Table~\ref{table:deep-EKI}. Replacing the high-fidelity forward model with the DeepONet surrogate results in speed-ups of approximately two orders of magnitude compared with full-model EKI. The DeepONet-accelerated inversion achieves speed-up factors between approximately $100$ and $200$ for $M=100$ sensors, and between $100$ and $150$ for $M=23$ sensors, depending on the training-set size. In the most realistic configurations, the full inversion is completed within $20$ seconds to $30$~seconds of wall-clock time, compared with several hours for the full-model EKI. The increase in runtime with larger $M$ is expected: a greater number of sensors increases the dimensionality of the observation space, which in turn enlarges the tensors involved in surrogate evaluation and covariance updates within EKI. This leads to higher memory and computational demands, even though each individual evaluation of the surrogate forward map $\GG_s$ remains inexpensive.
+
+Although generating the training dataset and training the DeepONet model incur a substantial offline computational cost (which may, in principle, be comparable to several full EKI inversions), this cost is incurred only once. Once trained, the surrogate enables near–real-time Bayesian inversion, making it suitable for time-critical applications such as adaptive process monitoring and control. Furthermore, the same trained DeepONet model can be reused across different sensor configurations, as demonstrated here for two distinct layouts, without retraining. In an engineering process scenario, the offline training effort is therefore amortised as additional experiments and monitoring campaigns are performed.
+
+
+
+Despite the high accuracy of the surrogate, its inherent discrepancy reduces inversion accuracy compared to the full model. This limitation is compounded by the Gaussian assumption underlying the enhanced modelling–error framework, which is only approximate since surrogate errors are not strictly Gaussian. Consequently, uncertainty may be slightly underestimated and reconstruction quality reduced, particularly for filling-factor predictions. Although the surrogate achieves less than 1.2\% average error in pressure metrics, point-wise errors can be large and non-Gaussian, leading to degraded reconstruction accuracy and inflated posterior uncertainties when used within the inversion. Nevertheless, permeability and porosity variations induced by defects, including race-tracking, are still accurately identified within seconds on a single GPU, highlighting the practical utility of the approach. It is also important to note that the virtual experiments considered here represent an idealised best-case scenario in which the only source of error arises from the surrogate approximation. In realistic settings, additional uncertainties are unavoidable: even with a near-perfect surrogate, the underlying forward model may fail to capture the true physics due to unaccounted source terms, discretisation errors, or incomplete physical modelling.
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=0.9\linewidth]{Fig13.png}
+    \caption{Results for the $M=100$ sensor configuration with $J=5000$. First column: ground–truth log-permeability, $\log K^{\dagger}$, and porosity, $\phi^{\dagger}$. Second column: posterior statistics obtained with full-model EKI (see Fig.~\ref{fig:full_EKI1}). Third to fifth columns: posterior statistics obtained with DeepONet-EKI for training sizes $N_{\text{train}}=10^4$, $N_{\text{train}}=2\times 10^4$, and $N_{\text{train}}=4\times 10^4$, respectively. From top to bottom: mean of log-permeability, $\overline{\log K}$, mean of porosity, $\overline{\phi}$, standard deviation of log-permeability, $\mathrm{STD}(\log K)$, standard deviation of porosity, $\mathrm{STD}(\phi)$, probability of central defects, $\mathbb{P}_{\mathrm{def}}$, and probability of race-tracking, $\mathbb{P}_{\mathrm{RT}}$. The geometry of the true central defects is shown in white in the fifth row, while the true race-tracking geometry is shown in the bottom row.}
+    \label{fig:example_test1}
+\end{figure*}
+
+\begin{figure*}
+    \centering
+    \includegraphics[width=1.0\linewidth]{Fig14.png}
+    \caption{Results for the $M=23$ sensor configuration with $J=5000$. The columns are as described in Fig.~\ref{fig:example_test1}, except for the second column, which presents the posterior statistics obtained from the full-model EKI shown in Fig.~\ref{fig:full_EKI2}.}
+    \label{fig:example_test2}
+\end{figure*}
+
+
+\begin{table}[ht]
+\centering
+\caption{EKI performance, with $J=5000$, $N_{\text{out}}=800$ for two sensor layouts.}
+\label{table:deep-EKI}
+\begin{threeparttable}
+\begin{tabular}{@{}l cc cc cc@{}}
+\toprule
+& \multicolumn{2}{c}{Resources} & \multicolumn{2}{c}{$M=100$ sensors} & \multicolumn{2}{c}{$M=23$ sensors} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & CPU cores & GPUs & Time (s) & $N_{\text{iter}}$ & Time (s) & $N_{\text{iter}}$ \\
+\midrule
+DeepONet-EKI, $N_{\text{train}}=10^4$        & 20 & 1 & 51.976  & 4 & 17.753 & 5 \\
+DeepONet-EKI, $N_{\text{train}}=2\times 10^4$& 20 & 1 & 72.840 & 6 & 23.652 & 7 \\
+DeepONet-EKI, $N_{\text{train}}=4\times 10^4$& 20 & 1 & 83.736 & 7 & 26.664 & 8 \\
+EKI (full model)                              & 90 & 0 & $9.614\times 10^3$ & 12 & $1.278\times 10^4$ & 16 \\
+
+
+
+\bottomrule
+\end{tabular}
+%\begin{tablenotes}\footnotesize
+%\item \emph{Resource note:} Surrogate-based runs are GPU-bound on a single NVIDIA L40 (48\,GB). 
+%20 CPU cores were allocated to provision sufficient host memory under the cluster's \texttt{mem-per-cpu} policy (3.85\,GB/core, $\approx$77\,GB total); the extra CPU cores were not used for algorithmic parallel speedup.
+%\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+
+
+\subsection{Lab experiments with DeepONet-accelerated EKI} \label{sec: Lab}
+
+
+%\subsubsection{Experimental setup} \label{subsec: LabSetup}
+
+The experimental setup here is the same as in the previous work \citep{MC}, where further details can be found. For the laboratory experiments, an injection tool %(Fig.~\ref{fig:tool_annotated}) 
+consisting of a steel base plate and a transparent PMMA cover plate of 90~mm thickness was used. The tool cavity accommodates square specimens with dimensions of $300~ mm \times 300~ mm$. To create unidirectional flow-driving pressure gradients, galleries are machined in the base of the fixture along two opposing edges, serving as the linear inlet and outlet, respectively. A total of 23 pressure sensors were embedded within the tool, supplemented by an additional sensor at the inlet to monitor the injection pressure. All sensors were connected to a data acquisition unit, recording fluid pressures at a rate of 10~Hz. In parallel, a video camera was used to capture the progression of the flow front.
+
+
+All experiments employed a continuous random glass-fibre reinforcement with an areal density of $(210 \pm 15)$~g/m$^2$. The reference lay-up contained seven plies of this material. The overall fibre volume fraction was controlled using a spacer frame positioned between the base and the cover of the mould tool; the frame and sealing elements provided a nominal cavity height of 2.1~mm. Measurements of mould deflection with the reinforcement inserted showed displacements below 0.1~mm for the seven-ply baseline, leading to a porosity of approximately 0.73. 
+%The corresponding permeability of the reinforcement can be approximated by Eq.~\eqref{eq:K_to_phi}.  
+
+To generate inclusions, circular patches of 80~mm diameter were cut from the same reinforcement. Several of these patches were stacked at different through-thickness positions within a lay-up to modify the local porosity and permeability. Adding three extra plies locally reduced the porosity to approximately 0.62. Race-tracking channels were introduced by removing narrow strips of reinforcement at prescribed locations along the specimen edges, and different defect geometries were investigated.  
+
+As the test fluid, a synthetic oil was used. Its viscosity was characterised across a range of temperatures using a Brookfield viscometer, and the viscosity was determined from the temperature–viscosity calibration after measuring the fluid temperature directly before each injection. Experiments were conducted at an inlet (gauge) pressure close to $10^{5}$~Pa. The inlet pressure (after sufficient time) and resin viscosity associated with each run are summarised in Table~\ref{tab:lab-details}. 
+
+Four experimental configurations are considered here:  
+%\begin{itemize}
+%\item 
+\emph{Experiment~1 (no defects):} a reference case with no intentional variations in reinforcement properties;  
+%\item 
+\emph{Experiment~2 (circular defect; no race-tracking):} a specimen containing a centrally located low-porosity circular inclusion;   
+%\item 
+\emph{Experiment~3 (race-tracking only on top and bottom edges):} a specimen where 5~mm wide strips were removed along the edges in the second half of the domain to create race-tracking channels;
+%\item 
+\emph{Experiment~4 (circular defect with race tracking at the top edge):} a specimen combining a central circular defect with an additional 3~mm wide race-tracking channel cut along the top edge.  
+%\end{itemize}
+
+\subsubsection{Inversion outcomes}
+DeepONet-EKI is applied to each of the recorded experimental datasets, assuming measurement noise of $2.5\%$ relative to the signal magnitude. The same initial ensemble ($J=5000$) as in the synthetic experiments (Section~\ref{sec:virtual_EKI}) is employed. For all real-data inversions, the DeepONet surrogate is used with $N_{\text{out}}=800$, $N_{\ell}=6$ and trained on the largest dataset ($N_{\text{train}}=40{,}000$). The DeepONet-acceleration inversion time for each experiment is shown in Table~\ref{table:deep-EKI2}, with each inversion requiring less than 42 s.
+
+Although the reported wall-clock times are of the order of tens of seconds, it is important to note that these inversions are performed in an \emph{all-at-once} setting, in which the complete measurement time series is assimilated simultaneously after completion of the injection process. This choice is made for simplicity and to enable direct comparison with full-model EKI. In practice, however, the proposed framework naturally supports \emph{sequential} or online data assimilation, in which measurements are incorporated incrementally as they become available. In such a setting, the computational cost per assimilation step is significantly reduced, since only a small number of new observations are processed at each time instance. Consequently, when used in a sequential inversion mode, the DeepONet-accelerated EKI is expected to operate close to real time relative to the data acquisition rate, making it suitable for online monitoring and adaptive control during the injection process.
+
+
+Posterior statistics for log-permeability, porosity, and defect probabilities for each experiment are shown in Fig.~\ref{fig:real1}, with prior ensemble statistics included for reference. Histograms of the inferred scalar variables are given in Fig.~\ref{fig:real2}, and posterior predictions at sensor locations are presented in Fig.~\ref{fig:real3}. For the latter, it is worth noticing that the posterior predictions are computed using the DeepONet surrogate with inputs obtained via the DeepONet-EKI framework. The top panel of Fig.~\ref{fig:real3} corresponds to the inlet sensor, where predictions are obtained via the inlet pressure model given by Eq.~\eqref{eq:press} using the ensemble of inferred parameters $(P_{I},\lambda,\beta,\chi)$. To further validate the approach, the full pressure and filling-factor fields are computed using the posterior ensemble means as input to the DeepONet surrogate. These predictions are evaluated on a $256 \times 256$ grid, which is finer than the training mesh, and selected snapshots are displayed in Figs.~\ref{fig:real4} to \ref{fig:real5}.
+
+Figure~\ref{fig:real1} shows that, although the prior assigns some probability to race-tracking in Experiment~1 (no defects) and Experiment~2 (circular defect without race tracking), the posterior probability of race tracking is nearly zero across the domain. However, in Experiment~1, the posterior identifies spurious regions of high defect probability near the edges, and even the centre of the specimen, despite the absence of intentional defects. This suggests that the reinforcement itself is not perfectly homogeneous. Indeed, Fig.~\ref{fig:real4}(a) shows that the experimental fluid front is not straight: at certain times, it lags behind near the edges. The surrogate reproduces this behaviour by assigning lower permeability and porosity in these regions. Similarly, for Experiment~2, the circular defect is correctly identified, but additional low-permeability regions at the top and bottom parts of the domain are again inferred (Fig.~\ref{fig:real4}(b)), compensating for observed lag in the flow front. For Experiments~3 and~4, the posterior distributions clearly capture the intended race-tracking channels with high probability, and in Experiment~4, the central defect is also accurately localized. Yet, in both cases, additional unintended regions of reduced permeability and porosity are detected. Inspection of Figs.~\ref{fig:real4}(c) and (d) suggests that these are again associated with local lagging of the experimental front. In this sense, the inversion interprets delayed propagation as defects, even if they were not manufactured intentionally.
+
+It is important to emphasise, however, that the unintended ``defects'' identified in Experiments~1 to 4 may not correspond to true material flaws. Plausible explanations could be a small amount of deflection of the transparent lid of the injection tool, which would result in increased porosity and faster fluid propagation along the centre line of the tool, or a local decrease in porosity along the reinforcement edges, resulting from the reinforcement being forced into the tool cavity and the occurrence of local fibre rearrangement.
+
+Together, Fig.~\ref{fig:real2} and Table~\ref{tab:post_scalars_real} demonstrate that the scalar parameters are estimated effectively using DeepONet-EKI. Viscosity and asymptotic inlet pressure, in particular, correspond well with the estimated values outlined in Table~\ref{tab:lab-details}, and the porosity estimates are close to the nominal values provided at the beginning of this section. It should also be noted that the distributions of porosity of the race-tracking channels stay close to the priors. This is consistent with the earlier observations. Figure ~\ref{fig:real3} confirms that posterior predictions of sensor measurements remain consistent with the experimental data: all observations fall within the credible intervals of the surrogate-accelerated inversion. In particular, the inlet sensor readings are well reproduced by the inlet pressure model, validating that the inferred parameters $(P_{I},\lambda,\beta,\chi)$ effectively calibrate the model.
+
+\begin{table}[ht]
+\centering
+\caption{EKI performance on lab experiments ($J=5000$, $N_{\text{out}}=800$).}
+\label{table:deep-EKI2}
+\begin{threeparttable}
+\begin{tabular}{@{}l c c c c@{}}
+\toprule
+Experiment & CPU cores & GPUs & Time (s) & $N_{\text{iter}}$ \\
+\midrule
+Experiment 1 & 20 & 1 &  41.894 & 14 \\  % <-- update N_iter if different
+Experiment 2 & 20 & 1 &  38.862  & 14 \\
+Experiment 3 & 20 & 1 & 33.602  & 11 \\
+Experiment 4 & 20 & 1 & 28.547   & 10 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}\footnotesize
+\item \emph{Resource note:} Surrogate-based runs are GPU-bound on a single NVIDIA L40 (48\,GB). 
+Twenty CPU cores were allocated to satisfy the cluster’s \texttt{mem-per-cpu} policy (host-memory provisioning), not for algorithmic speedup.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Fig15.png}
+    \caption{Results for the lab experiments with $J=5000$. First column: prior statistics. Second to fifth columns: posterior statistics obtained with DeepONet-EKI for experiments 1, 2, 3, and 4, respectively. From top to bottom: mean of log-permeability, $\overline{\log K}$, mean of porosity, $\overline{\phi}$, standard deviation of log-permeability, $\mathrm{STD}(\log K)$, standard deviation of porosity, $\mathrm{STD}(\phi)$, probability of central defects, $\mathbb{P}_{\mathrm{def}}$, and probability of race-tracking, $\mathbb{P}_{\mathrm{RT}}$. The geometry of the intended central defects and race-tracking regions (where applicable) are shown in white.}
+    \label{fig:real1}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Fig16.png}
+    \caption{Histograms showing the marginal priors and DeepONet-EKI posteriors for the scalar parameters in each experiment.}
+    \label{fig:real2}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=\linewidth]{Fig17.png}
+    \caption{Top row: experimental data at an additional inlet sensor (not used in the inversion), along with mean and credible regions for $P_I(t)$, constructed by pushing DeepONet-EKI posterior samples of $(P_{I},\lambda,\beta,\chi)$ through the relation in Eq.~\eqref{eq:press}. Remaining rows: experimental data for each lab experiment at various sensors (red), along mean estimates and credible regions (blue), generated by the DeepONet surrogate using samples from the joint DeepONet-EKI posterior distributions.}
+    \label{fig:real3}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    % First subfigure
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Fig18.png}
+        \caption{Experiment 1: no defect}
+        \label{fig:exp1}
+    \end{subfigure}
+    \hfill
+    % Second subfigure
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Fig19.png}
+        \caption{Experiment 2: circular defect}
+        \label{fig:exp2}
+    \end{subfigure}
+    % Third subfigure
+    \caption{(Top of each) Images of the experiment at various times, (middle and bottom of each) filling factor and pressure attained by DeepONet surrogate using the posterior mean of inferred parameters as inputs.}
+    \label{fig:real4}
+\end{figure}
+
+
+\begin{figure}[htbp]
+    \centering
+    % First subfigure
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Fig20.png}
+        \caption{Experiment 3: race tracking only}
+        \label{fig:exp3}
+    \end{subfigure}
+    \hfill
+    % Fourth subfigure
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{Fig21.png}
+        \caption{Experiment 4: circular defect with race tracking}
+        \label{fig:exp4}
+    \end{subfigure}
+
+    \caption{(Top of each) Images of the experiment at various times, (middle and bottom of each) filling factor and pressure attained by DeepONet surrogate using the posterior mean of inferred parameters as inputs.}
+    \label{fig:real5}
+\end{figure}
+
+
+\begin{table}[!hb]
+    \centering
+    \caption{Setup for each lab experiment.}
+    \begin{tabular}{c|c|c|l}
+          Experiment & $P_I$ (Pa) & $\mu$ (Pa$\cdot$s)& Defect type\\
+         \hline
+         1 & $96066$ & $0.1088$ & None\\
+         2 & $106050$ & $0.0922$ & Central (circular inclusion)\\
+         3 & $97633$ & $0.1088$ & race-tracking only (top and bottom)\\
+         4 & $104410$ & $0.0922$ & race-tracking and central (circular inclusion)
+    \end{tabular}
+    \label{tab:lab-details}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Posterior ensemble means and standard deviations ($N=5000$) for scalar parameters.}
+\label{tab:post_scalars_real}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Parameter & Experiment 1 & Experiment 2 & Experiment 3 & Experiment 4 \\
+\midrule
+$K_{\rm nom}$ ($10^{-10}m^2$) & 5.294 $\pm$ 0.505 & 5.913 $\pm$ 0.403 & 5.045 $\pm$ 0.448 & 5.067 $\pm$ 0.520 \\
+$\phi_{\rm nom}$ & 0.727 $\pm$ 0.051 & 0.681 $\pm$ 0.047 & 0.676 $\pm$ 0.049 & 0.681 $\pm$ 0.050 \\
+$\phi_{\rm def}$ & 0.602 $\pm$ 0.039 & 0.616 $\pm$ 0.040 & 0.598 $\pm$ 0.037 & 0.595 $\pm$ 0.037 \\
+$\phi_T$ & 0.926 $\pm$ 0.017 & 0.931 $\pm$ 0.017 & 0.931 $\pm$ 0.017 & 0.935 $\pm$ 0.017 \\
+$\phi_B$ & 0.929 $\pm$ 0.017 & 0.925 $\pm$ 0.017 & 0.927 $\pm$ 0.017 & 0.926 $\pm$ 0.017 \\
+$\mu$ ($10^{-2}$Pa.s) & 9.903 $\pm$ 0.849 & 9.781 $\pm$ 0.757 & 8.796 $\pm$ 0.476 & 9.393 $\pm$ 0.749 \\
+$P_I$ (kPa)& 97.254 $\pm$ 0.728 & 106.186 $\pm$ 0.505 & 99.982 $\pm$ 0.394 & 104.223 $\pm$ 0.452 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusions}\label{sec: Conclusions}
+This work demonstrates that the EKI algorithm is capable of simultaneously reconstructing spatially varying and discontinuous permeability and porosity fields in porous media, together with scalar process variables such as viscosity and time-dependent boundary conditions, including the inlet pressure. The spatially varying fields are parametrised using Gaussian random fields, enabling the joint characterisation of both central defects and race-tracking regions. Although EKI with a relatively small ensemble size (e.g., $J=500$) yields reasonably accurate reconstructions within 13 minutes to 19 minutes using 90 cores of an HPC cluster, this computational cost remains suboptimal for real-time digital twinning applications in more practical settings using standard computing resources.
+
+A DeepONet surrogate model was trained to alleviate the computational bottleneck associated with repeated evaluations of the forward operator. The surrogate was designed to approximate the nonlinear mapping from permeability and porosity fields, together with scalar parameters describing fluid viscosity and inlet pressure, to the resulting pressure and filling-factor fields. For a training dataset of size $N_{\text{train}} = 4\times 10^{4}$, the surrogate achieved mean relative errors of $1.2 \%$ and $3.7 \%$ for the pressure and filling-factor predictions, respectively. The DeepONet surrogate model was then embedded within EKI and compared against the EKI approach using the full forward model. The results indicate that the DeepONet-accelerated inversion yields accurate posterior estimates of reinforcement properties and process parameters, while achieving speedups by factors of up to 200. The integration of the surrogate error within the Bayesian framework introduces a slight reduction in reconstruction quality and increase in posterior uncertainty, effects that become more pronounced when fewer sensors or smaller training datasets are used.
+
+Lab experiments demonstrated that the DeepONet-accelerated framework can accurately characterise the shape, size and severity of defects in real reinforcements, including central inclusions and race-tracking regions, within 42 s. Crucially, the posterior approximations for permeability and porosity are reconstructed on a high-dimensional mesh, rather than the low-dimensional representation used in the previous work \citep{MC}. Predictions of pressure at sensor locations, obtained via DeepONet surrogate simulation of approximate posterior samples, showed strong agreement with the true data recorded in each experiment. Furthermore, DeepONet simulation of the posterior mean approximations produced filling factors that closely matched flow front patterns observed in each experiment. While the lab experiments were conducted using a fixed sensor configuration, this approach can be applied to arbitrary configurations without the need to retrain the surrogate.
+\subsection{Limitations}
+Despite the strong performance demonstrated in this work, some limitations remain. While DeepONet enables evaluation of pressure and filling factor at arbitrary spatial locations, the input permeability and porosity fields are tied to the discretisation used during training. Consequently, applying the model to different grids requires interpolation or projection, potentially introducing additional error. Recent developments, such as the resolution-independent extension of DeepONet \citep{BAHMANI2025118113}, aim to decouple operator learning from fixed input discretisations and improve flexibility across resolutions. More generally, neural operator architectures that natively support discretisation-independent inputs, including such extensions and Fourier Neural Operators \citep{li2021fourierneuraloperatorparametric}, represent a promising direction for future work.
+
+A further limitation is that surrogate error is estimated post-training using prior samples and approximated as Gaussian via empirical mean and covariance. While practical, this assumption may break down in the presence of strong nonlinearities, sharp parameter contrasts, and complex spatio-temporal correlations induced by the moving-boundary dynamics. An alternative is to employ probabilistic neural operators, e.g. likelihood-based DeepONet variants that directly predict uncertainty. Recent work on Bayesian DeepONet \citep{GARG2023105685} and probabilistic neural operators \citep{PNO} follows this direction by learning distributions over solution fields. However, most approaches remain reliant on parametric (typically Gaussian) assumptions and may not capture complex, non-Gaussian error structures in high-dimensional PDE settings. More expressive, sampling-based formulations can represent non-Gaussian behaviour but often lack an explicit predictive density, limiting their use in likelihood-based inversion. Developing probabilistic operator-learning methods that are both expressive and tractable for inverse problems remains an open challenge.
+
+The need for accurate characterisation of the emulator error becomes even more critical in settings where large training datasets are not available, for example in more complex RTM configurations such as three-dimensional geometries \citep{3D}. In the present work, the availability of a large number of training simulations allows the surrogate to adequately capture both the variability of the prior and the more localised posterior region induced by informative measurements. However, generating such datasets may be computationally prohibitive in more realistic applications, and training a surrogate on sparse data may lead to degraded inversion performance. In this context, goal-oriented and adaptive sampling strategies offer a promising direction, as they aim to concentrate training data in regions that are most relevant for the inversion, thereby improving both surrogate accuracy and the associated emulator error model. Such approaches have been explored in the context of operator learning and Bayesian inverse problems \citep{Adaptive}, but often require either additional high-fidelity forward model evaluations or iterative retraining of the surrogate. In some cases, they may also rely on derivative information of the forward model, which is not readily available in the present setting \citep{CAO2023112104}. As a result, while posterior-aware refinement strategies can improve the fidelity of the surrogate and its error characterisation, they are generally more suited to offline workflows and may not be directly compatible with the real-time inversion objectives considered in this work. Nevertheless, they remain a valuable direction for future research, particularly for applications where offline accuracy is prioritised over real-time deployment.
+
+
+\subsection{Future work}
+A natural extension of the proposed methodology is to three-dimensional domains, complex geometries, and anisotropic permeability fields represented by symmetric positive-definite tensors, as arise in fibrous reinforcements. The framework, comprising the forward model, Bayesian formulation, and EKI, is not restricted to rectangular domains. In particular, EKI is derivative-free and requires only forward model evaluations, enabling direct coupling with standard RTM solvers on complex geometries. The inversion operates on an augmented parameter vector, allowing straightforward inclusion of additional parameters such as tensor-valued permeability fields. Spatial priors on general domains can be defined via the SPDE formulation of Matérn fields \citep{lindgren2011spde} (see also \citep{annika} and references therein), where the random field is obtained as the solution of an elliptic stochastic PDE discretised using finite elements, enabling consistent prior construction on a large class of geometries including compact metric spaces that are sufficient for engineering applications considered here.
+
+The neural operator surrogate can accommodate these extensions by increasing input channels to represent tensor components while preserving the operator-learning structure. The main limitation lies in the current implementation, which employs structured-grid representations encoded through a convolutional (U-Net) architecture, motivating the use of rectangular domains. While effective in this setting, such architectures may be restrictive for complex geometries or unstructured meshes. Geometry-aware approaches, including graph neural networks, mesh-based neural operators, and geometry-informed architectures \citep{10.5555/3666122.3667678,li2025geometricoperatorlearningoptimal,park2024pointdeeponetdeepoperatornetwork}, provide a natural extension. Alternatively, complex geometries may be embedded into structured grids via masking techniques. Overall, the proposed framework extends naturally to general geometries, higher-dimensional settings, and anisotropic material descriptions.
+
+For moving boundary problems, the filling-factor-based DeepONet surrogate is not the only viable approach. Alternative strategies that explicitly learn interface evolution may also be considered. In particular, mesh-based graph neural network approaches for free-surface flows \citep{LANTERI2025106773} offer a promising direction for directly learning front dynamics.
+
+Overall, these considerations highlight the potential of operator learning as a powerful tool for constructing fast and accurate emulators for moving boundary problems, while underscoring the need for further methodological development. The generality of the proposed framework makes it applicable beyond RTM to a wide range of moving boundary problems, including flow in geological and cementitious porous media \citep{1DSol}, where similar challenges in inverse modelling and flow prediction arise. The present work thus provides a foundation for future exploration of operator-learning-based approaches in complex, evolving-domain settings.
+
+
+\section*{Data Availability}
+
+The code used to generate the results presented in this manuscript is available at
+\url{https://github.com/Marco-Iglesias-Nottingham/DeepONetEKI_RTM.git}
+and is released under the MIT License. The datasets, trained DeepONet models, and inversion results are publicly available on Zenodo:
+\url{https://doi.org/10.5281/zenodo.19318309}. All data and models are released under the Creative Commons Attribution 4.0 International License.
+
+
+\section*{Acknowledgments}
+This work was supported by the Engineering and Physical Sciences Research Council [grant number EP/P006701/1]; through the EPSRC Future Composites Manufacturing Research Hub. Some of the simulations were performed using the Sulis Tier 2 HPC platform hosted by the Scientific Computing Research Technology Platform at the University of Warwick. Sulis is funded by EPSRC Grant EP/T022108/1 and the HPC Midlands+ consortium. The authors are also grateful for access to the University of Nottingham's Ada HPC service, where some of the simulations were performed.
+
+%%%% related to the move of pictures to the end
+%\let\theFig.SAVED\theFig. 
+\appendix 
+%\let\theFig.\theFig.SAVED 
+%\def\thetable{\arabic{table}}
+\section{Priors}\label{app:Priors}
+
+% and to ensure adequate training of the surrogate across the regimes of interest.
+For the scalar parameters $(K_{\mathrm{nom}}, \phi_{T}, \phi_{B}, \phi_{\mathrm{nom}}, \phi_{\mathrm{def}},\mu,P_I,\lambda,\beta,\chi)$, uniform priors are assigned over the ranges reported in Table~\ref{tab:prior_scalar}. These ranges are chosen to cover the physically plausible operating envelope observed in the experimental settings. For the functional parameters $(L, \xi_{T}, \xi_{B}, \log K_{T}, \log K_{B}, \log K_{\mathrm{def}})$, Gaussian random–field (GRF) priors are used on the spatial domain. For simplicity, the geometric fields $(L,\xi_{T},\xi_{B})$ are modelled as zero–mean GRFs with isotropic Mat\'ern covariance \citep{matern1,matern2}:
+\begin{equation}\label{eq:param11}
+C_{\sigma,\ell,\nu}(r)
+=\sigma^2\,\frac{2^{1-\nu}}{\Gamma(\nu)}
+\left(\frac{\sqrt{2\nu}\,r}{\ell}\right)^{\nu}
+K_{\nu}\!\left(\frac{\sqrt{2\nu}\,r}{\ell}\right),
+\qquad r=\|\bfx-\bfx'\|,\qquad \bfx,\bfx'\in D,
+\end{equation}
+where $\sigma^2$ is the marginal variance (amplitude), $\ell$ is the correlation length, $\nu$ is the smoothness parameter, $\Gamma$ is the Gamma function, and $K_{\nu}(\cdot)$ is the modified Bessel function of the second kind of order $\nu$.
+
+The priors for the log-permeability fields are also defined as GRFs with a hierarchical structure. Specifically, for each region $\alpha\in\{T,B,\mathrm{def}\}$, a baseline permeability level $K_{0,\alpha}$ is first drawn from a uniform distribution over the physically admissible ranges reported in Table~\ref{tab:prior_fields}. The corresponding mean level of the log-permeability field is then defined as
+\[
+m_\alpha = \log K_{0,\alpha}.
+\]
+Conditionally on $m_\alpha$, the log-permeability field is modelled as
+\[
+\log K_\alpha \,\big|\, m_\alpha \;\sim\; \mathcal{N}\!\big(m_\alpha,\, C_{\sigma,\ell,\nu}\big),\qquad \alpha\in\{T,B,\mathrm{def}\},
+\]
+so that $K_\alpha(\bfx)=\exp(\log K_\alpha(\bfx))$ is a log-normal random field. This construction enforces positivity of the permeability, allows sample–to–sample variability in the baseline (through $m$), and captures spatial correlations through the covariance $C_{\sigma,\ell,\nu}$. 
+
+
+The hyperparameters of the Gaussian random field priors reported in Table~\ref{tab:prior_fields} are chosen to reflect physically plausible spatial variability and geometric feature sizes consistent with typical RTM processes, while remaining compatible with the numerical resolution used in this work. In particular, the correlation length $\ell$ is selected as a fraction of the mould length $D_x$ to control the characteristic size of spatial variations. For the geometric fields $(L,\xi_T,\xi_B)$, the chosen values of $\ell$ correspond to the expected spatial extent of central defects (for $L$) and to the characteristic length scales over which the widths of the upper and lower race-tracking boundaries vary. For the log-permeability fields, $\ell = 0.1\,D_x$ allows for moderate spatial heterogeneity within each region while avoiding unrealistically rapid spatial fluctuations.
+
+
+The variance parameter $\sigma$ controls the amplitude of spatial fluctuations about the mean. For the log-permeability fields, $\sigma=0.3$ permits small variations within each region. For the geometric fields, the selected variances yield realistic magnitudes for boundary perturbations and defect shapes without inducing nonphysical geometries. The smoothness parameter $\nu$ controls the regularity of prior realisations. Since the priors are imposed on both two-dimensional fields (e.g., $L$ and the log-permeability fields) and one-dimensional boundary fields (e.g., $\xi_T$ and $\xi_B$), the same value of $\nu$ does not correspond to the same degree of smoothness across all quantities. The values of $\nu$ are chosen to balance physical realism and numerical robustness: large $\nu$ produces overly smooth, unrealistic realisations, while small $\nu$ yields overly rough fields with rapid oscillations that can cause numerical difficulties.
+
+For the log-permeability fields, a hierarchical prior is adopted in which the mean level $m$ is drawn from a uniform distribution over physically admissible ranges informed by prior experimental data and manufacturing specifications. This construction allows for sample-to-sample variability in baseline permeability while preserving spatial correlation through the GRF structure.
+
+
+Sampling of the GRFs on the square domain considered here ($D_x = D_y = 0.3,\text{m}$) was performed on a $120 \times 120$ regular grid. Samples of the two-dimensional GRFs were generated using standard Gaussian sampling based on the Cholesky factorisation of the covariance matrix evaluated on this grid.
+For the one-dimensional fields $\xi_T$ and $\xi_B$, a one-dimensional Matérn covariance function was defined on the interval $[0, D_x]$ and discretised using 120 grid points coinciding with the corresponding boundaries.
+A level-set threshold of $L_* = 1$ was employed. With the choice $\sigma = 1$ for the level-set random field, this corresponds to a prior probability of approximately $0.16$.\ % for central defects.
+
+\begin{table}
+    \centering
+    \caption{Range for priors on the scalar parameters.}
+    \begin{tabular}{c|c}
+         Parameter & Range\\
+         \hline
+         $K_{\text{nom}}$ &  $[2\times 10^{-10},6.5\times 10^{-10}]$ $\text{m}^2$\\
+         $\phi_{\text{nom}}$ &  $[0.6,0.8]$\\
+         $\phi_{\text{def}}$ &  $[0.55,0.7]$\\
+         $\phi_{\text{T}}, \phi_{\text{B}} $ &  $[0.9,0.96]$\\
+        $\mu$ & $[0.085,0.12]$ Pa$\cdot$s\\
+         $P_I$ & $[92, 120]$ kPa\\
+         $\lambda$ & $[0.6, 1.25]$\\
+         $\beta$ & $[0.2, 0.7]$\\
+         $\chi$ & $[0.35, 0.75]$ 
+
+    \end{tabular}
+    \label{tab:prior_scalar}
+\end{table}
+
+\begin{table}
+    \centering
+    \caption{Hyperparameters for Gaussian random field priors. For the permeability fields, the baseline level is sampled as $K_{0,\alpha}\sim U[\cdot]$ and the mean of the log-field is set to $m_\alpha=\log K_{0,\alpha}$.}
+    \begin{tabular}{c|c|c|c|c}
+        & $\ell$ & $\sigma$ &$\nu$ & baseline level \\
+        \hline
+     $L$ & $0.075\,D_{x}$& 1.0&2.0& $m=0$\\
+     $\log(K_{T})$ & $0.1\,D_{x}$& 0.3&2.0 & $K_{0,T}\sim U[2.0\times 10^{-9},5.0\times 10^{-9}]~\mathrm{m}^2$\\
+     $\log(K_{B})$ & $0.1\,D_{x}$& 0.3&2.0 & $K_{0,B}\sim U[2.0\times 10^{-9},5.0\times 10^{-9}]~\mathrm{m}^2$\\
+     $\log(K_{\text{def}})$ & $0.1\,D_{x}$& 0.3&2.0 & $K_{0,\text{def}}\sim U[2.5\times 10^{-11},2.5\times 10^{-10}]~\mathrm{m}^2$\\
+     $\xi_{T}$  & $0.15\,D_{x}$& $0.0135$ &1.5& $m=0$\\
+     $\xi_{B}$  & $0.15\,D_{x}$& $0.0135$ &1.5& $m=0$
+    \end{tabular}
+    \label{tab:prior_fields}
+\end{table}
+
+
+\section{The EKI algorithm} \label{app: EKI}
+
+The unknown parameter vector to be inferred via ensemble Kalman inversion (EKI) is
+\[
+\bfu =  \big(\log K_{T},\,\log K_{B},\,\log K_{\text{def}},\,L,\,\xi_{T},\,\xi_{B},\mu,\,P_{I},\,\lambda,\,\beta,\,\chi,\, K_{\text{nom}},\,\phi_{\text{nom}},\,\phi_{\text{def}},\,\phi_{T},\,\phi_{B}\big).
+\]
+For the application of EKI, it is convenient to partition the unknowns into
+\emph{field-valued parameters}
+\[
+\Theta_{f}
+:= \big(\log K_{T},\,\log K_{B},\,\log K_{\text{def}},\,L,\,\xi_{T},\,\xi_{B}\big),
+\]
+and \emph{scalar parameters}
+\[
+\boldsymbol{\Theta}_{s}
+:= \big(\mu,\,P_{I},\,\lambda,\,\beta,\,\chi,\, K_{\text{nom}},\,\phi_{\text{nom}},\,\phi_{\text{def}},\,\phi_{T},\,\phi_{B}\big),
+\]
+so $\bfu =(\Theta_{f},\boldsymbol{\Theta}_{s})$. 
+
+To ensure that the scalar parameters remain within the support of their respective uniform prior distributions during the EKI iterations, a bounded-to-unbounded reparametrisation is employed, following the approach described in Appendix~A of \citet{MC}. This transformation prevents ensemble members from leaving the region of parameter space on which the surrogate model is trained.
+Specifically, for each scalar component $\Theta_{s,m} \in (a_m,b_m)$, the transformation
+\[
+\mathcal{T}_m(\Theta_{s,m})
+= \log\!\left(\frac{b_m-\Theta_{s,m}}{\Theta_{s,m}-a_m}\right),
+\qquad
+\mathcal{T}_m^{-1}(\zeta_m)
+= \frac{b_m + e^{\zeta_m} a_m}{1 + e^{\zeta_m}},
+\]
+is applied, where $(a_m,b_m)$ denotes the support of the corresponding prior (see Table~\ref{tab:prior_scalar}). Denoting
+\[
+\mathcal{T}(\boldsymbol{\Theta}_{s})
+= \big(\mathcal{T}_1(\Theta_{1,m}),\ldots,\mathcal{T}_{10}(\Theta_{10,m})\big),
+\]
+the EKI algorithm is applied to the transformed variables $(\Theta_{f},\,\boldsymbol{\zeta})$, with $\boldsymbol{\zeta}_{s}=\mathcal{T}(\boldsymbol{\Theta}_{s})$. The inferred $\bfu =(\Theta_{f},\boldsymbol{\Theta}_{s})$ is obtained by mapping back via $\boldsymbol{\Theta}_{s}=\mathcal{T}^{-1}(\boldsymbol{\zeta}_{s}))$.
+
+The ensemble Kalman inversion (EKI) scheme used in this work is summarised in Algorithm~\ref{al: EKI}. We follow \citet{MarcoYang}, interpreting EKI as an iterative construction of Gaussian approximations to tempered intermediate posteriors, with regularisation parameter $\alpha$ controlling the transitions.
+
+The initial choice of $\alpha$ follows \citet{MarcoYang}. We further incorporate discrepancy-based damping \citep{Iglesias_2016}, inspired by the regularised Levenberg--Marquardt method \citep{Hanke1}. This introduces a parameter $\rho \in (0,1)$, which stabilises updates of the level-set--based geometric parameters. In all experiments, $\rho = 0.65$.
+
+
+
+% In the preamble:
+% \usepackage[ruled,vlined]{algorithm2e}
+% \usepackage{amsmath,amssymb}
+
+
+%% This declares a command \Comment
+%% The argument will be surrounded by /* ... */
+\begin{algorithm}
+\caption{The EKI algorithm.}\label{al: EKI}
+\LinesNumbered
+\DontPrintSemicolon
+\KwInput{Map $\GG[\bfu]$; Measurements $\mathbf{d}^{\dagger}\in \mathbb{R}^{MN}$;Noise covariance $\bfGamma\in\mathbb{R}^{MN\times MN}$; Prior ensemble $\{\bfu^{(j)}\}_{j=1}^J$; tuning parameter $\rho\in (0,1)$.}
+$s \gets 0$\;
+\While{$s < 1$}{
+  Evaluate forward map: $\GG^{(j)} \gets  \GG[\bfu^{(j)}]$ for $j \in \{1,\ldots,J\}$\;
+  Transform scalar variables $\boldsymbol{\zeta}^{(j)}\gets \mathcal{T}^{-1}(\bfTheta_{s}^{(j)})$ (for $j \in \{1,\ldots,J\}$).\;
+  \BlankLine
+  Build $\omega^{(j)}=(\Theta_{f}^{(j)}, \boldsymbol{\zeta}_{s}^{(j)})$
+  \BlankLine
+  Compute $\displaystyle\CC^{\GG\GG} = \frac{1}{J-1}\sum_{j=1}^J\big(\GG^{(j)}- \bar{\GG}\big)\otimes\big(\GG^{(j)}-\bar{\GG}\big)$ and 
+  $\displaystyle\CC = \frac{1}{J-1}\sum_{j=1}^J\big(\omega - \bar{\omega}\big)\otimes\big(\GG^{(j)}-\bar{\GG}\big)$
+  where $\displaystyle\bar{\GG} = \frac{1}{J}\sum_{j=1}^J \GG^{(j)}$ and $\displaystyle \bar{\omega} = \frac{1}{J}\sum_{j=1}^J \omega^{(j)}$\;
+  \BlankLine
+  Calculate 
+  $\displaystyle\alpha = \frac{1}{MN}\frac{1}{J}\sum_{j=1}^J \lVert \bfGamma^{-1/2}(\mathbf{d} - \GG^{(j)}) \rVert^2$
+  \BlankLine
+  \While{$\alpha\norm{\Gamma^{1/2}(\CC^{\GG\GG}+\alpha \bfGamma)^{-1}(\mathbf{d}^{\dagger} - \overline{\GG})}\ge \rho\norm{\Gamma^{-1/2}(\mathbf{d}^{\dagger} - \overline{\GG})}$} {
+  \BlankLine
+     $\alpha\gets 2\alpha$\;
+     \BlankLine
+   }
+  \eIf{$\displaystyle s + \frac{1}{\alpha} \geq 1$}{
+  \BlankLine
+      $\alpha \gets \frac{1}{1-\rf{s}}$\;
+      \BlankLine
+      $s\gets 1$\;      
+      \BlankLine
+    }{
+    $s\gets s + \frac{1}{\alpha}$\;
+    
+    }
+    \BlankLine
+    Sample $\eta^{(j)} \sim N(0,\Gamma)$ \;
+    \BlankLine
+    Update the ensemble via $\displaystyle\omega^{(j)} \gets \omega^{(j)} + \CC(\CC^{\GG\GG}+\alpha \bfGamma)^{-1}(\mathbf{d}^{\dagger} - \GG^{(j)} + \sqrt{\alpha}\bfeta^{(j)})$,  $j \in \{1,\ldots,J\}$\;
+   \BlankLine
+    Transform back: $\bfu^{(j)}=(\Theta_{f}^{(j)},\mathcal{T}^{-1}(\boldsymbol{\zeta}_{s}^{(j)})$\;
+    
+  }
+  \BlankLine
+\KwOutput{Posterior ensemble $\{\bfu^{(j)}\}_{j=1}^J$}  
+\end{algorithm}
+
+
+
+
+
+\newlength{\bibitemsep}\setlength{\bibitemsep}{.1\baselineskip } %
+\newlength{\bibparskip}\setlength{\bibparskip}{0pt} \let\oldthebibliography%
+\thebibliography
+\renewcommand\thebibliography[1]{  \oldthebibliography{#1}
+\setlength{\parskip}{\bibitemsep}  \setlength{\itemsep}{\bibparskip}}
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\newpage
+\pagenumbering{gobble}
+
+\end{document}

@@ -1,0 +1,15 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - index.qmd
+    - RTM_DeepOnet/index.qmd
+
+website:
+  title: "Talks"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - href: RTM_DeepOnet/index.qmd
+        text: RTM DeepONet

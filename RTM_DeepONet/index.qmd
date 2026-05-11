@@ -1,0 +1,1403 @@
+---
+title: DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems
+
+author:
+  - name: Marco Iglesias
+    affiliations: School of Mathematical Sciences<br> University of Nottingham
+title-slide-attributes:
+  class: "title-slide qr-only"
+#  class: title-slide
+#  id: first-title
+  data-background-image: Figs/Tower.png
+  #data-background-size: 100%
+  data-background-size: cover
+  data-background-position: left
+  data-background-opacity: "0.35"   # ← fade amount
+  #logos/UoNTransparent.png
+#  data-background-size: 20%
+#  data-background-position: "18% 8%"
+
+bibliography: references.bib
+#csl: https://www.zotero.org/styles/elsevier-vancouver
+csl: elsevier-harvard.csl
+#csl: https://www.zotero.org/styles/elsevier-harvard
+link-citations: true
+execute:
+  enabled: false
+editor: visual
+
+
+format:
+  clean-revealjs:
+    css: styles.css
+    footer: "© Marco Iglesias – University of Nottingham"
+#    self-contained: false
+#    embed-resources: false
+    emoji: true
+    pointer:
+      pointerSize: 18
+    auto-stretch: false
+    show-notes: true
+
+    lightbox: true
+
+revealjs-plugins:
+  - pointer
+
+
+header-includes:
+  - |
+    <style>
+    /* Only the real title slide */
+    .reveal .slides section.qr-only { position: relative; }
+    .reveal .slides section.qr-only::after {
+      content: "";
+      position: absolute;
+      left: 840px;
+      bottom: -50px;
+      width: 180px;
+      height: 180px;
+      background-image: url("inverse-problems-talk-qr.svg");
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-color: white;
+      padding: 10px;
+      border-radius: 10px;
+      z-index: 9999;
+      pointer-events: none;
+    }
+    /* keep your MathJax tweak */
+    mjx-container[jax="CHTML"] { opacity: 0.75 !important; }
+    
+    /* make the deck font explicit so divs inherit it too */
+    .reveal {
+      font-family: var(--r-main-font, inherit) !important;
+      font-weight: 500;
+    }
+    
+    /* app grid/cards */
+    .reveal .app-grid{
+      display:grid;
+      grid-template-columns: repeat(1, minmax(280px, 1fr));
+      gap:18px;
+      margin-top:18px;
+    }
+    .reveal .app-card{
+      display:block;
+      padding:18px 18px 16px 18px;
+      border-radius:16px;
+      border:1px solid rgba(120,120,120,.35);
+      text-decoration:none !important;
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .reveal .app-card:hover{
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0,0,0,.12);
+    }
+    .reveal .app-title{
+      font-size:1.1em;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+    
+    /* IMPORTANT: only ONE desc rule, scoped, closed */
+    .reveal .app-desc{
+      font-family: inherit !important;
+      font-size:0.9em;
+      font-weight:400;
+      opacity:.85;
+      line-height:1.25;
+    }
+    
+    .reveal .backhub{ font-size:0.75em; opacity:.9; margin-bottom:10px; }
+    .reveal .backhub a{ text-decoration:none !important; }
+    .reveal .app-grid p { margin: 0 !important; }
+    .reveal .app-grid p:has(> .app-card) { display: contents; }
+    </style>
+
+    
+
+---
+
+
+{{< include macros.qmd >}}
+
+
+## Research Collaboration and Background {.scrollable}
+
+::: {.panel-tabset}
+
+## The Team
+
+### School of Mathematical Sciences$^*$ & Composites Group (Engineering$^{\dagger}$) 
+
+::: {.callout-note title="👥 Collaborators" style="margin-top: 2rem;"}
+
+**Michael Causon**$^{*}$, **Michael Tretyakov**$^*$,  **Andreas Endruweit**$^{\dagger}$, **Mikhail Matveev**$^{\dagger}$  
+
+:::
+
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+![School of Mathematical Sciences](Figs/nott7.jpg){fig-align="left" style="margin-top:0;margin-bottom:-1em;height:5cm;"}
+
+:::
+
+::: {.column width="50%"}
+
+
+
+
+![Advanced Manufacturing](Figs/compo_building.jpg){fig-align="left" style="margin-top:0;margin-bottom:-1em;height:5cm;"}
+
+
+
+
+
+:::
+
+:::
+
+
+## Main reference for today
+
+
+[@Deep]
+
+
+![](CMAME_finalV2/paper.png)
+
+
+
+
+## Previous related work
+
+
+
+[@CAUSON2024108355; @MATVEEV2021106323]
+
+::: {layout-ncol=2}
+
+![](Figs/compo.jpg)
+
+![](Figs/MC.jpg)       
+
+
+:::
+
+:::
+
+
+
+
+## Resin Transfer Moulding (RTM)  {.scrollable #app-rtm}
+
+
+::: {.panel-tabset}
+
+
+## Context
+
+::: {.columns}
+
+::: {.column width="60%"}
+
+Manufacturing composite materials
+
+**Uses of composite materials:** Aerospace, automotive and marine industries. 
+
+**Benefits:** High-performance, lightweight, flexibility to accommodate complex designs
+
+**Manufacturing Involves:**  \textit{Automatic Fibre Placement:} A robotic system lays down fibre tapes into a tool. \textit{Resin Transfer Molding (RTM).} 
+
+
+:::
+
+::: {.column width="40%"}
+
+![](Figs/B787_composite.jpg){width=80%}
+
+
+:::
+
+:::
+
+
+## Process
+
+
+![](Figs/RTM1.jpg){width=100%}
+
+
+
+
+## Defects
+
+::: {layout-ncol=2}
+![](Figs/ICIAM2.jpg)
+
+![](Figs/ICIAM3.jpg)
+:::
+
+
+:::
+
+
+
+## Inverse Problem in RTM {.scrollable}
+
+
+
+
+
+::: {.panel-tabset}
+
+## Overview 
+
+[**Objective:**]{.alert} Infer physical properties of the reinforcement given pressure measurements during resin injection.
+
+
+[**Application:**]{.alert} Active control and Non-destructive Evaluation (NDE)
+
+::: {.columns}
+
+::: {.column width="70%"}
+
+```{=html}
+<div style="
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+">
+  <video id="rtmvid"
+         controls
+         autoplay
+         muted
+         loop
+         playsinline
+         style="
+           max-height:60vh;
+           max-width:100%;
+           border-radius:12px;
+           transform: scaleY(-1);
+         "
+         onloadedmetadata="this.currentTime = 20;">
+    <source src="videos/RTM.mp4" type="video/mp4">
+  </video>
+</div>
+```
+:::
+
+::: {.column width="30%"}
+
+
+
+:::
+
+:::
+
+
+
+
+## Resin Injection Model
+
+
+
+
+::: {.columns}
+
+::: {.column width="50%" style="vertical-align: top;"}
+
+
+::: callout-note
+
+## Forward Problem: 
+
+Find $(\blue{p,\Upsilon})$ given  $\red{u}=\red{(K,\phi\,\mu,p_{I})}$.
+
+Darcy flow:
+$$
+- \nabla \cdot \Big[ \frac{ \red{K(\bfx)}}{\red{\mu}} \nabla \blue{p(\bfx,t)} \Big] = 0,\quad \textrm{in}~ \Omega(t) \nonumber
+$$
+
+Moving front: $x\in \Upsilon(t)$:
+
+$$
+\frac{d \blue{\Upsilon(t)}}{dt}=  -  \frac{\red{K(\bfx)}}{\red{\phi(\bfx)} \red{\mu}} \nabla \blue{p(\bfx,t)} \cdot \mathbf{n}(\bfx,t) \nonumber
+$$
+:::
+
+:::
+
+::: {.column width="50%" style="vertical-align: top;"}
+
+![](Figs/resin_domain2.png)
+
+
+:::
+
+:::
+
+Note that $\blue{\Upsilon(t)}$ defines $\blue{\Omega(t)}$. In practice (e.g. CVFEM):
+
+$$
+\blue{\Omega(t)} = \{\bfx \in D \mid \blue{f(\bfx,t)} = 1\}.
+$$
+
+
+::: callout-note
+
+## Forward operator
+
+Physical parameters $\red{\bfu_{\textrm{FM}}:=(K,\phi,\mu,p_I)}$:
+
+
+$$\mathcal{F}(\red{\bfu_{\textrm{FM}}})=(\blue{p,f})$$
+
+
+:::
+
+
+
+::: callout-important
+
+## Inverse Problem
+
+Find $\red{(K(\bfx),\phi(\bfx),\mu,p_I})$ given measurements of $\blue{p(\bfx_{1},t_{1}),\dots,p(\bfx_{M},t_{M})}$.
+
+:::
+
+
+
+
+
+## Goal 1 
+
+Characterisation of material properties (with uncertainty)
+
+![](Figs/Goal1.png)
+
+
+## Goal 2
+
+
+Calibrated Model (for active control)
+
+Needs deep learning surrogate [@Deep]
+
+![](Figures/Experiment4.png)
+
+
+:::
+
+
+
+
+
+
+<!--
+
+[[Back to Applications menu]{.button}](index.html#apps-hub)
+
+
+
+## Prior {#app-rtm2 .scrollable}
+
+![](Figures/prior_pairs.png)
+
+## Posterior
+
+
+![](Figures/posterior_pairs.png)
+
+<div class="backhub">
+  ↩ <a href="index.html">Volver al inicio</a>
+</div>
+[[Back to Applications menu]{.button}](#apps-hub)
+
+-->
+
+
+## Parameterisations of $\phi(\bfx)$ and $K(\bfx)$ {.scrollable}
+
+::: {.panel-tabset}
+
+## Overview
+
+Consider two types of defects/anomalies:
+
+- [**Race-tracking regions**]{.alert} (very high perm/poro) at the top and bottom boundaries.
+- [**Central anomalies**]{.alert} parameterised via level-set function
+
+![](CMAME_finalV2/Fig3.png){width="40%"}
+
+
+Parameterisation of $\log K(\bfx)$
+
+$$
+\begin{align}\label{eq:param1}
+\log K(\bfx) &=
+\log K_{\mathrm{nom}}\,\mathbb{I}_{\mathcal{C}_{\mathrm{nom}}}(\bfx)
++ \log K_{\mathrm{def}}(\bfx)\,\mathbb{I}_{\mathcal{C}_{\mathrm{def}}}(\bfx)\\
+&+ \log K_{B}(\bfx)\,\mathbb{I}_{\mathcal{RT}_{B}}(\bfx)+ \log K_{T}(\bfx)\,\mathbb{I}_{\mathcal{RT}_{T}}(\bfx),
+\end{align}
+$$
+$\mathbb{I}_{A}$: indicator of a set $A$. 
+
+
+Define
+$$
+Q:= \Big(\overbrace{\log K_{T},\log K_{B},\log K_{\text{def}},K_{\text{nom}}}^{perm},\overbrace{\phi_{T},\phi_{B},\phi_{\text{nom}},\phi_{\text{def}}}^{poro},\overbrace{L,\xi_{T},\xi_{B}}^{geometry}\Big)  
+$$
+
+Parameterisation: 
+
+$$
+\bfu =  \big(Q,\mu,\,p_{I}\big)\xrightarrow{\;\;\mathcal{P}\;\;}  \bfu_{\mathrm{FM}}:
+= \big(\log K,\, \phi,\, \mu,\, p_I)
+$$
+
+
+
+## Race tracking
+
+Race tracking: one-dimensional random fields $\xi_T(x)$ and $\xi_B(x)$, defining the regions
+$$
+\begin{align}
+\mathcal{RT}_{T}=&\big\{\bfx=(x,y)\in D~~\vert ~~y>D_{y}-\xi_{T}(x)  \big\},\\
+\mathcal{RT}_{B}=&\big\{\bfx=(x,y)\in D~~\vert ~~y<\xi_{B}(x)  \big\}.
+\end{align}
+$$
+
+## Central anomalies
+
+For central regions: introduce level-set function $L(x,y)$ that defines those unknown regions:
+
+![](CMAME_finalV2/Fig2.jpg)
+
+
+
+
+$$
+\mathcal{C}_{\text{nom}}=\Big\{\bfx\in D~~\vert ~~L(\bfx)\leq L_{*}  \Big\}\setminus\big(\mathcal{RT}_{T}\cup \mathcal{RT}_{B}\big).
+$$
+
+
+:::
+
+
+
+
+
+## Reparameterised Inverse Problem {.scrollable}
+
+
+
+::: callout-note
+
+## Forward operator
+
+Physical parameters $\red{\bfu_{\textrm{FM}}:=(K,\phi,\mu,p_I)}$:
+
+
+$$\mathcal{F}(\red{\bfu_{\textrm{FM}}})=(\blue{p,f})$$
+
+
+:::
+
+
+Parameterisation:
+
+$$
+\mathcal{P}(\bfu) =   \bfu_{\mathrm{FM}}:= \big(\log K,\, \phi,\, \mu,\, p_I)
+$$
+
+::: {.columns}
+
+::: {.column width="50%"}
+
+
+::: callout-important
+
+## Original Inverse Problem
+
+Find $\red{\big(\log K,\, \phi,\, \mu,\, p_I)}$ given measurements of $\blue{p(\bfx_{1},t_{1}),\dots,p(\bfx_{M},t_{M})}$.
+
+:::
+
+:::
+
+::: {.column width="50%"}
+
+::: callout-important
+
+## Parameterised Inverse Problem
+
+Find $\red{u}$ given measurements of $\blue{p(\bfx_{1},t_{1}),\dots,p(\bfx_{M},t_{M})}$.
+
+:::
+
+
+:::
+
+:::
+
+
+
+
+[**Observational Model**]{.alert}
+
+
+$$
+\begin{align}\label{eq:param9}
+\mathcal{O}[p,f]= \Big\{ p(\bfx_m,t_m)\Big\}_{m=1}^{M},
+\end{align}
+$$
+[**Parameter-to-measurements map**]{.alert}
+$$
+\begin{align}\label{eq:param10}
+\GG[\bfu] := (\OO \circ \FF \circ \mathcal{P})[\bfu].
+\end{align}
+$$
+
+
+
+
+
+## Bayesian Approach {.scrollable}
+
+::: {.panel-tabset}
+
+## Framework
+
+
+
+<details>
+  <summary>
+  [**Observational Model**]{.alert} 
+  </summary>
+  Observations/measurements are modelled as
+  $$
+  \begin{align}\label{eq:inverse_problem} 
+  \mathbf{d} = \GG[\bfu] + \bfeta,
+  \end{align}
+  $$
+  where $\bfeta\sim \mathcal{N}(0,\bfGamma)$ represents noise. 
+  
+</details>
+
+
+
+<details>
+  <summary>
+  [**Prior**]{.alert}
+  </summary>
+
+- A prior probability measure $\mathbb{P}(\bfu)$ is placed on $\bfu$, with independent components. 
+
+- The spatial fields defining defect geometry and variable regional properties (i.e.\ $\log K_{T},\,\log K_{B},\,\log K_{\text{def}},\,L,\,\xi_{T},\,\xi_{B}$) are assigned Matérn priors.
+
+- In physical space $\bfu_{\mathrm{FM}}^{(j)} = \mathcal{P}[\bfu^{(j)}]= \big(\log K^{(j)},\, \phi^{(j)},\, \mu^{(j)},\, p_{I}^{(j)}\big)$
+    
+
+![](CMAME_finalV2/Fig4.png)
+</details>
+
+
+
+<details>
+  <summary>
+  [**Posterior**]{.alert}
+  </summary>
+
+Bayes Theorem:
+  
+$$
+\begin{align}\label{eq:pos}
+\mathbb{P}(\bfu|\mathbf{d}^{\dagger})
+\propto \mathbb{P}(\bfu)\exp\!\Big(-\tfrac{1}{2}\|\bfGamma^{-1/2}(\mathbf{d}^{\dagger}-\GG[\bfu])\|^2\Big),
+\end{align}
+$$
+
+- Posterior cannot be expressed in closed form: Sampling is required. 
+  - e.g. Markov Chain Monte Carlo
+  - or Gaussian approximations, e.g. Variational Inference, Ensembla Kalman Inversion 
+
+</details>
+
+
+
+
+
+
+
+## Ensemble Kalman Inversion (EKI)  {.scrollable}
+
+
+
+$$
+\mathbb{P}(\bfu|\mathbf{d}^{\dagger})
+\propto \mathbb{P}(\bfu)\exp\!\Big(-\tfrac{1}{2}\|\bfGamma^{-1/2}(\mathbf{d}^{\dagger}-\GG[\bfu])\|^2\Big),
+$$
+
+
+
+[**Main idea:**]{.fg style="--col: #e64173"} Construct particle/sample approximations of internediate measures
+
+
+$$\mathbb{P}(\red{u})=\mathbb{P}_{0}(\red{u})\mapsto \mathbb{P}_{1}(\red{u})\mapsto\dots \mathbb{P}_{N}(\red{u})=\mathbb{P}(\red{u}\vert \blue{d^{\dagger}})$$
+
+::: {.callout-tip}
+
+## EKI Algorithm
+
+Start with samples from the prior: $\{u^{(j)}\}_{j=1}^{J}$, $u^{(j)}\sim \mathbb{P}(u)$
+
+For $n=0,\dots, N$:
+
+- Compute $\cF^{(j)}:=\cF(u^{(j)})$
+- Compute 
+$$
+\displaystyle\mathcal{C}^{\cF\cF} = \frac{1}{J-1}\sum_{j=1}^J\big(\cF^{(j)}- \bar{\cF}\big)\otimes\big(\cF^{(j)}-\bar{\cF}\big)\qquad 
+  \displaystyle\mathcal{C}^{u\cF} = \frac{1}{J-1}\sum_{j=1}^J\big(u^{(j)} - \bar{u}\big)\otimes\big(\cF^{(j)}-\bar{\cF}\big)
+  $$
+  
+  where $\displaystyle\bar{\cF} = \frac{1}{J}\sum_{j=1}^J \cF^{(j)}$ and $\displaystyle \bar{u} = \frac{1}{J}\sum_{j=1}^J u^{(j)}$\;
+
+- Update each particles, at eah iteration:
+
+$$
+u^{(j)}\leftarrow u^{(j)}+C^{u\cF}(C^{\cF \cF} +\alpha_{n}\Gamma  )^{-1}(d^{\dagger}+\sqrt{\alpha_n}\xi-\cF(u^{(j)}))$$
+where $\xi\sim N(0,\Gamma)$ and $\alpha_{n}$ is a regularisation/tempering parameter. 
+
+:::
+
+- [**EKI is derivative/Jacobian free**]{.bg style="--col: #e64173"}.
+- EKI is a heuristic approximate method
+  - in general it does not provide samples of the exact posterior.
+
+For more details please see [@Iglesias_2021]
+
+
+
+## UQ measures
+
+
+Posterior Ensemble: 
+$$
+\bfu_{\mathrm{FM}}^{(j)} = \mathcal{P}[\bfu^{(j)}]
+= \big(\log K^{(j)},\, \phi^{(j)},\, \mu^{(j)},\, p_{I}^{(j)}\big),
+$$
+QoI:
+$$
+\begin{align}
+\overline{\log K}(\bfx) &= \frac{1}{J}\sum_{j=1}^{J} \log K^{(j)}(\bfx),
+\qquad
+\overline{\phi}(\bfx) = \frac{1}{J}\sum_{j=1}^{J} \phi^{(j)}(\bfx),
+\end{align}
+$$
+
+For each ensemble member, the fields $(\xi_T^{(j)},\xi_B^{(j)},L^{(j)})$ determine race-tracking and central defect sets.
+
+$$
+\begin{align}
+\mathbb{P}_{\mathrm{def}}(\bfx) &\approx \frac{1}{J}\sum_{j=1}^{J} \mathbb{I}_{\mathcal{C}_{\mathrm{def}}^{(j)}}(\bfx),
+\qquad
+\mathbb{P}_{\mathrm{RT}}(\bfx) \approx \frac{1}{J}\sum_{j=1}^{J} \mathbb{I}_{\mathcal{RT}_{T}^{(j)}\cup \mathcal{RT}_{B}^{(j)}}(\bfx).
+\end{align}
+$$
+Posterior uncertainty can also be propagated to the data space: 
+
+$$
+\begin{align}
+\mathbf d^{(j)} = \GG[\bfu^{(j)}] + \bfeta^{(j)}, 
+\qquad \bfeta^{(j)}\sim \mathcal{N}(0,\bfGamma),
+\end{align}
+$$
+
+
+
+:::
+
+## Full-ModelBenchmark  {.scrollable}
+
+
+::: {.panel-tabset}
+
+## Synthetic set-up
+
+We specify ``true'' parameters 
+
+
+::: {.columns}
+
+::: {.column width="50%" style="vertical-align: top;"}
+
+![](Figs/resin_domain2.png)
+
+
+:::
+
+
+::: {.column width="50%" style="vertical-align: top;"}
+
+
+![](CMAME_finalV2/truth.png){width="60%"}
+
+
+:::
+
+:::
+
+
+
+
+
+
+![](CMAME_finalV2/Fig5.png)
+
+
+## Numerical Results:
+
+![Results for the $M=100$ sensor configuration](CMAME_finalV2/Fig6.png)
+![Results for the $M=23$ sensor configuration](CMAME_finalV2/Fig7.png)
+
+
+
+
+
+## Performance
+
+
+<table style="border-collapse: collapse;">
+  <caption>
+    EKI performance versus ensemble size <em>J</em> for two sensor layouts.
+  </caption>
+
+  <thead>
+    <tr>
+      <th style="padding: 0 20px;"></th>
+      <th colspan="3" style="padding: 0 20px;">M = 100 sensors</th>
+      <th colspan="3" style="padding: 0 20px;">M = 23 sensors</th>
+    </tr>
+    <tr>
+      <th style="padding: 8px 20px;"><em>J</em></th>
+      <th style="padding: 8px 20px;">Time (min)</th>
+      <th style="padding: 8px 20px;"><em>N</em><sub>iter</sub></th>
+      <th style="padding: 8px 20px;"># 𝒢 evals</th>
+      <th style="padding: 8px 20px;">Time (min)</th>
+      <th style="padding: 8px 20px;"><em>N</em><sub>iter</sub></th>
+      <th style="padding: 8px 20px;"># 𝒢 evals</th>
+    </tr>
+  </thead>
+  <tbody>
+  <tr>
+    <td style="padding: 8px 20px;">500</td>
+    <td style="padding: 8px 20px;">12.99</td>
+    <td style="padding: 8px 20px;">9</td>
+    <td style="padding: 8px 20px;">4500</td>
+    <td style="padding: 8px 20px;">18.48</td>
+    <td style="padding: 8px 20px;">13</td>
+    <td style="padding: 8px 20px;">6500</td>
+  </tr>
+
+  <tr>
+    <td style="padding: 8px 20px;">1000</td>
+    <td style="padding: 8px 20px;">30.11</td>
+    <td style="padding: 8px 20px;">11</td>
+    <td style="padding: 8px 20px;">11000</td>
+    <td style="padding: 8px 20px;">43.52</td>
+    <td style="padding: 8px 20px;">16</td>
+    <td style="padding: 8px 20px;">16000</td>
+  </tr>
+
+  <tr>
+    <td style="padding: 8px 20px;">5000</td>
+    <td style="padding: 8px 20px;">160.24</td>
+    <td style="padding: 8px 20px;">12</td>
+    <td style="padding: 8px 20px;">60000</td>
+    <td style="padding: 8px 20px;">212.96</td>
+    <td style="padding: 8px 20px;">16</td>
+    <td style="padding: 8px 20px;">80000</td>
+  </tr>
+</tbody>
+</table>
+
+
+
+:::
+
+
+## Emulator of the Forward Map: DeepONet {.scrollable}
+
+
+::: {.panel-tabset}
+
+## Aim
+
+
+$$
+\GG : \bfu 
+   \xrightarrow{\;\;\mathcal{P}\;\;} (\log K,\phi,\mu,p_{I})
+   \xrightarrow{\;\;\FF\;\;} (p,f)
+   \xrightarrow{\;\;\OO\;\;} \GG(\bfu).
+$$
+
+- The forward operator must be evaluated for every proposed sample. 
+
+- Cost of evaluating $\mathcal{P}$ and  $\OO$ is negligible compared to the evaluation of $\FF$, 
+
+- Evaluation of $\FF$ = solves the moving boundary problem (computationally intensive). 
+
+- Since $\GG$ must be recomputed for every proposed sample during inference, direct use of $\FF$ becomes the principal bottleneck.
+
+- Neural operator surrogate of the forward map:
+
+$$
+\FF[\bfu_{\text{FM}}](\bfx,t)=\left[\begin{array}{c}
+    p[\bfu_{\text{FM}}](\bfx,t)\\
+    f[\bfu_{\text{FM}}](\bfx,t)\end{array}\right]\approx \left[\begin{array}{c}
+    p_{s}[\bfu_{\text{FM}}](\bfx,t)\\
+    f_{s}[\bfu_{\text{FM}}](\bfx,t)\end{array}\right]=:\FF_{s}[\bfu_{\text{FM}};\theta](\bfx,t), \quad \forall (\bfx,t)\in D\times [0,T].
+$$
+
+## Architecture
+
+
+![Branch](CMAME_finalV2/DeepArchi.png)
+
+
+
+
+
+## Training
+
+Training Set: 
+$$
+\mathcal{T} := \Big\{ \big(\bfu_{\text{FM}}^{(j)}, p^{(j)}, f^{(j)}\big) \Big\}_{j=1}^{N_{\text{train}}}  \label{eq:training}    
+$$
+
+Loss: 
+$$ 
+\mathcal{L}_{\text{train}}(\theta)\approx \frac{1}{N_{\mathrm{train}}}\sum_{j=1}^{N_{\text{train}}}\mathcal{L}\big[p^{(j)},f^{(j)},p_{\text{out}}^{(j)},f_{\text{out}}^{(j)}\big].
+$$
+
+
+where
+$$
+\mathcal{L}\big[p,f,p_{\text{out}},f_{\text{out}} ;\theta\big] := \kappa\,\norm{f-f_{\mathrm{out}}}_{L^{2}}^2+ \norm{p_{\mathrm{out}}- p}_{L^{2}}^2,
+$$
+
+
+- Training with $10^4$ samples takes around 3.5hrs on 90 CPU cores
+
+
+
+
+
+
+
+## Performance 
+
+
+- Metrics relative $L^2$-norm:
+$$
+\varepsilon_{p}^{(j)}
+= \frac{\bigl\| p^{(j)} - p_{s}^{(j)} \bigr\|_{L^2}}
+       {\bigl\| p^{(j)} \bigr\|_{L^2}},
+\qquad
+\varepsilon_{f}^{(j)}
+= \frac{\bigl\| f^{(j)} - f_{s}^{(j)} \bigr\|_{L^2}}
+       {\bigl\| f^{(j)} \bigr\|_{L^2}},
+$$
+
+
+
+<table style="border-collapse: collapse; margin: auto; font-size: 0.9em;">
+  <caption style="margin-bottom: 10px;">
+    Mean ± standard deviation of the performance metrics for different training dataset sizes.
+  </caption>
+
+  <thead>
+    <tr style="border-bottom: 1px solid #999;">
+      <th style="padding: 8px 18px;">
+        <em>N</em><sub>train</sub>
+      </th>
+
+      <th style="padding: 8px 18px;">
+        ε<sub>p</sub> [×10<sup>−2</sup>]
+      </th>
+
+      <th style="padding: 8px 18px;">
+        ε<sub>f</sub> [×10<sup>−2</sup>]
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style="padding: 8px 18px;">
+        10K
+      </td>
+      <td>2.22 ± 1.60</td>
+      <td>6.71 ± 3.57</td>
+    </tr>
+
+    <tr>
+      <td style="padding: 8px 18px;">
+        20K
+      </td>
+      <td>1.62 ± 1.08</td>
+      <td>5.18 ± 2.62</td>
+    </tr>
+
+    <tr>
+      <td style="padding: 8px 18px;">
+        40K
+      </td>
+      <td>1.19 ± 0.71</td>
+      <td>3.73 ± 1.83</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+## Prediction Examples
+
+![](CMAME_finalV2/Fig10.png)
+![](CMAME_finalV2/Fig11.png)
+![](CMAME_finalV2/Fig12.png)
+
+
+
+:::
+ 
+ 
+ 
+## DeepONet-EKI {.scrollable}
+ 
+::: {.panel-tabset}
+ 
+## Emulator Uncertainty 
+
+[**Original Observational Model**]{.alert} 
+
+$$
+  \begin{align}
+  \mathbf{d} = \GG[\bfu] + \bfeta,
+  \end{align}
+$$
+  
+  where $\bfeta\sim \mathcal{N}(0,\bfGamma)$ represents noise. 
+
+- With emulator:
+
+$$
+\begin{align}
+    \mathbf{d} =  \boldsymbol{\mathcal{G}}_{s}[\bfu]  +\overbrace{\GG[\bfu] - \GG_{s}[\bfu]}^{\boldsymbol{\varepsilon}} + \bfeta, \qquad \bfeta \sim N(0,\bfGamma),
+\end{align}
+$$
+
+- Enhanced modelling-error framework. 
+  - Assume $\boldsymbol{\varepsilon} \perp\!\!\!\perp \bfu$, and $\varepsilon \sim N(\bar{\varepsilon},\bfSigma)$. 
+
+
+$$
+\begin{align}
+    \mathbf{d} - \bar{\boldsymbol{\varepsilon}} = \GG_{s}[\bfu] + \bfzeta, \qquad \bfzeta \sim N(0,\bfGamma+\bfSigma). \label{eq: surr_aug_inv}
+\end{align}
+$$
+
+
+- $\bar{\boldsymbol{\varepsilon}}$ and $\bfSigma$ estimated from test data.  
+
+
+
+
+## Inversion (Synthetic) Results
+
+
+
+![](CMAME_finalV2/Fig13.png)
+
+![](CMAME_finalV2/Fig14.png)
+
+
+
+## Performance
+
+
+<table style="border-collapse: collapse; margin: auto; font-size: 0.9em;">
+  <caption style="margin-bottom: 10px;">
+    EKI performance, with <em>J</em> = 5000,
+    <em>N</em><sub>out</sub> = 800 for two sensor layouts.
+  </caption>
+
+  <thead>
+    <tr>
+      <th style="padding: 8px 18px;"></th>
+
+      <th colspan="2" style="padding: 8px 24px;">
+        Resources
+      </th>
+
+      <th colspan="2" style="padding: 8px 24px;">
+        M = 100 sensors
+      </th>
+
+      <th colspan="2" style="padding: 8px 24px;">
+        M = 23 sensors
+      </th>
+    </tr>
+
+    <tr style="border-bottom: 1px solid #999;">
+      <th style="padding: 8px 18px;">Method</th>
+
+      <th style="padding: 8px 18px;">CPU cores</th>
+      <th style="padding: 8px 18px;">GPUs</th>
+
+      <th style="padding: 8px 18px;">Time (s)</th>
+      <th style="padding: 8px 18px;">
+        <em>N</em><sub>iter</sub>
+      </th>
+
+      <th style="padding: 8px 18px;">Time (s)</th>
+      <th style="padding: 8px 18px;">
+        <em>N</em><sub>iter</sub>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style="padding: 8px 18px; text-align: left; white-space: nowrap;">
+        DeepONet-EKI, <em>N</em><sub>train</sub> = 10<sup>4</sup>
+      </td>
+
+      <td style="text-align: center;">20</td>
+      <td style="text-align: center;">1</td>
+
+      <td style="text-align: center;">51.976</td>
+      <td style="text-align: center;">4</td>
+
+      <td style="text-align: center;">17.753</td>
+      <td style="text-align: center;">5</td>
+    </tr>
+
+    <tr>
+      <td style="padding: 8px 18px; text-align: left; white-space: nowrap;">
+        DeepONet-EKI, <em>N</em><sub>train</sub> = 2 × 10<sup>4</sup>
+      </td>
+
+      <td style="text-align: center;">20</td>
+      <td style="text-align: center;">1</td>
+
+      <td style="text-align: center;">72.840</td>
+      <td style="text-align: center;">6</td>
+
+      <td style="text-align: center;">23.652</td>
+      <td style="text-align: center;">7</td>
+    </tr>
+
+    <tr>
+      <td style="padding: 8px 18px; text-align: left; white-space: nowrap;">
+        DeepONet-EKI, <em>N</em><sub>train</sub> = 4 × 10<sup>4</sup>
+      </td>
+
+      <td style="text-align: center;">20</td>
+      <td style="text-align: center;">1</td>
+
+      <td style="text-align: center;">83.736</td>
+      <td style="text-align: center;">7</td>
+
+      <td style="text-align: center;">26.664</td>
+      <td style="text-align: center;">8</td>
+    </tr>
+
+    <tr style="border-top: 1px solid #bbb;">
+      <td style="padding: 8px 18px; text-align: left;">
+        EKI (full model)
+      </td>
+
+      <td style="text-align: center;">90</td>
+      <td style="text-align: center;">0</td>
+
+      <td style="text-align: center;">
+        9.614 × 10<sup>3</sup>
+      </td>
+      <td style="text-align: center;">12</td>
+
+      <td style="text-align: center;">
+        1.278 × 10<sup>4</sup>
+      </td>
+      <td style="text-align: center;">16</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+:::
+
+
+
+## Examples with Real Data {.scrollable}
+ 
+::: {.panel-tabset}
+
+## Experimental Setting
+
+
+```{=html}
+<div style="
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+">
+  <video id="rtmvid"
+         controls
+         autoplay
+         muted
+         loop
+         playsinline
+         style="
+           max-height:60vh;
+           max-width:100%;
+           border-radius:12px;
+           transform: scaleY(-1);
+         "
+         onloadedmetadata="this.currentTime = 20;">
+    <source src="videos/RTM.mp4" type="video/mp4">
+  </video>
+</div>
+```
+
+## Inversion Results
+
+![](CMAME_finalV2/Fig15.png)
+
+
+
+![](CMAME_finalV2/Fig17.png)
+
+
+
+
+## Predictions 
+
+::: {.panel-tabset}
+
+## Exp1
+
+![](CMAME_finalV2/Fig18.png)
+
+## Exp2
+
+
+![](CMAME_finalV2/Fig19.png)
+
+
+## Exp3
+
+![](CMAME_finalV2/Fig20.png)
+
+## Exp4
+
+![](CMAME_finalV2/Fig21.png)
+
+
+::: 
+
+## Performance 
+
+
+<table style="border-collapse: collapse; margin: auto; font-size: 0.9em; white-space: nowrap;">
+  <caption style="margin-bottom: 10px;">
+    EKI performance on lab experiments
+    (<em>J</em> = 5000,
+    <em>N</em><sub>out</sub> = 800).
+  </caption>
+
+  <thead>
+    <tr style="border-bottom: 1px solid #999;">
+      <th style="padding: 8px 20px;">Experiment</th>
+      <th style="padding: 8px 20px;">CPU cores</th>
+      <th style="padding: 8px 20px;">GPUs</th>
+      <th style="padding: 8px 20px;">Time (s)</th>
+      <th style="padding: 8px 20px;">
+        <em>N</em><sub>iter</sub>
+      </th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style="padding: 8px 20px; text-align: left;">
+        Experiment 1
+      </td>
+      <td style="text-align: center;">20</td>
+      <td style="text-align: center;">1</td>
+      <td style="text-align: center;">41.894</td>
+      <td style="text-align: center;">14</td>
+    </tr>
+
+    <tr>
+      <td style="padding: 8px 20px; text-align: left;">
+        Experiment 2
+      </td>
+      <td style="text-align: center;">20</td>
+      <td style="text-align: center;">1</td>
+      <td style="text-align: center;">38.862</td>
+      <td style="text-align: center;">14</td>
+    </tr>
+
+    <tr>
+      <td style="padding: 8px 20px; text-align: left;">
+        Experiment 3
+      </td>
+      <td style="text-align: center;">20</td>
+      <td style="text-align: center;">1</td>
+      <td style="text-align: center;">33.602</td>
+      <td style="text-align: center;">11</td>
+    </tr>
+
+    <tr>
+      <td style="padding: 8px 20px; text-align: left;">
+        Experiment 4
+      </td>
+      <td style="text-align: center;">20</td>
+      <td style="text-align: center;">1</td>
+      <td style="text-align: center;">28.547</td>
+      <td style="text-align: center;">10</td>
+    </tr>
+  </tbody>
+</table>
+
+<div style="
+  margin-top: 10px;
+  font-size: 0.7em;
+  font-style: italic;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+">
+  <strong>Resource note:</strong>
+  Surrogate-based runs are GPU-bound on a single NVIDIA L40 (48 GB).
+  Twenty CPU cores were allocated to satisfy the cluster’s
+  <code>mem-per-cpu</code> policy (host-memory provisioning),
+  not for algorithmic speedup.
+</div>
+
+
+
+:::
+
+## Summary
+
+- DeepONet was used to produce emulator/surrogate of a Darcy flow moving boundary problem
+
+- The problem was used within an Ensemble Kalman Inversion framework 
+
+
+
+
+
+
+
+
+# Motivation {#motivation background-color="#2C7FB8"}
+
+## PDE-constrained Inverse Problems
+[**Aim:**]{.fg style="--col: #e64173"} 
+
+[**uncertainty**]{.fg style="--col: #e64173"}. 
+
+- Tomography: inference of physical properties e.g.$\red{\kappa(x)}$
+
+
+
+## Application Examples {#apps-hub}
+
+
+
+## Inversion Framework {#EKI background-color="#2C7FB8"}
+
+ The Bayesian Approach [@stuart2010inverse]
+
+
+<!---
+
+## EKI history {.scrollable}
+
+
+
+- Oceanography and Meteorology: 
+  -   Ensemble Kalman Filter [@Evensen;@Burgers]
+
+- (Oil) Reservoir applications: EnKF for parameter estimation. [@Naevdal;@Gu]
+
+- Adapted EnKF as an [**iterative solver**]{.alert} for  PDE-constrained Inverse Problems = EKI [@IglesiasEnKF] 
+
+- EKI as an **iterative regulariser**: [@EnsembleYO]
+
+- EKI as **Gaussian approximation** within a tempering scheme [@RTM;@Iglesias_2021]
+
+- EKI as a system of SDEs [@Schillings02012018]
+
+- mean-field perspective of EKI [@Calvello]
+
+-->
+
+
+
+
+
+
+
+
+
+## Future Work and Opportunities for Collaboration
+
+
+- [**Surrogate modelling via Deep Learning (Neural Operators):**]{.fg style="--col: #e64173"}  
+  build a surrogate $\mathcal{F}_s(u) \approx \mathcal{F}(u)$ to accelerate forward evaluations [@Deep].
+
+  - [Composites:]{.alert} active structural control  
+  - [Geophysics:]{.alert} early warning systems  
+  - [Medical imaging:]{.alert} predictions within clinical time-scales  
+  - [Thermal bridges:]{.alert} rapid monitoring of thermal performance
+
+- [**Alternative Bayesian approaches**]{.fg style="--col: #e64173"} (e.g., MCMC) when a **full posterior characterisation** is required, particularly under **data scarcity**.
+
+- [**New or existing applications**]{.fg style="--col: #e64173"} where EKI could provide efficient parameter estimation and uncertainty quantification.
+  - Geometric constraints
+
+
+## Thank you
+
+### Questions?
+
+[**Scan for slides**]{.alert}
+
+![](inverse-problems-talk-qr.svg){width=35%}
+
+
+[[References]{.button}](index.html#ref)
+
+
+
+
+
+
+## References {#ref}
+
+::: {#references}
+
+:::
