@@ -8,7 +8,7 @@ title-slide-attributes:
   class: "title-slide qr-only"
 #  class: title-slide
 #  id: first-title
-  data-background-image: Figs/Tower.png
+  data-background-image: Figs/Tower.jpg
   #data-background-size: 100%
   data-background-size: cover
   data-background-position: left
@@ -57,7 +57,7 @@ header-includes:
       bottom: -50px;
       width: 180px;
       height: 180px;
-      background-image: url("inverse-problems-talk-qr.svg");
+      background-image: url("RTM_DeepONet_QR.svg");
       background-size: contain;
       background-repeat: no-repeat;
       background-color: white;
@@ -66,6 +66,7 @@ header-includes:
       z-index: 9999;
       pointer-events: none;
     }
+    
     /* keep your MathJax tweak */
     mjx-container[jax="CHTML"] { opacity: 0.75 !important; }
     
@@ -124,7 +125,7 @@ header-includes:
 {{< include macros.qmd >}}
 
 
-## Research Collaboration and Background {.scrollable}
+## Research Collaboration and Background 
 
 ::: {.panel-tabset}
 
@@ -134,7 +135,7 @@ header-includes:
 
 ::: {.callout-note title="👥 Collaborators" style="margin-top: 2rem;"}
 
-**Michael Causon**$^{*}$, **Michael Tretyakov**$^*$,  **Andreas Endruweit**$^{\dagger}$, **Mikhail Matveev**$^{\dagger}$  
+**Michael Causon**$^{*}$, [**Michael Tretyakov**$^*$](https://www.maths.nottingham.ac.uk/plp/pmzmt/){target=blank},  [**Andreas Endruweit**$^{\dagger}$](https://www.nottingham.ac.uk/engineering/people/andreas.endruweit){target=blank}, [**Mikhail Matveev**$^{\dagger}$](https://www.nottingham.ac.uk/research/groups/composites-research-group/meet-the-team/mikhail.matveev){target=blank}  
 
 :::
 
@@ -177,24 +178,35 @@ header-includes:
 ## Previous related work
 
 
+<div style="margin-top:-2rem; margin-bottom:-2rem;">
 
-[@CAUSON2024108355; @MATVEEV2021106323]
+[@CAUSON2024108355; @YAN2026109783; @MATVEEV2021106323; @RTM]
+
+</div>
+
+
 
 ::: {layout-ncol=2}
 
-![](Figs/compo.jpg)
+![](Figs/compo.jpg){width=75% fig-align="center"}
 
-![](Figs/MC.jpg)       
+![](Figs/MC.jpg){width=75% fig-align="center"}
+
+![](Figs/Yang.png){width=75% fig-align="center" style="margin-top:-1.5rem;"}
+
+![](Figs/paper_compo3.png){width=75% fig-align="center" style="margin-top:-1.5rem;"}
+
+:::
+
+
 
 
 :::
 
-:::
 
 
 
-
-## Resin Transfer Moulding (RTM)  {.scrollable #app-rtm}
+## Resin Transfer Moulding (RTM)  { #app-rtm}
 
 
 ::: {.panel-tabset}
@@ -248,7 +260,7 @@ Manufacturing composite materials
 
 
 
-## Inverse Problem in RTM {.scrollable}
+## Inverse Problem in RTM 
 
 
 
@@ -258,10 +270,22 @@ Manufacturing composite materials
 
 ## Overview 
 
+<div style="margin-top:-3rem; margin-bottom:-2rem;">
+
+
 [**Objective:**]{.alert} Infer physical properties of the reinforcement given pressure measurements during resin injection.
+
+</div>
+
+<div style="margin-top:-2rem; margin-bottom:-1rem;">
 
 
 [**Application:**]{.alert} Active control and Non-destructive Evaluation (NDE)
+
+</div>
+
+
+
 
 ::: {.columns}
 
@@ -307,7 +331,7 @@ Manufacturing composite materials
 ## Resin Injection Model
 
 
-
+:::{.tab-scrollable}
 
 ::: {.columns}
 
@@ -318,7 +342,7 @@ Manufacturing composite materials
 
 ## Forward Problem: 
 
-Find $(\blue{p,\Upsilon})$ given  $\red{u}=\red{(K,\phi\,\mu,p_{I})}$.
+Find $(\blue{p,\Upsilon})$ given  $\red{u}=\red{(K,\phi,\mu,p_{I})}$.
 
 Darcy flow:
 $$
@@ -336,31 +360,18 @@ $$
 
 ::: {.column width="50%" style="vertical-align: top;"}
 
+<div style="margin-top:-2rem; margin-bottom:-2rem;">
+
 ![](Figs/resin_domain2.png)
 
+</div>
 
 :::
 
 :::
 
-Note that $\blue{\Upsilon(t)}$ defines $\blue{\Omega(t)}$. In practice (e.g. CVFEM):
+<div style="margin-top:-2rem; margin-bottom:-2rem;">
 
-$$
-\blue{\Omega(t)} = \{\bfx \in D \mid \blue{f(\bfx,t)} = 1\}.
-$$
-
-
-::: callout-note
-
-## Forward operator
-
-Physical parameters $\red{\bfu_{\textrm{FM}}:=(K,\phi,\mu,p_I)}$:
-
-
-$$\mathcal{F}(\red{\bfu_{\textrm{FM}}})=(\blue{p,f})$$
-
-
-:::
 
 
 
@@ -372,25 +383,35 @@ Find $\red{(K(\bfx),\phi(\bfx),\mu,p_I})$ given measurements of $\blue{p(\bfx_{1
 
 :::
 
+</div>
 
 
 
+:::
 
-## Goal 1 
+
+## NDE
+
+<div style="margin-top:-2rem; margin-bottom:-2rem;">
 
 Characterisation of material properties (with uncertainty)
+
+</div>
 
 ![](Figs/Goal1.png)
 
 
-## Goal 2
+## Model Calibration
+
+<div style="margin-top:-2rem; margin-bottom:-2rem;">
+
+...for active control
+
+</div>
 
 
-Calibrated Model (for active control)
 
-Needs deep learning surrogate [@Deep]
-
-![](Figures/Experiment4.png)
+![](CMAME_finalV2/Fig21.png)
 
 
 :::
@@ -494,27 +515,57 @@ $$
 
 
 
-## Reparameterised Inverse Problem {.scrollable}
+## Formulation of the Parameterised Inverse Problem 
+
+
+::: {.panel-tabset}
+
+
+## Forward Operator
+
+
+<div style="margin-top:-1rem; margin-bottom:-2rem;">
+
+::: {.columns}
+
+::: {.column width="60%"}
 
 
 
-::: callout-note
+- Physical parameters $\red{\bfu_{\textrm{FM}}:=(\log K,\phi,\mu,p_I)}$.
 
-## Forward operator
+- Resin infusion model: $\red{\bfu_{\textrm{FM}}}\to \blue{(p,\Upsilon)}$
 
-Physical parameters $\red{\bfu_{\textrm{FM}}:=(K,\phi,\mu,p_I)}$:
+- Note that $\blue{\Upsilon(t)}$ defines $\blue{\Omega(t)}$. 
 
-
-$$\mathcal{F}(\red{\bfu_{\textrm{FM}}})=(\blue{p,f})$$
+- In practice/numerically (e.g. CVFEM):  
+  - $\blue{\Omega(t)} = \{\bfx \in D \mid \blue{f(\bfx,t)} = 1\}$.
+  - $f$ is the filling factor.
+  
+- [**Forward Operator:**]{.alert} $\mathcal{F}(\red{\bfu_{\textrm{FM}}})=(\blue{p,f})$
 
 
 :::
 
 
-Parameterisation:
+::: {.column width="40%"}
+
+
+![](Figs/resin_domain2.png){width="100%"}
+
+:::
+
+:::
+
+</div>
+
+
+
+
+## Parameterisation Operator
 
 $$
-\mathcal{P}(\bfu) =   \bfu_{\mathrm{FM}}:= \big(\log K,\, \phi,\, \mu,\, p_I)
+\mathcal{P}(\red{\bfu}) =   \red{\bfu_{\mathrm{FM}}}:= \big(\red{\log K,\, \phi,\, \mu,\, p_I}\big)
 $$
 
 ::: {.columns}
@@ -536,7 +587,7 @@ Find $\red{\big(\log K,\, \phi,\, \mu,\, p_I)}$ given measurements of $\blue{p(\
 
 ::: callout-important
 
-## Parameterised Inverse Problem
+## Observation Operator
 
 Find $\red{u}$ given measurements of $\blue{p(\bfx_{1},t_{1}),\dots,p(\bfx_{M},t_{M})}$.
 
@@ -547,25 +598,28 @@ Find $\red{u}$ given measurements of $\blue{p(\bfx_{1},t_{1}),\dots,p(\bfx_{M},t
 
 :::
 
+## Observation Operator
 
 
-
-[**Observational Model**]{.alert}
-
+Pointwise observations/measurements:
 
 $$
 \begin{align}\label{eq:param9}
-\mathcal{O}[p,f]= \Big\{ p(\bfx_m,t_m)\Big\}_{m=1}^{M},
+\mathcal{O}(\blue{p,f})= \Big\{\blue{p(\bfx_m,t_m)}\Big\}_{m=1}^{M},
 \end{align}
 $$
-[**Parameter-to-measurements map**]{.alert}
+[**Parameter-to-measurements map:**]{.alert} $\GG(\bfu) := (\OO \circ \FF \circ \mathcal{P})(\bfu).$
+
+
 $$
-\begin{align}\label{eq:param10}
-\GG[\bfu] := (\OO \circ \FF \circ \mathcal{P})[\bfu].
-\end{align}
+\GG : \red{\bfu }
+   \xrightarrow{\;\;\mathcal{P}\;\;} (\log K,\phi,\mu,p_{I})
+   \xrightarrow{\;\;\FF\;\;} (p,f)
+   \xrightarrow{\;\;\OO\;\;} \GG(\bfu)=\Big\{\blue{p(\bfx_m,t_m)}\Big\}_{m=1}^{M}.
 $$
 
 
+:::
 
 
 
@@ -584,7 +638,7 @@ $$
   Observations/measurements are modelled as
   $$
   \begin{align}\label{eq:inverse_problem} 
-  \mathbf{d} = \GG[\bfu] + \bfeta,
+  \mathbf{d} = \GG(\bfu) + \bfeta,
   \end{align}
   $$
   where $\bfeta\sim \mathcal{N}(0,\bfGamma)$ represents noise. 
@@ -600,7 +654,7 @@ $$
 
 - A prior probability measure $\mathbb{P}(\bfu)$ is placed on $\bfu$, with independent components. 
 
-- The spatial fields defining defect geometry and variable regional properties (i.e.\ $\log K_{T},\,\log K_{B},\,\log K_{\text{def}},\,L,\,\xi_{T},\,\xi_{B}$) are assigned Matérn priors.
+- The spatial fields defining defect geometry and variable regional properties (i.e.\ $\log K_{T},\,\log K_{B},\,\log K_{\text{def}},\,L,\,\xi_{T},\,\xi_{B}$) are assigned Matérn priors (see details in [@Deep]).
 
 - In physical space $\bfu_{\mathrm{FM}}^{(j)} = \mathcal{P}[\bfu^{(j)}]= \big(\log K^{(j)},\, \phi^{(j)},\, \mu^{(j)},\, p_{I}^{(j)}\big)$
     
@@ -615,18 +669,19 @@ $$
   [**Posterior**]{.alert}
   </summary>
 
-Bayes Theorem:
+Bayes Theorem [@stuart2010inverse]:
   
 $$
 \begin{align}\label{eq:pos}
 \mathbb{P}(\bfu|\mathbf{d}^{\dagger})
-\propto \mathbb{P}(\bfu)\exp\!\Big(-\tfrac{1}{2}\|\bfGamma^{-1/2}(\mathbf{d}^{\dagger}-\GG[\bfu])\|^2\Big),
+\propto \mathbb{P}(\bfu)\exp\!\Big(-\tfrac{1}{2}\|\bfGamma^{-1/2}(\mathbf{d}^{\dagger}-\GG(\bfu))\|^2\Big),
 \end{align}
 $$
 
+
 - Posterior cannot be expressed in closed form: Sampling is required. 
   - e.g. Markov Chain Monte Carlo
-  - or Gaussian approximations, e.g. Variational Inference, Ensembla Kalman Inversion 
+  - or Gaussian approximations, e.g. Variational Inference, Ensemble Kalman Inversion 
 
 </details>
 
@@ -636,52 +691,36 @@ $$
 
 
 
-## Ensemble Kalman Inversion (EKI)  {.scrollable}
 
+## Ensemble Kalman Inversion (EKI) 
 
+<div style="margin-top:-2rem; margin-bottom:-3rem;">
 
-$$
-\mathbb{P}(\bfu|\mathbf{d}^{\dagger})
-\propto \mathbb{P}(\bfu)\exp\!\Big(-\tfrac{1}{2}\|\bfGamma^{-1/2}(\mathbf{d}^{\dagger}-\GG[\bfu])\|^2\Big),
-$$
+[**Main idea:**]{.fg style="--col: #e64173"} Construct particle/sample approximations of intermediate measures
+</div>
 
+$$\overbrace{\mathbb{P}(\red{\bfu})}^{prior}=\mathbb{P}_{0}(\red{\bfu})\mapsto \mathbb{P}_{1}(\red{\bfu})\mapsto\dots \mathbb{P}_{N}(\red{\bfu})=\overbrace{\mathbb{P}(\red{\bfu}\vert \blue{\mathbf{d}^{\dagger}})}^{posterior}$$
 
+[**EKI algorithm:**]{.alert}
 
-[**Main idea:**]{.fg style="--col: #e64173"} Construct particle/sample approximations of internediate measures
+- Start with initial (prior) ensemble $\{u^{(j)}\}_{j=1}^{J}$, $u^{(j)}\sim \mathbb{P}(u)$
 
-
-$$\mathbb{P}(\red{u})=\mathbb{P}_{0}(\red{u})\mapsto \mathbb{P}_{1}(\red{u})\mapsto\dots \mathbb{P}_{N}(\red{u})=\mathbb{P}(\red{u}\vert \blue{d^{\dagger}})$$
-
-::: {.callout-tip}
-
-## EKI Algorithm
-
-Start with samples from the prior: $\{u^{(j)}\}_{j=1}^{J}$, $u^{(j)}\sim \mathbb{P}(u)$
-
-For $n=0,\dots, N$:
-
-- Compute $\cF^{(j)}:=\cF(u^{(j)})$
-- Compute 
-$$
-\displaystyle\mathcal{C}^{\cF\cF} = \frac{1}{J-1}\sum_{j=1}^J\big(\cF^{(j)}- \bar{\cF}\big)\otimes\big(\cF^{(j)}-\bar{\cF}\big)\qquad 
-  \displaystyle\mathcal{C}^{u\cF} = \frac{1}{J-1}\sum_{j=1}^J\big(u^{(j)} - \bar{u}\big)\otimes\big(\cF^{(j)}-\bar{\cF}\big)
-  $$
-  
-  where $\displaystyle\bar{\cF} = \frac{1}{J}\sum_{j=1}^J \cF^{(j)}$ and $\displaystyle \bar{u} = \frac{1}{J}\sum_{j=1}^J u^{(j)}$\;
-
-- Update each particles, at eah iteration:
+- Update
 
 $$
-u^{(j)}\leftarrow u^{(j)}+C^{u\cF}(C^{\cF \cF} +\alpha_{n}\Gamma  )^{-1}(d^{\dagger}+\sqrt{\alpha_n}\xi-\cF(u^{(j)}))$$
+u^{(j)}\leftarrow u^{(j)}+C^{u\GG}(C^{\GG \GG} +\alpha_{n}\bfGamma  )^{-1}(\mathbf{d}^{\dagger}+\sqrt{\alpha_n}\xi-\GG(u^{(j)}))$$
 where $\xi\sim N(0,\Gamma)$ and $\alpha_{n}$ is a regularisation/tempering parameter. 
 
-:::
+For more details please see [@Iglesias_2021]
 
-- [**EKI is derivative/Jacobian free**]{.bg style="--col: #e64173"}.
+- [**EKI is derivative/Jacobian free**]{.fg style="--col: #e64173"}
+- EKI uses the evaluation of $\mathcal{G}$ as a black-box. 
 - EKI is a heuristic approximate method
   - in general it does not provide samples of the exact posterior.
+  - cost $\mathcal{O}(J\,N)$ [**forward model evaluations**]{.fg style="--col: #e64173"} where $J=10^2-10^3$ and $N\approx 10$. 
 
-For more details please see [@Iglesias_2021]
+
+
 
 
 
@@ -715,7 +754,7 @@ Posterior uncertainty can also be propagated to the data space:
 
 $$
 \begin{align}
-\mathbf d^{(j)} = \GG[\bfu^{(j)}] + \bfeta^{(j)}, 
+\mathbf d^{(j)} = \GG(\bfu^{(j)}) + \bfeta^{(j)}, 
 \qquad \bfeta^{(j)}\sim \mathcal{N}(0,\bfGamma),
 \end{align}
 $$
@@ -724,31 +763,39 @@ $$
 
 :::
 
-## Full-ModelBenchmark  {.scrollable}
+## Full-Model Benchmark  {.scrollable}
 
 
 ::: {.panel-tabset}
 
 ## Synthetic set-up
 
-We specify ``true'' parameters 
+We specify ``true'' inputs $\red{\bfu_{\textrm{FM}}^{\dagger}:=(\log K^{\dagger},\phi^{\dagger},\mu^{\dagger},p_I^{\dagger})}$  
 
 
 ::: {.columns}
 
 ::: {.column width="50%" style="vertical-align: top;"}
 
+
 ![](Figs/resin_domain2.png)
 
+
+- Solve for $(\blue{p^{\dagger},f^{\dagger}})=\mathcal{F}(\red{\bfu_{\textrm{FM}}})$
+
+- Evaluate $p^{\dagger}$ at sensors and add Gaussian noise.
 
 :::
 
 
 ::: {.column width="50%" style="vertical-align: top;"}
+True perm/poro
 
+<div style="margin-top:-2rem; margin-bottom:-2rem;">
 
-![](CMAME_finalV2/truth.png){width="60%"}
+![](CMAME_finalV2/truth.png){width="40%"}
 
+</div>
 
 :::
 
@@ -757,14 +804,19 @@ We specify ``true'' parameters
 
 
 
-
+We consider two cases with $M=100$ (idealised) and $M=23$.
 
 ![](CMAME_finalV2/Fig5.png)
 
 
-## Numerical Results:
+## Numerical Results
 
+Results for the $M=100$ sensor configuration
 ![Results for the $M=100$ sensor configuration](CMAME_finalV2/Fig6.png)
+
+
+Results for the $M=23$ sensor configuration
+
 ![Results for the $M=23$ sensor configuration](CMAME_finalV2/Fig7.png)
 
 
@@ -773,6 +825,8 @@ We specify ``true'' parameters
 
 ## Performance
 
+
+ High memory (1500 GB) 96 CPU cores node.
 
 <table style="border-collapse: collapse;">
   <caption>
@@ -843,20 +897,20 @@ We specify ``true'' parameters
 
 $$
 \GG : \bfu 
-   \xrightarrow{\;\;\mathcal{P}\;\;} (\log K,\phi,\mu,p_{I})
-   \xrightarrow{\;\;\FF\;\;} (p,f)
+   \xrightarrow{\;\;\mathcal{P}\;\;} \red{\bfu_{\textrm{FM}}:=\overbrace{(\log K,\phi,\mu,p_{I})
+   \xrightarrow{\;\;\FF\;\;} (p,f)}^{costly!!}}
    \xrightarrow{\;\;\OO\;\;} \GG(\bfu).
 $$
 
-- The forward operator must be evaluated for every proposed sample. 
+- $\mathcal{F}$ must be evaluated for every proposed sample. 
 
-- Cost of evaluating $\mathcal{P}$ and  $\OO$ is negligible compared to the evaluation of $\FF$, 
+- Cost of evaluating $\mathcal{P}$ and  $\OO$ is negligible. 
 
 - Evaluation of $\FF$ = solves the moving boundary problem (computationally intensive). 
 
 - Since $\GG$ must be recomputed for every proposed sample during inference, direct use of $\FF$ becomes the principal bottleneck.
 
-- Neural operator surrogate of the forward map:
+- Proposed Solution: Approximate $\mathcal{F}$ with a Neural Operator.
 
 $$
 \FF[\bfu_{\text{FM}}](\bfx,t)=\left[\begin{array}{c}
@@ -868,6 +922,7 @@ $$
 
 ## Architecture
 
+- We use a variant of the DeepOnet [@LI2025128675;  @DeepOnet0]
 
 ![Branch](CMAME_finalV2/DeepArchi.png)
 
@@ -877,28 +932,23 @@ $$
 
 ## Training
 
-Training Set: 
-$$
-\mathcal{T} := \Big\{ \big(\bfu_{\text{FM}}^{(j)}, p^{(j)}, f^{(j)}\big) \Big\}_{j=1}^{N_{\text{train}}}  \label{eq:training}    
-$$
-
-Loss: 
-$$ 
-\mathcal{L}_{\text{train}}(\theta)\approx \frac{1}{N_{\mathrm{train}}}\sum_{j=1}^{N_{\text{train}}}\mathcal{L}\big[p^{(j)},f^{(j)},p_{\text{out}}^{(j)},f_{\text{out}}^{(j)}\big].
+- Training Set: 
+$$\mathcal{T} := \Big\{ \big(\bfu_{\text{FM}}^{(j)}, p^{(j)}, f^{(j)}\big) \Big\}_{j=1}^{N_{\text{train}}}  \label{eq:training},\qquad \bfu_{\text{FM}}^{(j)}\sim \mathbb{P}(u),\quad ( p^{(j)}, f^{(j)})=\mathcal{F}(\bfu_{\text{FM}}^{(j)})
 $$
 
+-  Loss: 
 
-where
-$$
-\mathcal{L}\big[p,f,p_{\text{out}},f_{\text{out}} ;\theta\big] := \kappa\,\norm{f-f_{\mathrm{out}}}_{L^{2}}^2+ \norm{p_{\mathrm{out}}- p}_{L^{2}}^2,
-$$
+<div style="margin-top:-5rem;">
 
-
-- Training with $10^4$ samples takes around 3.5hrs on 90 CPU cores
+$$\mathcal{L}_{\text{train}}(\theta)\approx\frac{1}{N_{\mathrm{train}}}\sum_{j=1}^{N_{\text{train}}}\mathcal{L}\big[p^{(j)},f^{(j)},p_{s}^{(j)},f_{s}^{(j)}\big].$$
+</div>
 
 
+  - where $\mathcal{L}\big[p,f,p_{s},f_{s} ;\theta\big] := \kappa\,\norm{f-f_{s}}_{L^{2}}^2+ \norm{p_{s}- p}_{L^{2}}^2,$
 
+- Training with $10^4$ samples takes around 3.5hrs on a 96 CPU cores high memory compute node 1500 GB.
 
+- $\vert \theta\vert = 10^8$ learnable parameters. 
 
 
 
@@ -919,10 +969,6 @@ $$
 
 
 <table style="border-collapse: collapse; margin: auto; font-size: 0.9em;">
-  <caption style="margin-bottom: 10px;">
-    Mean ± standard deviation of the performance metrics for different training dataset sizes.
-  </caption>
-
   <thead>
     <tr style="border-bottom: 1px solid #999;">
       <th style="padding: 8px 18px;">
@@ -990,7 +1036,7 @@ $$
 
 $$
   \begin{align}
-  \mathbf{d} = \GG[\bfu] + \bfeta,
+  \mathbf{d} = \GG(\bfu) + \bfeta,
   \end{align}
 $$
   
@@ -1000,7 +1046,7 @@ $$
 
 $$
 \begin{align}
-    \mathbf{d} =  \boldsymbol{\mathcal{G}}_{s}[\bfu]  +\overbrace{\GG[\bfu] - \GG_{s}[\bfu]}^{\boldsymbol{\varepsilon}} + \bfeta, \qquad \bfeta \sim N(0,\bfGamma),
+    \mathbf{d} =  \boldsymbol{\mathcal{G}}_{s}(\bfu)  +\overbrace{\GG(\bfu) - \GG_{s}(\bfu)}^{\boldsymbol{\varepsilon}} + \bfeta, \qquad \bfeta \sim N(0,\bfGamma),
 \end{align}
 $$
 
@@ -1010,7 +1056,7 @@ $$
 
 $$
 \begin{align}
-    \mathbf{d} - \bar{\boldsymbol{\varepsilon}} = \GG_{s}[\bfu] + \bfzeta, \qquad \bfzeta \sim N(0,\bfGamma+\bfSigma). \label{eq: surr_aug_inv}
+    \mathbf{d} - \bar{\boldsymbol{\varepsilon}} = \GG_{s}(\bfu) + \bfzeta, \qquad \bfzeta \sim N(0,\bfGamma+\bfSigma). \label{eq: surr_aug_inv}
 \end{align}
 $$
 
@@ -1035,8 +1081,7 @@ $$
 
 <table style="border-collapse: collapse; margin: auto; font-size: 0.9em;">
   <caption style="margin-bottom: 10px;">
-    EKI performance, with <em>J</em> = 5000,
-    <em>N</em><sub>out</sub> = 800 for two sensor layouts.
+    EKI performance, with <em>J</em> = 5000 for two sensor layouts.
   </caption>
 
   <thead>
@@ -1181,6 +1226,12 @@ $$
 
 ## Inversion Results
 
+- Experiment 1: No defects
+- Experiment 2: central (circular) defect no race tracking
+- Experiment 3: no central defect and race tracking top and bottom
+- Experiment 4: central (circular) defect and race tracking at the top
+
+
 ![](CMAME_finalV2/Fig15.png)
 
 
@@ -1191,6 +1242,8 @@ $$
 
 
 ## Predictions 
+
+Using posterior mean e.g. $\overline{\log K}$ and $\overline{\phi}$ + additional parameters, compute evaluate the forward operator to compute posterior [**DeepONet predictions**]{.alert} of $(p,f)$
 
 ::: {.panel-tabset}
 
@@ -1221,8 +1274,7 @@ $$
 <table style="border-collapse: collapse; margin: auto; font-size: 0.9em; white-space: nowrap;">
   <caption style="margin-bottom: 10px;">
     EKI performance on lab experiments
-    (<em>J</em> = 5000,
-    <em>N</em><sub>out</sub> = 800).
+    (<em>J</em> = 5000).
   </caption>
 
   <thead>
@@ -1288,32 +1340,34 @@ $$
   margin-left: auto;
   margin-right: auto;
 ">
-  <strong>Resource note:</strong>
-  Surrogate-based runs are GPU-bound on a single NVIDIA L40 (48 GB).
-  Twenty CPU cores were allocated to satisfy the cluster’s
-  <code>mem-per-cpu</code> policy (host-memory provisioning),
-  not for algorithmic speedup.
+
 </div>
 
 
+Supports the idea that we can do this in real time. 
 
 :::
 
-## Summary
+## Summary and Final Remarks
 
-- DeepONet was used to produce emulator/surrogate of a Darcy flow moving boundary problem
-
-- The problem was used within an Ensemble Kalman Inversion framework 
-
+- [**Surrogate modelling via Deep Learning (Neural Operators):**]{.fg style="--col: #e64173"}  
+  build a surrogate $\mathcal{F}_s(\bfu) \approx \mathcal{F}(\bfu)$ to accelerate forward evaluations [@Deep].
 
 
+- The problem was used within an EKI framework to reduce by at least two orders of magnitude the cost of the inversion
+
+- Future work will use this framework for [**active control**]{.alert} and with more realistic RTM settings (see e.g. [@YAN2026109783]).
+
+
+- [**Alternative Bayesian approaches**]{.fg style="--col: #e64173"} (e.g., MCMC) when a **full posterior characterisation** is required, particularly under **data scarcity**.
+
+
+- [**New or existing applications**]{.fg style="--col: #e64173"} where DeepONet-EKI could provide efficient parameter estimation and uncertainty quantification.
+  - Geometric constraints
 
 
 
-
-
-# Motivation {#motivation background-color="#2C7FB8"}
-
+<!--
 ## PDE-constrained Inverse Problems
 [**Aim:**]{.fg style="--col: #e64173"} 
 
@@ -1322,14 +1376,10 @@ $$
 - Tomography: inference of physical properties e.g.$\red{\kappa(x)}$
 
 
-
-## Application Examples {#apps-hub}
-
+-->
 
 
-## Inversion Framework {#EKI background-color="#2C7FB8"}
 
- The Bayesian Approach [@stuart2010inverse]
 
 
 <!---
@@ -1363,33 +1413,28 @@ $$
 
 
 
-## Future Work and Opportunities for Collaboration
-
-
-- [**Surrogate modelling via Deep Learning (Neural Operators):**]{.fg style="--col: #e64173"}  
-  build a surrogate $\mathcal{F}_s(u) \approx \mathcal{F}(u)$ to accelerate forward evaluations [@Deep].
-
-  - [Composites:]{.alert} active structural control  
-  - [Geophysics:]{.alert} early warning systems  
-  - [Medical imaging:]{.alert} predictions within clinical time-scales  
-  - [Thermal bridges:]{.alert} rapid monitoring of thermal performance
-
-- [**Alternative Bayesian approaches**]{.fg style="--col: #e64173"} (e.g., MCMC) when a **full posterior characterisation** is required, particularly under **data scarcity**.
-
-- [**New or existing applications**]{.fg style="--col: #e64173"} where EKI could provide efficient parameter estimation and uncertainty quantification.
-  - Geometric constraints
-
-
-## Thank you
-
-### Questions?
+## Thank you. Questions?
 
 [**Scan for slides**]{.alert}
+<div style="margin-top:-4rem; margin-bottom:-4rem;">
+![](RTM_DeepONet_QR.svg){width=35%}
+</div>
 
-![](inverse-problems-talk-qr.svg){width=35%}
+<div style="margin-top:-2rem; margin-bottom:-2rem;">
 
 
-[[References]{.button}](index.html#ref)
+[DeepONetEKI_RTM GitHub repository](https://github.com/Marco-Iglesias-Nottingham/DeepONetEKI_RTM){target="_blank"}
+
+</div>
+
+[DeepONet-EKI RTM dataset on Zenodo](https://zenodo.org/records/19318311){target="_blank"}
+
+<div style="margin-top:-2rem; margin-bottom:-2rem;">
+[My website](https://marco-iglesias-nottingham.github.io/my-quarto-website/){target=blank}
+
+</div>
+
+[[References]{.button}](#ref)
 
 
 

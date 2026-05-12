@@ -168,3 +168,34 @@ div.scrollable::after {
   pointer-events: none;
 }
 
+
+.tab-scrollable {
+  height: calc(100vh - 14rem);
+  overflow-y: auto;
+  padding-right: 0.6rem;
+  padding-bottom: 2rem;
+  position: relative;
+}
+
+
+.reveal .slides section.qr-only::before {
+  content: "";
+  position: absolute;
+
+  left: -100px;   /* move further left */
+  top: -100px;    /* move upward */
+
+  width: 320px;  /* larger */
+  height: 320px;
+
+  background-image: url("logos/UoNTransparent.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+
+  z-index: 9999;
+  pointer-events: none;
+}
+
+
+
+
