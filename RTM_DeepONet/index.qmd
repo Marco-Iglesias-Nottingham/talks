@@ -683,6 +683,11 @@ $$
   - e.g. Markov Chain Monte Carlo
   - or Gaussian approximations, e.g. Variational Inference, Ensemble Kalman Inversion 
 
+
+![](CMAME_finalV2/posterior_pairs.png)
+
+
+
 </details>
 
 
@@ -708,7 +713,9 @@ $$\overbrace{\mathbb{P}(\red{\bfu})}^{prior}=\mathbb{P}_{0}(\red{\bfu})\mapsto \
 - Update
 
 $$
-u^{(j)}\leftarrow u^{(j)}+C^{u\GG}(C^{\GG \GG} +\alpha_{n}\bfGamma  )^{-1}(\mathbf{d}^{\dagger}+\sqrt{\alpha_n}\xi-\GG(u^{(j)}))$$
+u^{(j)}\leftarrow u^{(j)}+C^{u\GG}(C^{\GG \GG} +\alpha_{n}\bfGamma  )^{-1}(\mathbf{d}^{\dagger}+\sqrt{\alpha_n}\xi-\GG(u^{(j)}))
+$$
+
 where $\xi\sim N(0,\Gamma)$ and $\alpha_{n}$ is a regularisation/tempering parameter. 
 
 For more details please see [@Iglesias_2021]
@@ -883,8 +890,18 @@ Results for the $M=23$ sensor configuration
 </table>
 
 
+## Data Fitting
+
+<div style="text-align:center;">
+  <img src="CMAME_finalV2/preds1.png" width="40%">
+</div>
+
+![](CMAME_finalV2/preds2.png)
+
+
 
 :::
+
 
 
 ## Emulator of the Forward Map: DeepONet {.scrollable}
@@ -1069,9 +1086,10 @@ $$
 ## Inversion (Synthetic) Results
 
 
-
+Results for the $M=100$ sensor configuration
 ![](CMAME_finalV2/Fig13.png)
 
+Results for the $M=23$ sensor configuration
 ![](CMAME_finalV2/Fig14.png)
 
 

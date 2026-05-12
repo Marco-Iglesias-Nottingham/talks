@@ -853,6 +853,7 @@ Q:= \Big(\overbrace{\log K_{T},\log K_{B},\log K_{\text{def}},K_{\text{nom}}}^{p
 <li>or Gaussian approximations, e.g.&nbsp;Variational Inference, Ensemble Kalman Inversion</li>
 </ul></li>
 </ul>
+<p><a href="CMAME_finalV2/posterior_pairs.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="CMAME_finalV2/posterior_pairs.png"></a></p>
 </details>
 </div>
 <div id="tabset-6-2">
@@ -866,7 +867,9 @@ Q:= \Big(\overbrace{\log K_{T},\log K_{B},\log K_{\text{def}},K_{\text{nom}}}^{p
 <li><p>Update</p></li>
 </ul>
 <p><span class="math display">\[
-u^{(j)}\leftarrow u^{(j)}+C^{u\mathcal{G}}(C^{\mathcal{G}\mathcal{G}} +\alpha_{n}\boldsymbol \Gamma)^{-1}(\mathbf{d}^{\dagger}+\sqrt{\alpha_n}\xi-\mathcal{G}(u^{(j)}))\]</span> where <span class="math inline">\(\xi\sim N(0,\Gamma)\)</span> and <span class="math inline">\(\alpha_{n}\)</span> is a regularisation/tempering parameter.</p>
+u^{(j)}\leftarrow u^{(j)}+C^{u\mathcal{G}}(C^{\mathcal{G}\mathcal{G}} +\alpha_{n}\boldsymbol \Gamma)^{-1}(\mathbf{d}^{\dagger}+\sqrt{\alpha_n}\xi-\mathcal{G}(u^{(j)}))
+\]</span></p>
+<p>where <span class="math inline">\(\xi\sim N(0,\Gamma)\)</span> and <span class="math inline">\(\alpha_{n}\)</span> is a regularisation/tempering parameter.</p>
 <p>For more details please see <span class="citation" data-cites="Iglesias_2021">[<a href="#/ref" role="doc-biblioref" onclick="">Iglesias and Yang, 2021</a>]</span></p>
 <ul>
 <li><span class="fg" style="--col: #e64173"><strong>EKI is derivative/Jacobian free</strong></span></li>
@@ -910,13 +913,13 @@ u^{(j)}\leftarrow u^{(j)}+C^{u\mathcal{G}}(C^{\mathcal{G}\mathcal{G}} +\alpha_{n
 <section id="full-model-benchmark" class="slide level2 scrollable">
 <h2>Full-Model Benchmark</h2>
 <div class="panel-tabset">
-<ul id="tabset-7" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-7-1">Synthetic set-up</a></li><li><a href="#tabset-7-2">Numerical Results</a></li><li><a href="#tabset-7-3">Performance</a></li></ul>
+<ul id="tabset-7" class="panel-tabset-tabby"><li><a data-tabby-default="" href="#tabset-7-1">Synthetic set-up</a></li><li><a href="#tabset-7-2">Numerical Results</a></li><li><a href="#tabset-7-3">Performance</a></li><li><a href="#tabset-7-4">Data Fitting</a></li></ul>
 <div class="tab-content">
 <div id="tabset-7-1">
 <p>We specify ``true’’ inputs <span class="math inline">\(\style{color:#d1002d}{\mathbf u_{\textrm{FM}}^{\dagger}:=(\log K^{\dagger},\phi^{\dagger},\mu^{\dagger},p_I^{\dagger})}\)</span></p>
 <div class="columns">
 <div class="column" style="vertical-align: top;">
-<p><a href="Figs/resin_domain2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-18"><img data-src="Figs/resin_domain2.png"></a></p>
+<p><a href="Figs/resin_domain2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="Figs/resin_domain2.png"></a></p>
 <ul>
 <li><p>Solve for <span class="math inline">\((\style{color:blue}{p^{\dagger},f^{\dagger}})=\mathcal{F}(\style{color:#d1002d}{\mathbf u_{\textrm{FM}}})\)</span></p></li>
 <li><p>Evaluate <span class="math inline">\(p^{\dagger}\)</span> at sensors and add Gaussian noise.</p></li>
@@ -924,18 +927,18 @@ u^{(j)}\leftarrow u^{(j)}+C^{u\mathcal{G}}(C^{\mathcal{G}\mathcal{G}} +\alpha_{n
 </div><div class="column" style="vertical-align: top;">
 <p>True perm/poro</p>
 <div style="margin-top:-2rem; margin-bottom:-2rem;">
-<p><a href="CMAME_finalV2/truth.png" class="lightbox" data-gallery="quarto-lightbox-gallery-19"><img data-src="CMAME_finalV2/truth.png" style="width:40.0%"></a></p>
+<p><a href="CMAME_finalV2/truth.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="CMAME_finalV2/truth.png" style="width:40.0%"></a></p>
 </div>
 </div></div>
 <p>We consider two cases with <span class="math inline">\(M=100\)</span> (idealised) and <span class="math inline">\(M=23\)</span>.</p>
-<p><a href="CMAME_finalV2/Fig5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-20"><img data-src="CMAME_finalV2/Fig5.png"></a></p>
+<p><a href="CMAME_finalV2/Fig5.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21"><img data-src="CMAME_finalV2/Fig5.png"></a></p>
 </div>
 <div id="tabset-7-2">
 <p>Results for the <span class="math inline">\(M=100\)</span> sensor configuration <img data-src="CMAME_finalV2/Fig6.png" alt="Results for the M=100 sensor configuration"></p>
 <p>Results for the <span class="math inline">\(M=23\)</span> sensor configuration</p>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="CMAME_finalV2/Fig7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-21" title="Results for the M=23 sensor configuration"><img data-src="CMAME_finalV2/Fig7.png" alt="Results for the M=23 sensor configuration"></a></p>
+<p><a href="CMAME_finalV2/Fig7.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Results for the M=23 sensor configuration"><img data-src="CMAME_finalV2/Fig7.png" alt="Results for the M=23 sensor configuration"></a></p>
 <figcaption>Results for the <span class="math inline">\(M=23\)</span> sensor configuration</figcaption>
 </figure>
 </div>
@@ -1054,6 +1057,12 @@ Time (min)
 </tbody>
 </table>
 </div>
+<div id="tabset-7-4">
+<div style="text-align:center;">
+<p><img src="CMAME_finalV2/preds1.png" width="40%"></p>
+</div>
+<p><a href="CMAME_finalV2/preds2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img data-src="CMAME_finalV2/preds2.png"></a></p>
+</div>
 </div>
 </div>
 </section>
@@ -1090,7 +1099,7 @@ Time (min)
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><a href="CMAME_finalV2/DeepArchi.png" class="lightbox" data-gallery="quarto-lightbox-gallery-22" title="Branch"><img data-src="CMAME_finalV2/DeepArchi.png" alt="Branch"></a></p>
+<p><a href="CMAME_finalV2/DeepArchi.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24" title="Branch"><img data-src="CMAME_finalV2/DeepArchi.png" alt="Branch"></a></p>
 <figcaption>Branch</figcaption>
 </figure>
 </div>
@@ -1216,8 +1225,8 @@ Time (min)
 </ul>
 </div>
 <div id="tabset-9-2">
-<p><a href="CMAME_finalV2/Fig13.png" class="lightbox" data-gallery="quarto-lightbox-gallery-23"><img data-src="CMAME_finalV2/Fig13.png"></a></p>
-<p><a href="CMAME_finalV2/Fig14.png" class="lightbox" data-gallery="quarto-lightbox-gallery-24"><img data-src="CMAME_finalV2/Fig14.png"></a></p>
+<p>Results for the <span class="math inline">\(M=100\)</span> sensor configuration <img data-src="CMAME_finalV2/Fig13.png"></p>
+<p>Results for the <span class="math inline">\(M=23\)</span> sensor configuration <img data-src="CMAME_finalV2/Fig14.png"></p>
 </div>
 <div id="tabset-9-3">
 <table style="border-collapse: collapse; margin: auto; font-size: 0.9em;">
@@ -2024,7 +2033,7 @@ Yan, S., Matveev, M.Y., Causon, M.E., Endruweit, A., Iglesias, M.A., Tretyakov, 
       }
     });
     </script>
-    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","openEffect":"zoom","descPosition":"bottom","loop":false,"selector":".lightbox"});
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","selector":".lightbox","descPosition":"bottom","loop":false,"openEffect":"zoom"});
     (function() {
       let previousOnload = window.onload;
       window.onload = () => {
