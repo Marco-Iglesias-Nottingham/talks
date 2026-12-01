@@ -809,9 +809,9 @@ Back to the inverse problem: **pressure sensors** in the mould give data $d$; we
 - **Hollin Hill** (N. Yorkshire): an **active** landslide, monitored by a permanent **3D ERT** array.
 :::
 ::: {.column width="48%"}
-![](assets/insight/hollin-hill-3d-ert.png){.lightbox height="430px" fig-alt="Hollin Hill: (a) electrode layout over the landslide with surface resistivity; (b) 3D resistivity model showing the Staithes Sandstone, Whitby Mudstone and the western and eastern flow lobes"}
+![](assets/insight/hollin-hill-3d-ert.png){.lightbox height="380px" fig-alt="Hollin Hill: (a) electrode layout over the landslide with surface resistivity; (b) 3D resistivity model showing the Staithes Sandstone, Whitby Mudstone and the western and eastern flow lobes"}
 
-[Hollin Hill in 3D (Boyd et al., *Landslides*, 2021)]{.small-text}
+[Hollin Hill in 3D. Figure: Boyd et al., *Landslides* 18 (2021) 2689–2704, [doi:10.1007/s10346-021-01666-w](https://doi.org/10.1007/s10346-021-01666-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); white background added.]{.small-text}
 :::
 :::
 
