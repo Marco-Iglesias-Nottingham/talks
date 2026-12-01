@@ -2,6 +2,16 @@
 title: "Talks"
 ---
 
-## Talks
+## Maths Enrichment Lectures
+
+### Making the Invisible Visible with Maths — and Faster with AI
+
+An undergraduate lecture on inverse problems: the mathematics of X-ray CT (with an interactive CT scanner), PDE-based imaging underground and inside composite moulds, and how neural operators (DeepONets) make the inversion hundreds of times faster — including current work on landslide monitoring in the INSIGHT project.
+
+**Marco Iglesias · 50-minute session**
+
+[Lecture webpage](Maths_Enrichment/index.qmd) · [Slides](Maths_Enrichment/slides.qmd)
+
+## Research talks
 
 - [RTM DeepONet](RTM_DeepOnet/)

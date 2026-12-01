@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Build your own CT scanner</title>
+<style>
+  :root { --blue:#10263B; --sky:#009BC1; --grey:#5b6b78; --line:#d5dbe0; --bg:#f4f6f8; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:10px 14px; font:15px/1.35 "Roboto","Helvetica Neue",Arial,sans-serif; color:var(--blue); background:white; }
+  .controls { display:flex; flex-wrap:wrap; gap:8px 18px; align-items:center; margin-bottom:10px; }
+  .controls label { font-size:13px; color:var(--grey); display:flex; align-items:center; gap:6px; }
+  select, button { font:inherit; font-size:14px; }
+  select { padding:4px 6px; border:1px solid var(--line); border-radius:4px; color:var(--blue); }
+  button { background:var(--blue); color:white; border:0; border-radius:4px; padding:7px 14px; cursor:pointer; }
+  button.secondary { background:white; color:var(--blue); border:1px solid var(--blue); }
+  button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }
+  input[type=range] { accent-color:var(--sky); width:100px; }
+  .val { font-variant-numeric:tabular-nums; color:var(--blue); font-weight:600; min-width:2.2em; display:inline-block; }
+  .panels { display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .panel { text-align:center; }
+  .panel h3 { margin:0 0 4px; font-size:15px; font-weight:500; }
+  .panel p { margin:4px 0 0; font-size:12.5px; color:var(--grey); }
+  canvas { width:100%; max-width:270px; aspect-ratio:1; background:black; border-radius:4px; image-rendering:auto; }
+  .seg { display:inline-flex; border:1px solid var(--blue); border-radius:4px; overflow:hidden; }
+  .seg button { border-radius:0; background:white; color:var(--blue); padding:5px 10px; font-size:13px; }
+  .seg button[aria-pressed=true] { background:var(--blue); color:white; }
+  .status { font-size:13px; color:var(--grey); min-height:1.3em; margin-top:6px; text-align:center; }
+  .curvebox { text-align:center; margin-top:4px; }
+  #curve { width:520px; height:92px; background:white; aspect-ratio:auto; border-radius:0; max-width:100%; }
+</style>
+</head>
+<body>
+<div class="controls">
+  <label>Hidden object
+    <select id="obj">
+      <option value="head">Mystery A</option>
+      <option value="spots">Mystery B</option>
+      <option value="square">A uniform square</option>
+    </select>
+  </label>
+  <label><input type="checkbox" id="reveal"> reveal it</label>
+  <label>Grid <select id="grid"><option value="64">64 × 64</option><option value="128" selected>128 × 128</option><option value="256">256 × 256</option><option value="512">512 × 512</option></select></label>
+  <label>Directions <input id="nang" type="range" min="1" max="180" value="60"> <span class="val" id="nangv">60</span></label>
+  <label>Noise <input id="noise" type="range" min="0" max="20" value="0"> <span class="val" id="noisev">0%</span></label>
+  <label>Penalty <select id="pen"><option value="rough" selected>roughness λ‖∇u‖²</option><option value="size">size λ‖u‖²</option></select></label>
+  <label>Regularisation λ <input id="lam" type="range" min="0" max="40" value="0" style="width:160px"> <span class="val" id="lamv" style="min-width:3.2em">0</span></label>
+  <span class="seg" id="methodSeg" role="group" aria-label="Reconstruction method" style="display:none">
+    <button id="mBP" aria-pressed="false">Back-project</button>
+    <button id="mFBP" aria-pressed="true">Filtered back-project</button>
+  </span>
+  <button id="scan">▶ Scan</button>
+</div>
+<div class="panels">
+  <div class="panel"><h3>Hidden object u(x, y)</h3><canvas id="cObj" width="256" height="256"></canvas><p>X-rays pass through along parallel lines</p></div>
+  <div class="panel"><h3>What the scanner measures</h3><canvas id="cSino" width="256" height="256"></canvas><p>Sinogram: one row of log(I₀/I) per direction</p></div>
+  <div class="panel"><h3>Reconstruction</h3><canvas id="cRec" width="256" height="256"></canvas><p id="recCap">Filtered back-projection</p></div>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="curvebox"><canvas id="curve" width="520" height="92"></canvas></div>
+
+<script>
+(() => {
+// Grid: image N x N on [-1,1]^2, NS detector bins on [-R,R]. Changeable with the "Grid" menu.
+const R = Math.SQRT2;
+let N, NS, ds, sArr, M, RAMP;
+const DS0 = 2 * R / 180;             // detector spacing of the default 128 x 128 grid (λ is defined relative to it)
+function setGrid(n) {
+  N = n; NS = Math.round(R * n) | 1;   // about sqrt(2) * N detector bins (odd)
+  ds = 2 * R / (NS - 1);
+  sArr = Float32Array.from({length:NS}, (_, i) => -R + i * ds);
+  M = 1; while (M < 3 * NS) M <<= 1;
+  RAMP = (() => { const re = new Float64Array(M), im = new Float64Array(M);
+    for (let k = -(NS - 1); k <= NS - 1; k++) re[(k + M) % M] = k === 0 ? 1 / (4 * ds * ds) : (k % 2 ? -1 / (Math.PI * Math.PI * k * k * ds * ds) : 0);
+    fft(re, im, false); return re; })();
+}
+
+// ---------- phantoms ----------
+// ellipse: [value, a, b, x0, y0, phi(deg)]
+const PHANTOMS = {
+  head: [ // modified Shepp-Logan (Toft)
+    [1, .69, .92, 0, 0, 0], [-.8, .6624, .874, 0, -.0184, 0],
+    [-.2, .11, .31, .22, 0, -18], [-.2, .16, .41, -.22, 0, 18],
+    [.1, .21, .25, 0, .35, 0], [.1, .046, .046, 0, .1, 0],
+    [.1, .046, .046, 0, -.1, 0], [.1, .046, .023, -.08, -.605, 0],
+    [.1, .023, .023, 0, -.606, 0], [.1, .023, .046, .06, -.605, 0]],
+  spots: [
+    [.5, .75, .6, 0, 0, 0], [.4, .16, .16, -.35, .15, 0], [.25, .09, .09, .3, .3, 0],
+    [.35, .05, .05, .25, -.25, 0], [-.3, .22, .1, .05, -.05, 30]],
+  square: null
+};
+function makeImage(name) {
+  const img = new Float32Array(N * N);
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = -1 + (i + .5) * 2 / N, y = 1 - (j + .5) * 2 / N;
+    let v = 0;
+    if (name === 'square') { v = (Math.abs(x) < .5 && Math.abs(y) < .5) ? .8 : 0; }
+    else for (const [val, a, b, x0, y0, phd] of PHANTOMS[name]) {
+      const ph = phd * Math.PI / 180, c = Math.cos(ph), s = Math.sin(ph);
+      const xr = (x - x0) * c + (y - y0) * s, yr = -(x - x0) * s + (y - y0) * c;
+      if ((xr * xr) / (a * a) + (yr * yr) / (b * b) <= 1) v += val;
+    }
+    img[j * N + i] = v;
+  }
+  return img;
+}
+function sample(img, x, y) {           // bilinear, (x,y) in [-1,1]^2, y up
+  const fi = (x + 1) * N / 2 - .5, fj = (1 - y) * N / 2 - .5;
+  const i0 = Math.floor(fi), j0 = Math.floor(fj);
+  if (i0 < -1 || j0 < -1 || i0 >= N || j0 >= N) return 0;
+  const tx = fi - i0, ty = fj - j0;
+  const g = (i, j) => (i < 0 || j < 0 || i >= N || j >= N) ? 0 : img[j * N + i];
+  return (1 - ty) * ((1 - tx) * g(i0, j0) + tx * g(i0 + 1, j0)) + ty * ((1 - tx) * g(i0, j0 + 1) + tx * g(i0 + 1, j0 + 1));
+}
+// ---------- forward model: line integrals ----------
+function project(img, th) {
+  const c = Math.cos(th), s = Math.sin(th), p = new Float32Array(NS);
+  const dt = 1 / N;
+  for (let k = 0; k < NS; k++) {
+    const sv = sArr[k]; let acc = 0;
+    for (let t = -R; t <= R; t += dt) acc += sample(img, sv * c - t * s, sv * s + t * c);
+    p[k] = acc * dt;
+  }
+  return p;
+}
+// Ramp filter (Ram-Lak) applied in Fourier space, optionally with Tikhonov regularisation.
+// Tikhonov: minimise ||Ru - d||^2 + lam ||u||^2, i.e. (R^T R + lam I) u = R^T d.
+// R^T R divides frequency w by |w|, so the solution is the ramp |w| damped to |w| / (1 + lam |w|)
+// (exact for the continuous problem with all angles).
+function fft(re, im, inv) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) { let bit = n >> 1; for (; j & bit; bit >>= 1) j ^= bit; j ^= bit;
+    if (i < j) { [re[i], re[j]] = [re[j], re[i]]; [im[i], im[j]] = [im[j], im[i]]; } }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = 2 * Math.PI / len * (inv ? 1 : -1), wr = Math.cos(ang), wi = Math.sin(ang);
+    for (let i = 0; i < n; i += len) { let cr = 1, ci = 0;
+      for (let k = 0; k < len / 2; k++) {
+        const ar = re[i + k], ai = im[i + k], br = re[i + k + len / 2] * cr - im[i + k + len / 2] * ci, bi = re[i + k + len / 2] * ci + im[i + k + len / 2] * cr;
+        re[i + k] = ar + br; im[i + k] = ai + bi; re[i + k + len / 2] = ar - br; im[i + k + len / 2] = ai - bi;
+        const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t; } } }
+  if (inv) for (let i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+}
+let lam = 0, pen = 'rough';
+// Tikhonov filters. Size penalty lam||u||^2: |w| / (1 + lam |w|).  Roughness penalty lam||grad u||^2: |w| / (1 + lam |w|^3).
+const TIK_C = { size: 400, rough: 4000 };
+function lamValue(v) { return v == 0 ? 0 : Math.pow(10, (v - 40) / 8); }   // 1e-5 ... 1, smooth log scale
+function fmtLam(l) { return l === 0 ? '0' : (l >= 0.01 ? String(Number(l.toPrecision(2))) : l.toExponential(1).replace('e-', '·10⁻').replace(/⁻(\d)/, (m, d) => '⁻' + '⁰¹²³⁴⁵⁶⁷⁸⁹'[d])); }
+function rampFilter(p, L = lam, P = pen) {
+  const re = new Float64Array(M), im = new Float64Array(M);
+  for (let k = 0; k < NS; k++) re[k] = p[k];
+  fft(re, im, false);
+  for (let k = 0; k < M; k++) {
+    const f = Math.min(k, M - k) / (M / 2);            // normalised frequency in [0,1]
+    const fp = f * (DS0 / ds);                           // same physical frequency scale on every grid
+    const g = RAMP[k] / (1 + L * TIK_C[P] * (P === 'rough' ? fp * fp * fp : fp));
+    re[k] *= g; im[k] *= g; }
+  fft(re, im, true);
+  const q = new Float32Array(NS);
+  for (let k = 0; k < NS; k++) q[k] = re[k] * ds;
+  return q;
+}
+// ---------- state ----------
+const $ = id => document.getElementById(id);
+let img, sino = [], angles = [], rec = new Float32Array(N * N), done = 0, method = 'fbp', anim = null, curTheta = null;
+let randState = 1;
+function gauss() { // deterministic Box-Muller so the same noise reappears
+  const u = () => { randState = (randState * 16807) % 2147483647; return randState / 2147483647; };
+  return Math.sqrt(-2 * Math.log(u() + 1e-12)) * Math.cos(2 * Math.PI * u());
+}
+function computeSinogram() {
+  const nA = +$('nang').value, noise = +$('noise').value / 100;
+  angles = Array.from({length:nA}, (_, k) => Math.PI * k / nA);
+  sino = angles.map(th => project(img, th));
+  let pmax = 0; for (const p of sino) for (const v of p) pmax = Math.max(pmax, v);
+  randState = 12345;
+  if (noise > 0) for (const p of sino) for (let k = 0; k < NS; k++) p[k] += noise * pmax * gauss();
+}
+function addAngle(k, target = rec, L = lam) {
+  const th = angles[k], c = Math.cos(th), s = Math.sin(th);
+  const q = method === 'fbp' ? rampFilter(sino[k], L) : sino[k];
+  const w = Math.PI / angles.length;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+    const x = -1 + (i + .5) * 2 / N, y = 1 - (j + .5) * 2 / N;
+    const fk = (x * c + y * s + R) / ds, k0 = Math.floor(fk), t = fk - k0;
+    if (k0 >= 0 && k0 < NS - 1) target[j * N + i] += w * ((1 - t) * q[k0] + t * q[k0 + 1]);
+  }
+}
+// ---------- drawing ----------
+function grey(v) { return Math.max(0, Math.min(255, Math.round(255 * v))); }
+function drawField(canvas, data, w, h, lo, hi) {
+  const tmp = document.createElement('canvas'); tmp.width = w; tmp.height = h;
+  const ctx = tmp.getContext('2d'), id = ctx.createImageData(w, h);
+  for (let n = 0; n < w * h; n++) { const g = grey((data[n] - lo) / (hi - lo || 1));
+    id.data[4 * n] = id.data[4 * n + 1] = id.data[4 * n + 2] = g; id.data[4 * n + 3] = 255; }
+  ctx.putImageData(id, 0, 0);
+  const c = canvas.getContext('2d'); c.imageSmoothingEnabled = true;
+  c.fillStyle = 'black'; c.fillRect(0, 0, canvas.width, canvas.height);
+  c.drawImage(tmp, 0, 0, canvas.width, canvas.height);
+  return c;
+}
+function drawObject() {
+  const cv = $('cObj'); let c;
+  if ($('reveal').checked) c = drawField(cv, img, N, N, 0, 1);
+  else { c = cv.getContext('2d'); c.fillStyle = '#1b2430'; c.fillRect(0, 0, 256, 256);
+    c.fillStyle = '#7f8c99'; c.font = '600 110px Roboto, Arial'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('?', 128, 136); }
+  if (curTheta !== null) {
+    const th = curTheta, cs = Math.cos(th), sn = Math.sin(th);
+    const toPx = (x, y) => [128 + x * 126, 128 - y * 126];
+    c.save(); c.strokeStyle = 'rgba(0,155,193,.55)'; c.lineWidth = 1;
+    for (let sv = -1.3; sv <= 1.3; sv += .13) {
+      const [x1, y1] = toPx(sv * cs + 1.5 * sn, sv * sn - 1.5 * cs), [x2, y2] = toPx(sv * cs - 1.5 * sn, sv * sn + 1.5 * cs);
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
+    // detector bar
+    c.strokeStyle = '#ffcc33'; c.lineWidth = 4; const [a1, b1] = toPx(-1.3 * cs - 1.25 * sn, -1.3 * sn + 1.25 * cs), [a2, b2] = toPx(1.3 * cs - 1.25 * sn, 1.3 * sn + 1.25 * cs);
+    c.beginPath(); c.moveTo(a1, b1); c.lineTo(a2, b2); c.stroke(); c.restore();
+  }
+}
+function drawSino(rows) {
+  const nA = angles.length, data = new Float32Array(NS * nA); let hi = 0;
+  for (const p of sino) for (const v of p) hi = Math.max(hi, v);
+  for (let k = 0; k < rows; k++) for (let m = 0; m < NS; m++) data[k * NS + m] = sino[k][m];
+  drawField($('cSino'), data, NS, nA, 0, hi);
+}
+function drawRec() {
+  let lo, hi;
+  if (method === 'fbp') {
+    // Brightness: 0 stays black, and the brightest 0.5% of pixels set white, so a faint
+    // (heavily regularised) picture is still visible. The error readout uses the true values.
+    const sample = []; for (let n = 0; n < rec.length; n += 3) sample.push(rec[n]);
+    sample.sort((x, y) => x - y);
+    lo = Math.min(0, sample[Math.floor(0.01 * sample.length)]);
+    hi = Math.max(sample[Math.floor(0.995 * (sample.length - 1))], 1e-6);
+  }
+  else { lo = Infinity; hi = -Infinity; for (const v of rec) { lo = Math.min(lo, v); hi = Math.max(hi, v); } }
+  drawField($('cRec'), rec, N, N, lo, hi);
+}
+function relErr(r) { let e = 0, t = 0; for (let n = 0; n < N * N; n++) { e += (r[n] - img[n]) ** 2; t += img[n] ** 2; } return Math.sqrt(e / t); }
+// error-vs-lambda curve, computed in the background one lambda at a time
+let curve = [], curveJob = 0;
+const CURVE_V = Array.from({length: 21}, (_, i) => 2 * i);   // slider positions 0, 2, ..., 40
+function startCurve() {
+  const job = ++curveJob; curve = [];
+  if (method !== 'fbp') { drawCurve(); return; }
+  let i = 0;
+  const work = () => {
+    if (job !== curveJob) return;
+    const v = CURVE_V[i], t = new Float32Array(N * N);
+    for (let k = 0; k < angles.length; k++) addAngle(k, t, lamValue(v));
+    curve.push([v, relErr(t)]); drawCurve(); i++;
+    if (i < CURVE_V.length) setTimeout(work, 0);
+  };
+  setTimeout(work, 30);
+}
+function drawCurve() {
+  const cv = $('curve'), g = cv.getContext('2d'), W = cv.width, H = cv.height;
+  g.clearRect(0, 0, W, H);
+  if (method !== 'fbp') return;
+  const L = 44, Rm = 10, T = 8, B = 24, x = v => L + (W - L - Rm) * v / 40;
+  const ymax = Math.max(1, ...curve.map(c => c[1])) * 1.05, y = e => T + (H - T - B) * (1 - e / ymax);
+  g.strokeStyle = '#d5dbe0'; g.lineWidth = 1; g.beginPath(); g.moveTo(L, T); g.lineTo(L, H - B); g.lineTo(W - Rm, H - B); g.stroke();
+  g.fillStyle = '#5b6b78'; g.font = '11px Roboto, Arial'; g.textAlign = 'right';
+  g.fillText('0%', L - 4, y(0) + 4); g.fillText(Math.round(100 * ymax) + '%', L - 4, T + 8);
+  g.textAlign = 'center'; g.fillText('λ = 0', x(0) + 10, H - 10); g.fillText('10⁻⁴', x(8), H - 10); g.fillText('10⁻³', x(16), H - 10); g.fillText('10⁻²', x(24), H - 10); g.fillText('0.1', x(32), H - 10); g.fillText('1', x(40), H - 10);
+  g.fillText('error vs true object', (L + W) / 2, H - 0.5);
+  if (curve.length) {
+    g.strokeStyle = '#009BC1'; g.lineWidth = 2; g.beginPath();
+    curve.forEach((c, i) => i ? g.lineTo(x(c[0]), y(c[1])) : g.moveTo(x(c[0]), y(c[1]))); g.stroke();
+    if (curve.length === CURVE_V.length) { const best = curve.reduce((a, b) => b[1] < a[1] ? b : a);
+      g.fillStyle = '#009BC1'; g.textAlign = 'left'; g.fillText('best ' + Math.round(100 * best[1]) + '%', x(best[0]) + 4, y(best[1]) + 13); }
+  }
+  if (done === angles.length) { const v = +$('lam').value, e = relErr(rec);
+    g.fillStyle = '#B91C2E'; g.beginPath(); g.arc(x(v), y(e), 5, 0, 2 * Math.PI); g.fill(); }
+}
+function status() {
+  const nA = angles.length;
+  let msg = `${done} of ${nA} direction${nA > 1 ? 's' : ''} used · ${NS * done} measurements · ${N * N} unknown pixels`;
+  if (method === 'fbp' && done === nA) {
+    msg += ` · error vs true object: ${Math.round(100 * relErr(rec))}%`;
+  }
+  $('status').textContent = msg;
+}
+function recCaption() {
+  $('recCap').textContent = method === 'fbp'
+    ? (lam > 0 ? `Tikhonov, ${pen === 'rough' ? 'roughness' : 'size'} penalty (λ = ${fmtLam(lam)})` : 'Least squares, no regularisation (λ = 0)')
+    : 'Plain back-projection (smear each measurement back)';
+}
+function resetRec() { rec = new Float32Array(N * N); done = 0; }
+function reconstructOnly() {
+  if (anim) return;
+  recCaption(); resetRec();
+  for (let k = 0; k < angles.length; k++) addAngle(k); done = angles.length;
+  drawRec(); status(); drawCurve();
+}
+function fullRedraw() {
+  recCaption();
+  if (anim) { cancelAnimationFrame(anim); anim = null; $('scan').textContent = '▶ Scan'; }
+  computeSinogram(); resetRec();
+  for (let k = 0; k < angles.length; k++) addAngle(k); done = angles.length; curTheta = null;
+  drawObject(); drawSino(done); drawRec(); status(); startCurve();
+}
+function scan() {
+  if (anim) { cancelAnimationFrame(anim); anim = null; $('scan').textContent = '▶ Scan'; return; }
+  computeSinogram(); resetRec(); curveJob++; curve = []; drawCurve(); $('scan').textContent = '■ Stop';
+  const nA = angles.length, perFrame = Math.max(1, Math.round(nA / 90));
+  const step = () => {
+    for (let r = 0; r < perFrame && done < nA; r++) { addAngle(done); done++; }
+    curTheta = angles[Math.min(done, nA) - 1];
+    drawObject(); drawSino(done); drawRec(); status();
+    if (done < nA) anim = requestAnimationFrame(step);
+    else { anim = null; $('scan').textContent = '▶ Scan'; curTheta = null; setTimeout(drawObject, 600); startCurve(); }
+  };
+  anim = requestAnimationFrame(step);
+}
+function setMethod(m) {
+  method = m; $('mBP').setAttribute('aria-pressed', m === 'bp'); $('mFBP').setAttribute('aria-pressed', m === 'fbp');
+  $('recCap').textContent = m === 'fbp' ? 'Filtered back-projection' : 'Plain back-projection (smear each measurement back)';
+  fullRedraw();
+}
+$('obj').onchange = () => { img = makeImage($('obj').value); fullRedraw(); };
+$('grid').onchange = () => { $('status').textContent = 'Building the finer scanner…'; setTimeout(() => { setGrid(+$('grid').value); img = makeImage($('obj').value); fullRedraw(); }, 30); };
+$('reveal').onchange = drawObject;
+$('nang').oninput = () => { $('nangv').textContent = $('nang').value; };
+$('nang').onchange = fullRedraw;
+$('noise').oninput = () => { $('noisev').textContent = $('noise').value + '%'; };
+$('noise').onchange = fullRedraw;
+let lamPending = false;
+$('lam').oninput = () => {
+  lam = lamValue(+$('lam').value); $('lamv').textContent = fmtLam(lam);
+  if (!lamPending) { lamPending = true; requestAnimationFrame(() => { lamPending = false; reconstructOnly(); }); }
+};
+$('pen').onchange = () => { pen = $('pen').value; reconstructOnly(); startCurve(); };
+$('mBP').onclick = () => setMethod('bp');
+$('mFBP').onclick = () => setMethod('fbp');
+$('scan').onclick = scan;
+// allow ?n=4&obj=square&reveal=1 presets from the slides
+const qs = new URLSearchParams(location.search);
+if (qs.get('obj')) $('obj').value = qs.get('obj');
+if (qs.get('n')) { $('nang').value = qs.get('n'); $('nangv').textContent = qs.get('n'); }
+if (qs.get('reveal')) $('reveal').checked = true;
+if (qs.get('lam')) { $('lam').value = qs.get('lam'); lam = lamValue(+qs.get('lam')); $('lamv').textContent = fmtLam(lam); }
+if (qs.get('pen')) { $('pen').value = qs.get('pen'); pen = qs.get('pen'); }
+if (qs.get('noise')) { $('noise').value = qs.get('noise'); $('noisev').textContent = qs.get('noise') + '%'; }
+if (qs.get('bp')) $('methodSeg').style.display = '';
+if (qs.get('method') === 'bp') { method = 'bp'; $('mBP').setAttribute('aria-pressed', true); $('mFBP').setAttribute('aria-pressed', false); $('recCap').textContent = 'Plain back-projection (smear each measurement back)'; }
+if (qs.get('grid')) $('grid').value = qs.get('grid');
+setGrid(+$('grid').value);
+img = makeImage($('obj').value);
+fullRedraw();
+})();
+</script>
+</body>
+</html>

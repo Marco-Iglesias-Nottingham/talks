@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Making the Invisible Visible with Maths — and Faster with AI – Talks</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="index_files/libs/quarto-nav/quarto-nav.js"></script>
+<script src="index_files/libs/quarto-nav/headroom.min.js"></script>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-search/autocomplete.umd.js"></script>
+<script src="index_files/libs/quarto-search/fuse.min.js"></script>
+<script src="index_files/libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="index_files/libs/quarto-html/quarto.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-db0cfe06794eb5745f83781367306c57.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="web.css">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Talks</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../Maths_Enrichment/index.html" aria-current="page"> 
+<span class="menu-text">Maths Enrichment</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../RTM_DeepOnet/index.html"> 
+<span class="menu-text">RTM DeepONet</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#a-tiny-scanner-four-pixels" id="toc-a-tiny-scanner-four-pixels" class="nav-link active" data-scroll-target="#a-tiny-scanner-four-pixels">A tiny scanner: four pixels</a></li>
+  <li><a href="#build-your-own-ct-scanner" id="toc-build-your-own-ct-scanner" class="nav-link" data-scroll-target="#build-your-own-ct-scanner">Build your own CT scanner</a></li>
+  <li><a href="#the-mathematics-in-the-lecture" id="toc-the-mathematics-in-the-lecture" class="nav-link" data-scroll-target="#the-mathematics-in-the-lecture">The mathematics in the lecture</a>
+  <ul class="collapse">
+  <li><a href="#x-ray-ct-from-an-ode-to-an-integral" id="toc-x-ray-ct-from-an-ode-to-an-integral" class="nav-link" data-scroll-target="#x-ray-ct-from-an-ode-to-an-integral">X-ray CT: from an ODE to an integral</a></li>
+  <li><a href="#well-posed-and-ill-posed-problems" id="toc-well-posed-and-ill-posed-problems" class="nav-link" data-scroll-target="#well-posed-and-ill-posed-problems">Well-posed and ill-posed problems</a></li>
+  <li><a href="#least-squares-and-tikhonov-regularisation" id="toc-least-squares-and-tikhonov-regularisation" class="nav-link" data-scroll-target="#least-squares-and-tikhonov-regularisation">Least squares and Tikhonov regularisation</a></li>
+  <li><a href="#when-the-physics-is-a-pde" id="toc-when-the-physics-is-a-pde" class="nav-link" data-scroll-target="#when-the-physics-is-a-pde">When the physics is a PDE</a></li>
+  <li><a href="#the-bayesian-view-and-sampling" id="toc-the-bayesian-view-and-sampling" class="nav-link" data-scroll-target="#the-bayesian-view-and-sampling">The Bayesian view and sampling</a></li>
+  <li><a href="#ensemble-kalman-inversion" id="toc-ensemble-kalman-inversion" class="nav-link" data-scroll-target="#ensemble-kalman-inversion">Ensemble Kalman inversion</a></li>
+  <li><a href="#deeponet-learning-the-forward-map" id="toc-deeponet-learning-the-forward-map" class="nav-link" data-scroll-target="#deeponet-learning-the-forward-map">DeepONet: learning the forward map</a></li>
+  <li><a href="#insight" id="toc-insight" class="nav-link" data-scroll-target="#insight">INSIGHT</a></li>
+  </ul></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  <li><a href="#credits" id="toc-credits" class="nav-link" data-scroll-target="#credits">Credits</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content column-page-left" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Making the Invisible Visible with Maths — and Faster with AI</h1>
+<p class="subtitle lead">Maths Enrichment Lecture · Marco Iglesias · School of Mathematical Sciences, University of Nottingham</p>
+</div>
+
+
+
+<div class="quarto-title-meta column-page-left">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a class="launch" href="slides.html">▶ Open the slides</a> <a class="launch secondary" href="#build-your-own-ct-scanner">Try the CT scanner</a></p>
+<p>How can we see inside a patient without surgery, look under a hillside without digging, or watch resin flow inside a closed mould? These are <strong>inverse problems</strong>: using measurements we <em>can</em> make to infer things we <em>cannot</em> see directly.</p>
+<p>This lecture starts with the mathematics of X-ray CT — an ODE, an integral and a system of linear equations — and shows why inverse problems are hard: many different answers can fit the same data. It then moves to problems governed by partial differential equations, where every prediction needs an expensive computer simulation, and shows how <strong>AI emulators</strong> (neural operators called DeepONets) make the inversion <strong>hundreds of times faster</strong>. The examples come from my research on composites manufacturing and from <strong>INSIGHT</strong>, a current project on monitoring landslides.</p>
+<p><em>Audience: undergraduate mathematics students. No PDE course needed. 45 minutes + 5 minutes of questions.</em></p>
+<section id="a-tiny-scanner-four-pixels" class="level2">
+<h2 class="anchored" data-anchor-id="a-tiny-scanner-four-pixels">A tiny scanner: four pixels</h2>
+<p>The scanner measures the total absorption along each row and each column. Can you find two different pictures with the same measurements? What does one extra diagonal X-ray do?</p>
+<iframe class="demo" src="pixels.html" title="Interactive four-pixel CT scanner" style="height:410px">
+</iframe>
+<div class="callout callout-style-default callout-note callout-titled" title="The maths behind the puzzle">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+The maths behind the puzzle
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>With pixel width 1, each measurement is a sum of absorption coefficients: <span class="math inline">\(A\mathbf u=\mathbf d\)</span> with</p>
+<p><span class="math display">\[
+A=\begin{pmatrix}1&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;1\\1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{pmatrix}.
+\]</span></p>
+<p>The first two rows add up to the same vector as the last two, so <span class="math inline">\(\det A=0\)</span> and <span class="math inline">\(\operatorname{rank}A=3\)</span>. The vector <span class="math inline">\((1,-1,-1,1)^\top\)</span> spans the null space: adding any multiple of it to the picture leaves every measurement unchanged. One diagonal ray, which crosses each square over a length <span class="math inline">\(\sqrt2\)</span> and so measures <span class="math inline">\(\sqrt2\,(u_1+u_4)\)</span>, adds the missing piece of information and the picture becomes unique.</p>
+<p><strong>Exercise.</strong> For a <span class="math inline">\(3\times3\)</span> image measured along rows and columns only, what is the dimension of the null space? Which extra rays make the picture unique?</p>
+</div>
+</div>
+</div>
+</section>
+<section id="build-your-own-ct-scanner" class="level2">
+<h2 class="anchored" data-anchor-id="build-your-own-ct-scanner">Build your own CT scanner</h2>
+<p>Press <strong>Scan</strong> and watch the measurements (the <em>sinogram</em>) and the reconstruction build up. The reconstruction is the Tikhonov solution described below; with λ = 0 it is plain least squares. Then try:</p>
+<ul>
+<li>reducing the number of <strong>directions</strong> to 4 or 8 — where do the streaks come from?</li>
+<li>adding a few percent of <strong>noise</strong> — a small change in the data, a big change in the picture: <em>instability</em>;</li>
+<li>switching the <strong>grid</strong> to 256 × 256 or 512 × 512 with the same noise — finer pixels can show finer details, which the data barely see, so the noise is amplified even more;</li>
+<li>then dragging <strong>regularisation λ</strong> — the curve under the pictures shows the error against λ: it falls and then rises again. Too little regularisation leaves noise, too much smooths the picture away;</li>
+<li>switching the <strong>penalty</strong> between <em>roughness</em> λ‖∇u‖² and <em>size</em> λ‖u‖² — two different kinds of prior knowledge.</li>
+</ul>
+<iframe class="demo" src="ct-scanner.html" title="Interactive CT scanner: sinogram and Tikhonov reconstruction" style="height:560px">
+</iframe>
+</section>
+<section id="the-mathematics-in-the-lecture" class="level2">
+<h2 class="anchored" data-anchor-id="the-mathematics-in-the-lecture">The mathematics in the lecture</h2>
+<section id="x-ray-ct-from-an-ode-to-an-integral" class="level3">
+<h3 class="anchored" data-anchor-id="x-ray-ct-from-an-ode-to-an-integral">X-ray CT: from an ODE to an integral</h3>
+<p>An X-ray of intensity <span class="math inline">\(I(x)\)</span> passing through tissue with absorption coefficient <span class="math inline">\(u(x)\)</span> satisfies the <strong>Beer–Lambert law</strong></p>
+<p><span class="math display">\[
+\frac{\mathrm dI}{\mathrm dx}=-u(x)\,I(x)
+\quad\Longrightarrow\quad
+\log\frac{I_0}{I_L}=\int_0^Lu(x)\,\mathrm dx .
+\]</span></p>
+<p>Each X-ray therefore measures one <strong>line integral</strong> of <span class="math inline">\(u\)</span>. Recovering a function from its line integrals in all directions is the <em>Radon transform</em> inversion problem (Radon, 1917). Allan Cormack and Godfrey Hounsfield shared the 1979 Nobel Prize in Physiology or Medicine for developing CT. The first patient scan took place on 1 October 1971 at Atkinson Morley Hospital in London. The standard reconstruction method, <em>filtered back-projection</em>, was found independently in radio astronomy (Bracewell and Riddle, 1967) and electron microscopy (Ramachandran and Lakshminarayanan, 1971); it is an exact inversion formula, not a regularisation method, although in practice its filter is often smoothed, which acts like one.</p>
+</section>
+<section id="well-posed-and-ill-posed-problems" class="level3">
+<h3 class="anchored" data-anchor-id="well-posed-and-ill-posed-problems">Well-posed and ill-posed problems</h3>
+<p>Hadamard called a problem <em>well-posed</em> if a solution exists, is unique, and depends continuously on the data. Inverse problems usually fail at least one of these. The four-pixel puzzle fails uniqueness; the noise slider in the CT scanner shows a failure of stability.</p>
+<p>A two-number scanner shows why. Take <span class="math inline">\(u_1=d_1\)</span> and <span class="math inline">\(0.01\,u_2=d_2\)</span>: the scanner sees <span class="math inline">\(u_1\)</span> clearly and <span class="math inline">\(u_2\)</span> only faintly. The true values <span class="math inline">\(\mathbf u=(1,1)\)</span> give perfect data <span class="math inline">\(\mathbf d=(1,\,0.01)\)</span>. Add an error of <span class="math inline">\(0.01\)</span> to each measurement, <span class="math inline">\(\mathbf d=(1.01,\,0.02)\)</span>, which changes the data by about 1%; solving gives <span class="math inline">\(\mathbf u=(1.01,\,2)\)</span>, so <span class="math inline">\(u_2\)</span> is 100% wrong. (With a single number, relative errors would pass straight through; the trouble comes from noise of similar size in every component while the signal is tiny in the faintly seen ones.) In CT, fine details play the role of <span class="math inline">\(u_2\)</span>, so inverting amplifies the noise in exactly those details.</p>
+</section>
+<section id="least-squares-and-tikhonov-regularisation" class="level3">
+<h3 class="anchored" data-anchor-id="least-squares-and-tikhonov-regularisation">Least squares and Tikhonov regularisation</h3>
+<p>In CT the discretised Radon transform <span class="math inline">\(R\)</span> has one row per ray and one column per pixel, so it is not square, and noisy data are inconsistent. The natural first step is least squares, <span class="math inline">\(\min_{\mathbf u}\|R\mathbf u-\mathbf d\|^2\)</span>, whose minimiser solves the normal equations <span class="math inline">\(R^\top R\,\mathbf u=R^\top\mathbf d\)</span>. But least squares inherits the instability: noise in the fine details is amplified. Tikhonov regularisation adds a penalty,</p>
+<p><span class="math display">\[
+J(\mathbf u)=\|R\mathbf u-\mathbf d\|^2+\lambda\|\mathbf u\|^2,\qquad\lambda&gt;0 .
+\]</span></p>
+<p>For one number, <span class="math inline">\(J(u)=(a u-d)^2+\lambda u^2\)</span> and <span class="math inline">\(J'(u)=0\)</span> gives</p>
+<p><span class="math display">\[
+u_\lambda=\frac{a^2}{a^2+\lambda}\cdot\frac{d}{a}.
+\]</span></p>
+<p>The <em>filter factor</em> <span class="math inline">\(a^2/(a^2+\lambda)\)</span> is close to 1 when the data see a component well (<span class="math inline">\(a^2\gg\lambda\)</span>) and close to 0 when they barely see it (<span class="math inline">\(a^2\ll\lambda\)</span>). For a matrix, the singular values of <span class="math inline">\(R\)</span> play the role of <span class="math inline">\(a\)</span>. For matrices, <span class="math inline">\(J'(\mathbf u)=\mathbf 0\)</span> gives <span class="math inline">\((R^\top R+\lambda I)\mathbf u=R^\top\mathbf d\)</span>, which is invertible for every <span class="math inline">\(\lambda&gt;0\)</span> because <span class="math inline">\(\mathbf x^\top(R^\top R+\lambda I)\mathbf x=\|R\mathbf x\|^2+\lambda\|\mathbf x\|^2&gt;0\)</span>.</p>
+<p><em>How the demo computes it.</em> The CT scanner never forms <span class="math inline">\(R\)</span>. With all angles, <span class="math inline">\(R^\top R\)</span> acts in Fourier space as division by the frequency <span class="math inline">\(|\omega|\)</span>, so least squares can be computed by <strong>filtered back-projection</strong>: filter each row of the sinogram with the ramp <span class="math inline">\(|\omega|\)</span>, then smear it back along the rays (that last step is <span class="math inline">\(R^\top\)</span>, <em>back-projection</em>). Tikhonov softens the ramp: to <span class="math inline">\(|\omega|/(1+\lambda'|\omega|)\)</span> for the size penalty <span class="math inline">\(\lambda\|\mathbf u\|^2\)</span>, and to <span class="math inline">\(|\omega|/(1+\lambda'|\omega|^3)\)</span> for the roughness penalty <span class="math inline">\(\lambda\|\nabla u\|^2\)</span>, which removes noise more effectively. Back-projection on its own, <span class="math inline">\(R^\top\mathbf d\)</span>, is the limit of very large <span class="math inline">\(\lambda\)</span> (up to scaling): stable, but blurred.</p>
+<p><em>History.</em> A. N. Tikhonov (1906–1993) studied the stability of inverse problems in 1943 and introduced regularisation in 1963 (D. L. Phillips proposed a closely related method in 1962). Tikhonov was also a geophysicist, a co-inventor of magnetotellurics (1950), and his group built the first Soviet CT scanner in the 1980s.</p>
+</section>
+<section id="when-the-physics-is-a-pde" class="level3">
+<h3 class="anchored" data-anchor-id="when-the-physics-is-a-pde">When the physics is a PDE</h3>
+<p>In electrical resistivity tomography (ERT) we inject current and measure voltages to infer the ground’s conductivity <span class="math inline">\(u(x)\)</span>; in resin transfer moulding (RTM) we measure resin pressure to infer the permeability <span class="math inline">\(K(x)\)</span> of the fibres. Both are governed by the same equation,</p>
+<p><span class="math display">\[
+\nabla\cdot\big(u(x)\nabla v\big)=0
+\qquad\text{and}\qquad
+\nabla\cdot\Big(\frac{K(x)}{\mu}\nabla p\Big)=0,
+\]</span></p>
+<p>and in RTM the resin-filled region also grows in time (a moving-boundary problem). We write all of these as <span class="math inline">\(\mathbf d=\mathcal G(\mathbf u)+\boldsymbol\eta\)</span>, where evaluating <span class="math inline">\(\mathcal G\)</span> means solving the PDE numerically.</p>
+</section>
+<section id="the-bayesian-view-and-sampling" class="level3">
+<h3 class="anchored" data-anchor-id="the-bayesian-view-and-sampling">The Bayesian view and sampling</h3>
+<p>With Gaussian noise of size <span class="math inline">\(\gamma\)</span>, Bayes’ theorem gives the posterior distribution</p>
+<p><span class="math display">\[
+\pi(\mathbf u\mid\mathbf d)\;\propto\;\exp\!\Big(-\tfrac{1}{2\gamma^2}\|\mathbf d-\mathcal G(\mathbf u)\|^2\Big)\;\exp\!\Big(-\tfrac{\lambda}{2\gamma^2}\|\mathbf u\|^2\Big),
+\]</span></p>
+<p>likelihood times prior. Its most probable point is exactly the Tikhonov solution, but the whole distribution also gives averages, error bars and the probability of a hidden anomaly.</p>
+<p>In inverse problems the unknown is really a <em>function</em> <span class="math inline">\(u(x)\)</span>, and the grid is only a computational choice: refining it makes the number of unknowns grow without limit. The prior is therefore a probability distribution on functions, such as a Gaussian random field, and because there is no notion of volume in infinite dimensions, Bayes’ theorem is written as the density of the posterior <span class="math inline">\(\mu^{\mathbf d}\)</span> <em>relative to the prior</em> <span class="math inline">\(\mu_0\)</span>:</p>
+<p><span class="math display">\[
+\frac{\mathrm d\mu^{\mathbf d}}{\mathrm d\mu_0}(u)\;\propto\;\exp\!\Big(-\tfrac{1}{2\gamma^2}\|\mathbf d-\mathcal G(u)\|^2\Big).
+\]</span></p>
+<p>The aim is then to design methods that are defined for functions, so that they do not break down as the grid is refined. <em>History.</em> Franklin (1970) first treated ill-posed linear problems statistically in infinite dimensions, and Tarantola and Valette (1982) popularised Bayesian inversion in geophysics. Mandelbaum (1984) and Lehtinen, Päivärinta and Somersalo (1989) derived the posterior for Gaussian random functions, usually regarded as the start of infinite-dimensional Bayesian inverse problems; Kaipio and Somersalo’s book (2005) made the approach computational. Stuart’s <em>Acta Numerica</em> article (2010) gave a general framework for nonlinear and PDE-based problems on function space, and Cotter, Roberts, Stuart and White (2013) showed how to build sampling algorithms that keep working as the grid is refined. To use it we need samples, and <span class="math inline">\(\mathbf u\)</span> has thousands of components. The demo below shows why that is hard. It is a made-up example: the posterior is a Gaussian in <span class="math inline">\(d\)</span> unknowns, we draw only the first two (the tilted ellipse), and every other unknown is pinned down by the data to about a third of its prior range. A random walk (the Metropolis algorithm) samples it easily with <span class="math inline">\(d=2\)</span>; with <span class="math inline">\(d\approx50\)</span> it rejects almost every step, because each step must stay inside the narrow good region in every direction at once. Shrinking the step helps acceptance but makes the walk crawl.</p>
+<iframe class="demo" src="sampling.html" title="Interactive: a random walk sampler as the number of unknowns grows" style="height:500px">
+</iframe>
+</section>
+<section id="ensemble-kalman-inversion" class="level3">
+<h3 class="anchored" data-anchor-id="ensemble-kalman-inversion">Ensemble Kalman inversion</h3>
+<p>Ensemble Kalman inversion (EKI) moves a cloud of <span class="math inline">\(J\)</span> candidate solutions towards the data, using only evaluations of <span class="math inline">\(\mathcal G\)</span>:</p>
+<p><span class="math display">\[
+\mathbf u_j \leftarrow \mathbf u_j + C^{u\mathcal G}\big(C^{\mathcal G\mathcal G}+\Gamma\big)^{-1}\big(\mathbf d-\mathcal G(\mathbf u_j)\big),\qquad j=1,\dots,J,
+\]</span></p>
+<p>where the <span class="math inline">\(C\)</span>’s are sample covariances of the ensemble and <span class="math inline">\(\Gamma\)</span> is the noise covariance. Every iteration needs <span class="math inline">\(J\)</span> forward simulations — in the RTM benchmark, <span class="math inline">\(J=5000\)</span> and 12 iterations, i.e.&nbsp;60,000 simulations.</p>
+</section>
+<section id="deeponet-learning-the-forward-map" class="level3">
+<h3 class="anchored" data-anchor-id="deeponet-learning-the-forward-map">DeepONet: learning the forward map</h3>
+<p>EKI needs the forward map <span class="math inline">\(\mathcal G\)</span> tens of thousands of times, so we replace it by a fast <strong>emulator</strong> <span class="math inline">\(\mathcal G_\theta\approx\mathcal G\)</span>, a neural network with parameters <span class="math inline">\(\theta\)</span>. It is learned from <strong>input–output pairs</strong>: draw <span class="math inline">\(N\)</span> materials <span class="math inline">\(u^{(1)},\dots,u^{(N)}\)</span> from the prior, run the PDE solver once for each, and choose <span class="math inline">\(\theta\)</span> to minimise <span class="math display">\[
+\frac1N\sum_{j=1}^{N}\big\|\mathcal G(u^{(j)})-\mathcal G_\theta(u^{(j)})\big\|^2 ,
+\]</span> least squares again, with the network’s parameters as the unknowns. The emulator is then tested on pairs it has never seen. The cost is paid once (offline); each later prediction is almost instant (online).</p>
+<p>A DeepONet approximates the solution operator of the PDE with a learned expansion</p>
+<p><span class="math display">\[
+p(x,t)\approx\sum_{k=1}^{r} b_k(K,\phi)\,\tau_k(x,t),
+\]</span></p>
+<p>in the spirit of separation of variables: a <em>branch</em> network produces the coefficients from the material properties, and a <em>trunk</em> network produces the basis functions of space and time. Trained once on 40,000 simulations (about 1.8 h to generate on 90 CPU cores, then about 13 h of training on 3 GPUs), it predicts pressure with about 1.2% error and the resin front with about 3.7% error on unseen cases, and replaces the PDE solver inside EKI. In the synthetic benchmark the inversion time dropped from about <strong>160 minutes (90 CPU cores)</strong> to <strong>84 seconds (1 GPU)</strong>; inversions of four laboratory experiments took under 42 seconds each. These timings exclude the one-off cost of generating training data and training the network.</p>
+</section>
+<section id="insight" class="level3">
+<h3 class="anchored" data-anchor-id="insight">INSIGHT</h3>
+<p><strong>Intelligent Subsurface Imaging for GeoHazard Tracking</strong> (NERC; with the British Geological Survey, UKCEH and Lancaster University) aims to turn repeated electrical measurements on landslides, such as at Hollin Hill, into timely images of changes underground. A first DeepONet emulator of the Hollin Hill simulator, tested on 500 unseen synthetic fields, had a median relative prediction error of 0.33% (95th percentile 1.1%, maximum 7.9%). Current work addresses moving terrain and electrodes, real field data, and reliable uncertainty.</p>
+</section>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<ul>
+<li>M. A. Iglesias, M. Causon, M. Y. Matveev, A. Endruweit, M. V. Tretyakov (2026). <em>DeepONet-accelerated Bayesian inversion for moving boundary problems.</em> Computer Methods in Applied Mechanics and Engineering 457, 118988. <a href="https://doi.org/10.1016/j.cma.2026.118988">doi:10.1016/j.cma.2026.118988</a> · <a href="https://github.com/Marco-Iglesias-Nottingham/DeepONetEKI_RTM">code</a> · <a href="https://zenodo.org/records/19318311">data</a></li>
+<li>C.-H. M. Tso, M. Iglesias, P. Wilkinson, O. Kuras, J. Chambers, A. Binley (2021). <em>Efficient multiscale imaging of subsurface resistivity with uncertainty quantification using ensemble Kalman inversion.</em> Geophysical Journal International 225, 887–905. <a href="https://doi.org/10.1093/gji/ggab013">doi:10.1093/gji/ggab013</a></li>
+<li>L. Lu, P. Jin, G. Pang, Z. Zhang, G. E. Karniadakis (2021). <em>Learning nonlinear operators via DeepONet.</em> Nature Machine Intelligence 3, 218–229. <a href="https://doi.org/10.1038/s42256-021-00302-5">doi:10.1038/s42256-021-00302-5</a></li>
+<li>M. A. Iglesias, K. J. H. Law, A. M. Stuart (2013). <em>Ensemble Kalman methods for inverse problems.</em> Inverse Problems 29, 045001. <a href="https://doi.org/10.1088/0266-5611/29/4/045001">doi:10.1088/0266-5611/29/4/045001</a></li>
+<li>For a gentle start on CT: C. L. Epstein, <em>Introduction to the Mathematics of Medical Imaging</em> (SIAM, 2008).</li>
+</ul>
+<p><strong>Research talk:</strong> <a href="../RTM_DeepOnet/index.html">DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems</a>.</p>
+</section>
+<section id="credits" class="level2">
+<h2 class="anchored" data-anchor-id="credits">Credits</h2>
+<p>Work with colleagues in the School of Mathematical Sciences and the Composites Research Group (Nottingham), the British Geological Survey, UKCEH and Lancaster University. The cat cartoon is signed TANGO. CT images and the inverse-problems gallery come from my earlier lecture <em>Inverse Problems: Making visible the invisible with mathematics</em>; RTM figures and the injection video from the DeepONet research talk; the 3D ERT figure from my inverse-problems research talk; the INSIGHT figure from the project’s emulator test gallery. The CT scanner and four-pixel interactives were written for this lecture.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

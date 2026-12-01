@@ -1,0 +1,874 @@
+---
+title: "Making the Invisible Visible with Maths"
+subtitle: "— and making it faster with AI"
+author:
+  - name: Dr Marco Iglesias
+    affiliations: School of Mathematical Sciences<br>University of Nottingham
+title-slide-attributes:
+  class: "title-slide qr-only"
+  data-background-image: assets/nottingham-tower.jpg
+  data-background-size: cover
+  data-background-position: left
+  data-background-opacity: "0.35"
+format:
+  clean-revealjs:
+    css: enrichment.css
+    footer: "Maths Enrichment Lecture · © Marco Iglesias – University of Nottingham"
+    auto-stretch: false
+    show-notes: false
+    slide-number: c/t
+    hash: true
+    transition: fade
+    pointer:
+      pointerSize: 18
+revealjs-plugins:
+  - pointer
+resources:
+  - ct-scanner.html
+  - pixels.html
+  - assets/ct/**
+  - assets/rtm/**
+  - assets/gallery/**
+  - assets/ert/**
+  - assets/qr-lecture.svg
+execute:
+  enabled: false
+---
+
+## What made this shadow?
+
+::: {.r-stack}
+![](assets/cat-shadow-shadow.png){.fragment .fade-out fragment-index=1 height="440px" fig-alt="Only the black guitar-shaped shadow is shown."}
+
+![](assets/cat-shadow-enhanced.png){.fragment fragment-index=1 height="440px" fig-alt="Cartoon: a cat sitting on a toilet holding a toilet brush; its shadow looks like a guitar."}
+:::
+
+::: {.notes}
+**0:30–2:30 · 2 min.** Show only the shadow. Ask: what object made it? Take two or three guesses (guitar!). Click to reveal the cat with a toilet brush.
+
+The point: we observe an *effect* (the shadow) and want the *cause* (the object). A perfectly sensible answer can be wrong, and one viewing direction is not enough. Hold on to both ideas — they come back with CT scanners. Cartoon signed TANGO.
+:::
+
+## Inverse problems
+
+::: {.columns}
+::: {.column width="55%"}
+**Forward problem:** given the cause, predict the effect.
+
+**Inverse problem:** given the effect, infer the cause.
+:::
+::: {.column width="45%"}
+<div class="cause-effect">
+<div class="ce-box cause">Cause<br><small>hidden properties</small></div>
+<div class="ce-arrows"><div class="fwd">forward&nbsp;→<br><small>physics</small></div><div class="inv">←&nbsp;inverse<br><small>maths + data</small></div></div>
+<div class="ce-box effect">Effect<br><small>measurements</small></div>
+</div>
+:::
+:::
+
+::: {.fragment}
+Measure what we **can** observe; use maths to infer what we **cannot**: inside a patient, under the ground, inside a material that has been manufactured.
+:::
+
+::: {.fragment}
+[Inverse problems may have **many** answers, **none**, or answers that **jump** when the data change a little.]{.alert}
+:::
+
+::: {.notes}
+**2:30–4:00 · 1.5 min.** Physics goes forwards: if I know what is inside, I can predict what my instruments read. We need to go backwards. Preview of the three stories: medical imaging (CT), geophysics (landslides), manufacturing (composites). Last line previews Hadamard's well-posedness — existence, uniqueness, stability — which we will meet properly in a few minutes.
+:::
+
+# Seeing inside the body {background-color="#10263B"}
+
+## Computerised Tomography (CT)
+
+::: {.columns}
+::: {.column width="33%"}
+![](assets/ct/chest-xray.jpg){height="300px" fig-alt="Chest X-ray"}
+
+[**X-ray:** one shadow. Everything along each ray is squashed together.]{.small-text}
+:::
+::: {.column width="33%"}
+![](assets/ct/ct-scanner.jpg){height="300px" fig-alt="A CT scanner"}
+
+[**CT:** take shadows from **many directions** as the scanner rotates…]{.small-text}
+:::
+::: {.column width="33%"}
+![](assets/ct/ct-slice.jpg){height="300px" fig-alt="CT cross-section of the chest"}
+
+[…and **reconstruct** a cross-section.]{.small-text}
+:::
+:::
+
+[🕰 First patient scan: 1 October 1971, Atkinson Morley Hospital, London. Cormack (a physicist) and Hounsfield (an engineer) shared the 1979 Nobel Prize in Medicine.]{.history}
+
+::: {.notes}
+**4:00–5:00 · 1 min.** Link back to the cat: a single X-ray is a shadow — many different bodies could produce it. Rotating the source gives many shadows. The question for the next ten minutes: how do you turn shadows into a slice? It is ODEs, integrals and linear algebra — maths you know.
+:::
+
+## The physics: Beer–Lambert law
+
+::: {.columns}
+::: {.column width="55%"}
+An X-ray of intensity $I(x)$ travels through tissue with **absorption coefficient** ${\color{#B91C2E}{u(x)}}$:
+
+$$
+\frac{\mathrm{d} I}{\mathrm{d} x} = -{\color{#B91C2E}{u(x)}}\, I(x), \qquad I(0)=I_0 .
+$$
+
+::: {.fragment}
+**Quiz.** If $u$ is constant, which one solves the ODE?
+
+<div class="quiz-grid"><span>(a) $I=u x^2$</span><span>(b) $I=\sin(u x)$</span><span>(c) $I=I_0e^{-u x}$</span><span>(d) $I=\cos(u x)$</span></div>
+:::
+:::
+::: {.column width="45%"}
+<div class="ray-figure">
+<svg viewBox="0 0 420 260" role="img" aria-label="An X-ray passes from a source through a blob of tissue of length L to a detector">
+  <circle cx="30" cy="200" r="9" fill="#10263B"/><text x="12" y="235" font-size="17">source, I₀</text>
+  <path d="M150,90 C200,40 300,60 320,110 C340,160 300,215 230,210 C160,205 110,140 150,90 Z" fill="#7fd17f" stroke="#2f7d32" stroke-width="2"/>
+  <text x="225" y="190" font-size="20" fill="#B91C2E" font-style="italic">u(x)</text>
+  <line x1="30" y1="200" x2="395" y2="40" stroke="#009BC1" stroke-width="3"/>
+  <line x1="372" y1="0" x2="418" y2="105" stroke="#10263B" stroke-width="6"/><text x="318" y="135" font-size="17">detector, I<tspan font-size="12" dy="4">L</tspan></text>
+  <line x1="133" y1="158" x2="322" y2="75" stroke="#10263B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="250" y="145" font-size="17" font-style="italic">L</text>
+</svg>
+</div>
+:::
+:::
+
+::: {.fragment}
+[Answer: (c). The ray loses the same **fraction** of its intensity over every centimetre.]{.alert}
+:::
+
+::: {.notes}
+**5:00–6:30 · 1.5 min.** Read the ODE in words: the rate of loss is proportional to how much intensity is left, and to how absorbing the tissue is at that point. Run the quiz with a show of hands. Differentiate (c) to check. Exponential decay, like radioactivity.
+:::
+
+## Solving the ODE: from physics to an integral {.compact}
+
+::: {.columns}
+::: {.column width="62%"}
+$$
+\begin{aligned}
+\frac{1}{I}\frac{\mathrm{d} I}{\mathrm{d} x}&=-{\color{#B91C2E}{u(x)}}\\[4pt]
+\Longrightarrow\quad \big[\log I(x)\big]_{x=0}^{x=L}&=-\int_0^L {\color{#B91C2E}{u(x)}}\,\mathrm{d} x
+\end{aligned}
+$$
+
+$$
+\boxed{\;{\color{#0B5CAD}{\log\!\left(\frac{I_0}{I_L}\right)}}=\int_0^L {\color{#B91C2E}{u(x)}}\,\mathrm{d} x\;}
+$$
+:::
+::: {.column width="38%"}
+<div class="ray-figure ray-small">
+<svg viewBox="0 0 420 260" role="img" aria-label="An X-ray passes from a source through a blob of tissue of length L to a detector">
+  <circle cx="30" cy="200" r="9" fill="#10263B"/><text x="12" y="235" font-size="17">source, I₀</text>
+  <path d="M150,90 C200,40 300,60 320,110 C340,160 300,215 230,210 C160,205 110,140 150,90 Z" fill="#7fd17f" stroke="#2f7d32" stroke-width="2"/>
+  <text x="225" y="190" font-size="20" fill="#B91C2E" font-style="italic">u(x)</text>
+  <line x1="30" y1="200" x2="395" y2="40" stroke="#009BC1" stroke-width="3"/>
+  <line x1="372" y1="0" x2="418" y2="105" stroke="#10263B" stroke-width="6"/><text x="318" y="135" font-size="17">detector, I<tspan font-size="12" dy="4">L</tspan></text>
+  <line x1="133" y1="158" x2="322" y2="75" stroke="#10263B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="250" y="145" font-size="17" font-style="italic">L</text>
+</svg>
+</div>
+
+::: {.fragment}
+- ${\color{#0B5CAD}{I_0}}$ and ${\color{#0B5CAD}{I_L}}$ are **measured**.
+- ${\color{#B91C2E}{u(x)}}$ is what we **want**.
+:::
+:::
+:::
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.fragment}
+**Forward problem:** given ${\color{#B91C2E}{u(x)}}$, compute an integral. ✔ Easy.
+:::
+:::
+::: {.column width="50%"}
+::: {.fragment}
+**Inverse problem:** given the integral, find ${\color{#B91C2E}{u(x)}}$. 🤔
+:::
+:::
+:::
+
+::: {.fragment}
+**Quiz.** Find two different functions on $[0,1]$ whose integral is $\tfrac12$.
+:::
+
+::: {.notes}
+**6:30–8:30 · 2 min.** Each X-ray gives us one number: the integral of u along its path. Quiz answers: f=1/2, f=x, f=3x²/2, f=1−x, … infinitely many. So one X-ray along one line cannot tell us u(x) along that line: **non-uniqueness**. Same lesson as the cat shadow, now in calculus.
+:::
+
+## A boring object: four squares {.compact}
+
+<iframe class="demo" style="height:350px" src="pixels.html" title="Interactive four-pixel CT scanner"></iframe>
+
+Each square has width 1 and its own constant ${\color{#B91C2E}{u_i}}$, so the integral along a ray **splits into a sum**. For the top row:
+$$
+{\color{#0B5CAD}{\log\frac{I_0}{I}}}=\int_0^2 {\color{#B91C2E}{u(x)}}\,\mathrm{d}x=\int_0^1 {\color{#B91C2E}{u_1}}\,\mathrm{d}x+\int_1^2 {\color{#B91C2E}{u_2}}\,\mathrm{d}x={\color{#B91C2E}{u_1}}+{\color{#B91C2E}{u_2}} .
+$$
+
+::: {.notes}
+**8:30–10:30 · 2 min.** If u is constant in a square, one ray gives it immediately: u = log(I0/IL)/L — we "solved" tomography! Now split the square into four pixels, as in my old slides. Four rays (two rows, two columns) give four equations for four unknowns. Ask: is that enough?
+
+Move the slider: the picture changes, all four measurements stay the same. Ask them to explain why (adding +1, −1, −1, +1 never changes a row or column sum). Then add the diagonal ray: only the slider position 0 matches the measured value √2·3 ≈ 4.24 (the diagonal crosses each square over a length √2).
+:::
+
+## The same thing in linear algebra {.compact}
+
+${\color{#0B5CAD}{d_i=\log(I_0/I_i)}}$ is the measurement from ray $i$: rays 1–2 **rows**, rays 3–4 **columns**.
+
+::: {.columns}
+::: {.column width="48%"}
+$$
+\underbrace{\begin{pmatrix}1&1&0&0\\0&0&1&1\\1&0&1&0\\0&1&0&1\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix}{\color{#B91C2E}{u_1}}\\{\color{#B91C2E}{u_2}}\\{\color{#B91C2E}{u_3}}\\{\color{#B91C2E}{u_4}}\end{pmatrix}}_{{\color{#B91C2E}{\mathbf u}}}
+=
+\underbrace{\begin{pmatrix}{\color{#0B5CAD}{d_1}}\\{\color{#0B5CAD}{d_2}}\\{\color{#0B5CAD}{d_3}}\\{\color{#0B5CAD}{d_4}}\end{pmatrix}}_{{\color{#0B5CAD}{\mathbf d}}}
+$$
+
+::: {.fragment}
+- Row 1 + Row 2 = Row 3 + Row 4: rows **linearly dependent**, $\det A=0$, no $A^{-1}$.
+- Null space $(1,-1,-1,1)^\top$: four measurements, only **three** pieces of information.
+:::
+:::
+::: {.column width="52%"}
+::: {.fragment}
+Ray 5, the **diagonal**, adds a fifth equation, i.e. a new row of $A$:
+$$
+\begin{pmatrix}1&1&0&0\\0&0&1&1\\1&0&1&0\\0&1&0&1\\{\color{#B91C2E}{\sqrt2}}&{\color{#B91C2E}{0}}&{\color{#B91C2E}{0}}&{\color{#B91C2E}{\sqrt2}}\end{pmatrix}
+\begin{pmatrix}{\color{#B91C2E}{u_1}}\\{\color{#B91C2E}{u_2}}\\{\color{#B91C2E}{u_3}}\\{\color{#B91C2E}{u_4}}\end{pmatrix}
+=
+\begin{pmatrix}{\color{#0B5CAD}{d_1}}\\{\color{#0B5CAD}{d_2}}\\{\color{#0B5CAD}{d_3}}\\{\color{#0B5CAD}{d_4}}\\{\color{#0B5CAD}{d_5}}\end{pmatrix}
+$$
+
+Now $\operatorname{rank}=4$: $\mathbf u$ is **unique**. [Not *how many* measurements, but *which* ones.]{.alert}
+:::
+:::
+:::
+
+::: {.notes}
+**10:30–12:00 · 1.5 min.** The interactive puzzle is exactly a statement about the null space of A. Nice exercise to set: show det A = 0, find the null space. Then: which single extra ray restores uniqueness? (either diagonal). This is why scanners measure in many directions.
+:::
+
+## A real scanner {.compact}
+
+::: {.columns}
+::: {.column width="45%"}
+- A clinical CT slice can be **512 × 512 ≈ 260,000** unknowns, or more.
+- Hundreds of directions × hundreds of detectors.
+
+::: {.fragment}
+$R{\color{#B91C2E}{\mathbf u}}={\color{#0B5CAD}{\mathbf d}},$ where the **huge, sparse** matrix $R$ is the discretised **Radon transform**. Solving it is a job for numerical linear algebra and scientific computing.
+:::
+
+[🕰 Radon (1917) proved that a function is determined by all its line integrals, 50 years before CT. Cormack only learned of it in 1972.]{.history}
+:::
+::: {.column width="55%"}
+![](assets/ct/sinogram-to-slice-labelled.png){fig-alt="A sinogram (the raw measurements) and the reconstructed CT slice"}
+
+::: {.sino-note}
+**Sinogram** = the raw data ${\color{#0B5CAD}{\log(I_0/I)}}$ for every detector position $s$ and angle $\theta$.
+:::
+:::
+:::
+
+::: {.notes}
+**12:00–13:00 · 1 min.** Scale up. Bigger images need more directions (2×2 needs 3; 3×3 needs 4: rows, columns, both diagonals). Sinogram: one row per angle; a single point in the body traces a sine curve as the scanner rotates, hence the name. You cannot invert A by hand. In practice there is a beautiful formula (Radon, 1917 — decades before CT existed) and fast algorithms. Let's build a scanner and try it.
+:::
+
+## Solving the equations: least squares {.compact}
+
+$R$ is **not square** (rays ≠ pixels) and the data are noisy, so find the ${\color{#B91C2E}{\mathbf u}}$ that **fits best**:
+$$
+\min_{\mathbf u}\ \|R{\color{#B91C2E}{\mathbf u}}-{\color{#0B5CAD}{\mathbf d}}\|^2
+\quad\Longrightarrow\quad
+R^\top R\,{\color{#B91C2E}{\mathbf u}}=R^\top{\color{#0B5CAD}{\mathbf d}}\quad\text{(the normal equations).}
+$$
+
+::: {.columns}
+::: {.column width="60%"}
+::: {.fragment}
+**But: small errors in, big errors out.**\
+A two-number scanner: $\;{\color{#B91C2E}{u_1}}={\color{#0B5CAD}{d_1}},\quad 0.01\,{\color{#B91C2E}{u_2}}={\color{#0B5CAD}{d_2}}$.
+
+- True ${\color{#B91C2E}{\mathbf u}}=(1,1)$ gives perfect data ${\color{#0B5CAD}{\mathbf d}}=(1,\,0.01)$.
+- Error $0.01$ in each: ${\color{#0B5CAD}{\mathbf d}}=(1.01,\,0.02)$, a **1%** change.
+- Solve: ${\color{#B91C2E}{\mathbf u}}=(1.01,\,2)$. ${\color{#B91C2E}{u_2}}$ is **100% wrong!**
+:::
+:::
+::: {.column width="40%"}
+::: {.fragment}
+::: {.callout-note title="Well-posed (Hadamard, 1902)"}
+A problem is *well-posed* if a solution
+
+- **exists**,
+- is **unique**,
+- depends **continuously** on the data.
+
+CT with few directions fails **uniqueness**; CT with noise fails **stability**.
+:::
+:::
+
+:::
+:::
+
+::: {.notes}
+**13:00–15:00 · 2 min.** Each row of R is one ray, each column one pixel; the numbers of rays and pixels are chosen independently, so R is rectangular, and with noise the system is inconsistent. Least squares is the natural thing to do (for students who know regression: it is exactly the same idea). Setting the gradient of ||Ru − d||² to zero gives the normal equations. Then the problem: the two-number example. Why two numbers: with one number, u = d/a passes relative errors straight through; the problem appears because the noise is about the same size in every component of the data while the signal is tiny in the components the scanner barely sees. Here u_1 is seen clearly (factor 1) and u_2 barely (factor 0.01): a 1% change in the data becomes a 100% error in u_2. The diagonal entries play the role of the singular values of R; in CT they decay as the patterns get finer, so the noise in fine details is multiplied by huge numbers. Continuity fails: small data errors, large reconstruction errors. Say aloud: in CT, fine details are like u_2: the scanner barely sees them, so their noise is blown up.
+:::
+
+## Regularisation (Tikhonov) {.compact}
+
+To stop the noise being amplified, **add a penalty** to least squares:
+$$
+{\color{#B91C2E}{\mathbf u_\lambda}}=\underset{\mathbf u}{\operatorname{argmin}}\Big\{\|R{\color{#B91C2E}{\mathbf u}}-{\color{#0B5CAD}{\mathbf d}}\|^2+\lambda\,\|{\color{#B91C2E}{\mathbf u}}\|^2\Big\},\qquad \lambda>0 .
+$$
+
+::: {.columns}
+::: {.column width="52%"}
+::: {.fragment}
+**One number** (calculus!):
+$$
+J(u)=(R u-d)^2+\lambda u^2
+$$
+and $J'(u)=0$ gives
+$$
+u_\lambda=\frac{R^2}{R^2+\lambda}\cdot\frac{d}{R}.
+$$
+**Filter** $\approx1$ if $R^2\gg\lambda$ (**trust** the data), $\approx0$ if $R^2\ll\lambda$ (**ignore** the noise).
+:::
+:::
+::: {.column width="48%"}
+::: {.fragment}
+**Matrices:** the normal equations become
+$$
+(R^\top R+\lambda I)\,\mathbf u_\lambda = R^\top \mathbf d ,
+$$
+solvable for **every** $\lambda>0$.
+
+**Choosing $\lambda$:** too small → noisy, too large → blurry.
+:::
+
+::: {.fragment}
+[Regularisation = adding **prior knowledge**.]{.alert}
+:::
+:::
+:::
+
+::: {.notes}
+**15:00–17:30 · 2.5 min.** Tikhonov (1963). Derive the scalar formula live if the audience is comfortable: J'(u) = 2R(Ru − d) + 2λu = 0 (R is now just a number). The filter factor is the key idea: keep components the data see well, damp the ones they barely see. λ = 0 gives back plain least squares. Exercise for later: show that RᵀR + λI is invertible for λ > 0 (x^T(RᵀR + λI)x = ||Rx||² + λ||x||² > 0). The penalty λ||u||² is prior knowledge: "the answer should not be wildly large or rough".
+:::
+
+## Build your own CT scanner
+
+<iframe class="demo" style="height:545px" src="ct-scanner.html" title="Interactive CT scanner: sinogram and Tikhonov reconstruction"></iframe>
+
+
+::: {.notes}
+**17:30–20:30 · 3 min.** Live demo. The reconstruction is always the Tikhonov solution; with λ = 0 it is plain least squares. The curve underneath shows the error against λ for the current data (red dot = current λ).
+
+1. Keep the object hidden, noise 0, λ = 0. Press **Scan**: the sinogram builds row by row and the picture appears. Then tick "reveal it".
+2. Drop **Directions** to 4, then 8, then 20: streaks. Too few measurements: non-uniqueness.
+3. Back to 90 directions. Switch **Grid** to 256 × 256 and raise **Noise** to 10%: the least-squares picture is drowned in noise (error about 180%). Finer grids can represent finer details, exactly the ones the data barely see, so the noise amplification grows; in the continuous limit it is unbounded (ill-posedness). (On 128 × 128 the effect is milder: a coarse grid is itself a crude regulariser.)
+4. Drag **Regularisation λ** slowly to the right: the noise melts away and the error curve drops to about 40% around λ ≈ 10⁻³; keep going and the picture becomes an over-smoothed blur and the error rises again. Too little prior: noise. Too much prior: blur.
+5. Optional: switch **Penalty** to "size λ‖u‖²" (the penalty on slide 12). It also works, but less well (best about 45%): shrinking everything is a weaker prior than "the picture is not rough". Choosing the penalty is choosing your prior knowledge.
+6. For the curious: the demo does not form R. With all angles, RᵀR acts in Fourier space as division by the frequency |ω|, so least squares (λ = 0) is computed by *filtered back-projection* (filter each sinogram row with the ramp |ω|, then smear it back along the rays). Tikhonov softens the ramp: |ω|/(1 + λ'|ω|) for the size penalty, |ω|/(1 + λ'|ω|³) for the roughness penalty.
+:::
+
+## Inverse problems: a branch of mathematics {.compact}
+
+What we are really solving is an **integral equation**: one measurement for every line $(s,\theta)$,
+$$
+{\color{#0B5CAD}{d(s,\theta)}}=\int_{\text{line}(s,\theta)} {\color{#B91C2E}{u(x,y)}}\,\mathrm{d}\ell ,
+\qquad\text{in short}\qquad {\color{#0B5CAD}{d}}=\mathcal G\,{\color{#B91C2E}{u}} .
+$$
+$R{\color{#B91C2E}{\mathbf u}}={\color{#0B5CAD}{\mathbf d}}$ is its **discretised** version. Equations like this are ill-posed, and the finer we discretise, the more the noise is amplified (the Grid menu).
+
+::: {.fragment}
+Understanding when such problems can be solved, and how to stabilise them, grew into a field of its own: **Inverse Problems**.
+
+<div class="timeline" style="grid-template-columns:repeat(4,1fr); font-size:0.66em">
+<div><b>1902</b>Hadamard: well-posed problems</div>
+<div><b>1917</b>Radon: a function from its line integrals</div>
+<div><b>1963</b>Tikhonov: regularisation</div>
+<div><b>2010</b>Stuart: Bayesian inverse problems on function space</div>
+</div>
+:::
+
+::: {.notes}
+**20:30–21:30 · 1 min.** Step back from the demo. The matrix R is only an approximation: the real measurements are line integrals of a function, so the problem is an integral equation (a Fredholm equation of the first kind; for CT, the Radon transform). We write it as d = G u, the notation we keep for the rest of the talk: G maps the unknown to the data. Integral equations of the first kind smooth things out, so inverting them is ill-posed; the Grid menu showed it: finer discretisation, stronger noise amplification. Studying existence, uniqueness, stability and regularisation of such problems became the mathematical field of Inverse Problems. Tikhonov's 1963 regularisation paper was precisely about first-kind integral equations, and he motivated the field with geophysical problems (finding the structure of the Earth from measured fields). The journal Inverse Problems (Institute of Physics) started in 1985. More dates if asked: Tikhonov on stability (1943), Franklin's statistical view (1970), first CT scan of a patient (1971), Lehtinen, Päivärinta & Somersalo, Bayes for functions (1989). A. N. Tikhonov (1906–1993) was a geophysicist too: he co-invented magnetotellurics (1950), and his group built the first Soviet CT scanner.
+:::
+
+# Beyond straight lines {background-color="#10263B"}
+
+## Inverse problems are everywhere
+
+<div class="gallery">
+<figure><img src="assets/gallery/mri.jpg" alt="MRI brain images"><figcaption>MRI</figcaption></figure>
+<figure><img src="assets/gallery/ultrasound.jpg" alt="Ultrasound image"><figcaption>Ultrasound</figcaption></figure>
+<figure><img src="assets/gallery/mre.jpg" alt="Magnetic resonance elastography of a liver"><figcaption>Elastography (tissue stiffness)</figcaption></figure>
+<figure><img src="assets/gallery/gpr.jpg" alt="Ground-penetrating radar data"><figcaption>Near-surface geophysics</figcaption></figure>
+<figure><img src="assets/gallery/astronomy.jpg" alt="A spiral galaxy"><figcaption>Astronomy</figcaption></figure>
+<figure><img src="assets/gallery/climate.jpg" alt="Global ocean temperature model"><figcaption>Weather and climate</figcaption></figure>
+<figure><img src="assets/gallery/cardiac.jpg" alt="Patient-specific heart models"><figcaption>Cardiac models</figcaption></figure>
+<figure><img src="assets/gallery/composite.jpg" alt="Layered composite material"><figcaption>Composites manufacturing</figcaption></figure>
+</div>
+
+::: {.notes}
+**21:30–22:00 · 0.5 min.** Quick tour; don't stop on each. In most of these, the physics is not a straight-line integral but a **partial differential equation** (PDE): waves, diffusion, electrical current, fluid flow. That changes one thing: the forward problem becomes expensive.
+:::
+
+## When the physics is a PDE {.compact}
+
+::: {.columns}
+::: {.column width="50%"}
+![](assets/ert-schematic.png){.lightbox fig-alt="Electrical resistivity tomography: electrodes on a hillside and a reconstructed resistivity image underground"}
+:::
+::: {.column width="50%"}
+**Looking underground:** inject current, measure voltages, infer the conductivity ${\color{#B91C2E}{u(x)}}$.
+
+Current **spreads out** (no straight lines). Ohm's law + conservation of charge:
+$$
+\nabla\cdot\big({\color{#B91C2E}{u(x)}}\,\nabla v\big)=0
+$$
+
+::: {.fragment}
+- **CT:** $\;{\color{#0B5CAD}{\mathbf d}}=R\,{\color{#B91C2E}{\mathbf u}}$, multiply by a matrix.
+- **ERT:** $\;{\color{#0B5CAD}{\mathbf d}}=\mathcal G({\color{#B91C2E}{\mathbf u}})$, where $\mathcal G$ = solve the PDE, read the voltages.
+:::
+:::
+:::
+
+::: {.fragment}
+[Same idea: unknowns in, predicted measurements out. But each evaluation of $\mathcal G$ means **solving a PDE on a computer**: seconds, minutes or hours.]{.alert}
+:::
+
+::: {.notes}
+**22:00–23:30 · 1.5 min.** Electrical resistivity tomography (ERT). Current follows curved paths, not straight lines, so instead of integrals along lines we have Ohm's law plus conservation of charge: the divergence equation. v is the voltage; the conductivity u(x) is what we want (we keep the letter u for the unknown throughout). Build G from CT: there the forward map was a matrix, d = R u. Here it is 'solve the PDE and read off the voltages', written d = G(u). It is no longer a matrix (not even linear), and every evaluation is a computer simulation. Real data also contain noise; that comes up with ensembles on the next slide. Remember this equation — it comes back in the composites story and in INSIGHT.
+:::
+
+## From one answer to many: the Bayesian view {.compact}
+
+Treat the unknown as **random** and ask: *how probable is each* ${\color{#B91C2E}{\mathbf u}}$ *given the data?*
+
+$$
+\underbrace{\pi({\color{#B91C2E}{\mathbf u}}\mid {\color{#0B5CAD}{\mathbf d}})}_{\text{posterior}}\;\propto\;
+\underbrace{\exp\!\Big(-\tfrac{1}{2\gamma^2}\|{\color{#0B5CAD}{\mathbf d}}-\mathcal G({\color{#B91C2E}{\mathbf u}})\|^2\Big)}_{\text{likelihood: does it fit the data?}}\;
+\underbrace{\exp\!\Big(-\tfrac{\lambda}{2\gamma^2}\|{\color{#B91C2E}{\mathbf u}}\|^2\Big)}_{\text{prior: is it plausible?}}
+$$
+
+[**posterior ∝ likelihood × prior**]{.center-line}
+
+::: {.columns}
+::: {.column width="52%"}
+::: {.fragment}
+- **Most probable** ${\color{#B91C2E}{\mathbf u}}$ = the **Tikhonov** solution.
+- Much more: **averages**, **error bars**, **probability** of an anomaly.
+- ${\color{#B91C2E}{u(x)}}$ is a **function**: the prior is a distribution on functions.
+:::
+:::
+::: {.column width="48%"}
+::: {.fragment}
+![](assets/ert/prior-random-functions.jpg){.lightbox width="75%" fig-alt="Twelve random functions drawn from Gaussian random field priors with increasing smoothness from left to right"}
+
+[Random functions from a prior.]{.small-text}
+:::
+
+[🕰 Bayes (1763). For functions: Lehtinen, Päivärinta &amp; Somersalo (1989); Stuart (2010).]{.history}
+:::
+:::
+
+::: {.notes}
+**23:30–25:30 · 2 min.** gamma is the noise level (Gaussian noise). Take logs: −log π = J(u)/(2γ²) + const, so the maximiser of π (the MAP estimate) is the Tikhonov minimiser; the regularisation term is now a prior, what we believe before seeing data. The payoff: a whole distribution, so averages, error bars, probabilities. The unknown in CT, ERT or RTM is a function; the pixels are our choice, and refining the grid should give a better answer, not a broken one. So the prior is a distribution on functions, here Gaussian random fields (Matérn family), smoother to the right: choosing the smoothness and length scale is the probabilistic version of choosing the Tikhonov penalty. (If asked: in infinite dimensions there is no volume to define a density, so Bayes' theorem is written as the density of the posterior relative to the prior, dμ^d/dμ0 ∝ exp(−||d − G(u)||²/2γ²).) History: Franklin (1970) treated ill-posed problems statistically; Tarantola and Valette (1982) in geophysics; Mandelbaum (1984) and Lehtinen, Päivärinta and Somersalo (1989) gave the posterior for Gaussian random functions; Kaipio and Somersalo's book (2005) made it computational; Stuart's Acta Numerica article (2010) gave a general framework for nonlinear PDE problems on function space, with algorithms that work under mesh refinement. The catch: to get averages and probabilities we need samples from this distribution, and every sample costs a PDE solve. Next slide: why that is hard.
+:::
+
+## Why sampling in high dimensions is hard
+
+<iframe class="demo" style="height:468px" src="sampling.html" title="Interactive: a random walk (Metropolis) sampler as the number of unknowns grows"></iframe>
+
+[🕰 The Metropolis algorithm: Metropolis, the Rosenbluths and the Tellers (1953), Los Alamos; Hastings (1970). Samplers that work on functions, and so survive grid refinement: Cotter, Roberts, Stuart &amp; White (2013).]{.history}
+
+::: {.notes}
+**25:30–27:30 · 2 min.** **The example** (a made-up toy, not real data): the posterior is a Gaussian in d unknowns. Unknowns 1 and 2, the only ones we draw, form the tilted blue ellipse; every other unknown is pinned down by the data to about a third of its prior range (standard deviation 0.3 against 1). The dashed circle is the prior. Only d changes; the shape of the problem stays the same.
+
+**The rule** (Metropolis random walk): from the current point, take a random step in every unknown at once. If the new point fits better (higher posterior), move there; if worse, move only with probability posterior(new)/posterior(old). Each step needs one model run, i.e. one PDE solve in a real problem.
+
+1. d = 2: press **Walk**. The walker heads into the ellipse and wanders around it; about 30% of steps are accepted. Its path traces out the good answers: this is sampling working.
+2. Move d to about 50 and press **Walk**: only about 3% of steps are accepted and the walker barely moves. To be accepted, a step has to stay inside the narrow good region in all 50 directions at once, which almost never happens.
+3. Optional: reduce **Step size**. More steps are accepted, but each one is tiny, so the walker crawls and needs far more model runs to explore. (Theory: the step must shrink like 1/√d, so the cost grows with d.)
+4. Link to the previous slide: increasing d is like refining the grid. The plain random walk is not defined for functions, so it gets worse and worse as the grid is refined; samplers designed on function space (e.g. the preconditioned Crank–Nicolson method, which proposes moves using the prior: Cotter, Roberts, Stuart & White 2013) keep working as the grid is refined.
+5. Message: a real ERT or RTM problem has thousands of unknowns and each step is a PDE solve. Better samplers, and approximations such as ensemble methods (next slide), are a research field in their own right — and making each model run cheaper is where AI comes in later.
+:::
+
+## Uncertainty in ERT: ensemble methods {.compact}
+
+![](assets/ert/ert3d-eki.jpg){width="72%" fig-alt="Ground truth anomaly, inferred mean, probability of anomaly and variance from an ensemble method"}
+
+::: {.fragment}
+**Ensemble Kalman inversion** (a method I work on):
+
+1. Start with $J$ guesses drawn from the prior.
+2. Run the physics $\mathcal G$ for **every** guess.
+3. Nudge all guesses towards the data together (no accept/reject); repeat.
+:::
+
+[🕰 Kalman filter (1960, used to navigate Apollo) → ensemble Kalman filter for weather forecasting (Evensen, 1994) → ensemble Kalman inversion (Iglesias, Law & Stuart, 2013).]{.history}
+
+::: {.notes}
+**27:30–28:30 · 1 min.** Move a whole ensemble of plausible pictures towards the data at once; from it we get the average, the probability of an anomaly at each point, and how uncertain we are. Synthetic 3D ERT test: true anomaly, mean of the ensemble, probability of anomaly, and variance. The probability and variance pictures say where we should and should not trust the map.
+
+EKI was developed for weather forecasting (data assimilation); I adapted it to inverse problems. The "nudge" is a regression step: for those who know it, u_j ← u_j + C^{uG}(C^{GG}+Γ)^{-1}(d − G(u_j)). The point to stress: step 2 runs the expensive PDE solver J times per iteration. With J = 5000 and 12 iterations that's 60,000 PDE solves. Hold that thought.
+:::
+
+# Inside a mould: composites {background-color="#10263B"}
+
+## Composite materials
+
+::: {.columns}
+::: {.column width="45%"}
+**Strong fibres** (carbon, glass) + **resin** that glues them together: light, strong, stiff.
+
+![](assets/rtm/b787.jpg){fig-alt="Boeing 787: about 50% of the structure by weight is composite"}
+
+[About **50%** of a Boeing 787's structure (by weight) is composite.]{.caption}
+:::
+::: {.column width="55%"}
+**Watching resin fill a mould:**
+
+```{=html}
+<video class="rtm-video" src="assets/rtm/rtm-injection.mp4" controls muted loop playsinline data-autoplay></video>
+```
+[Resin Transfer Moulding: fibres in a mould, then inject resin. Lab experiment, Composites Group, Nottingham (2× speed).]{.caption}
+:::
+:::
+
+::: {.notes}
+**28:30–29:30 · 1 min.** Planes, cars, wind turbine blades. Then play the video: resin enters from the left; watch the front. RTM is a common way to make composite parts. The fibre "preform" is a porous material and resin must fill all of it before it starts to cure.
+:::
+
+## Characterising material defects
+
+::: {.columns}
+::: {.column width="50%"}
+![](assets/rtm/defect-dry-spot.jpg){height="330px" fig-alt="Dry spot defect in a composite panel"}
+[Dry spots]{.small-text}
+:::
+::: {.column width="50%"}
+![](assets/rtm/defect-race-tracking.jpg){height="330px" fig-alt="Race-tracking along the edge of a mould"}
+[Race-tracking at edges]{.small-text}
+:::
+:::
+
+**Inverse problem:** use **pressure sensors** to infer the hidden properties of the fibres, while the part is being made.
+
+::: {.notes}
+**29:30–30:00 · 0.5 min.** In a real (closed, opaque) mould we cannot see the resin. In the video the front was not straight: the fibres are not uniform. Where they are packed more densely the resin slows; gaps at the edges let it race ahead (race-tracking). If resin surrounds a region before it fills, you get a dry spot — a scrapped part. Goal: detect this from pressure sensors in time to react (active control).
+:::
+
+## The maths: Darcy's law and a moving boundary {.compact}
+
+::: {.columns}
+::: {.column width="55%"}
+Resin flows down pressure gradients (Darcy's law):
+
+$$
+\mathbf q=-\frac{{\color{#B91C2E}{K(x)}}}{\mu}\nabla p,
+\qquad
+\nabla\cdot\mathbf q = 0 \;\;\text{in } \Omega(t)
+$$
+
+$$
+\Longrightarrow\;\nabla\cdot\Big(\frac{{\color{#B91C2E}{K(x)}}}{\mu}\nabla p\Big)=0 .
+$$
+
+::: {.fragment}
+[Unknown: permeability ${\color{#B91C2E}{K(x)}}$ and porosity ${\color{#B91C2E}{\phi(x)}}$. Data: pressure at sensors over time.]{.alert}
+:::
+:::
+::: {.column width="45%"}
+![](assets/rtm/resin-domain.png){fig-alt="Resin-filled region Omega(t) with moving front, inlet pressure on the left and outlet on the right"}
+:::
+:::
+
+::: {.notes}
+**30:00–31:00 · 1 min.** K: how easily resin moves through the fibres. mu here is the resin viscosity. Point out the identical structure to the ERT equation — the same mathematics serves geophysics and manufacturing. The extra difficulty: the resin region Ω(t) grows, with the front moving at speed q·n/φ (φ is the porosity), so this is a free (moving) boundary problem, so every forward solve is a time-dependent simulation. That's why it's expensive.
+:::
+
+## Finding hidden defects from pressure data
+
+![](assets/rtm/synthetic-logK.png){width="100%" fig-alt="True permeability with a disc and a bar defect and race-tracking channels; prior; and ensemble reconstructions with 500, 1000 and 5000 members, which recover the defects"}
+
+::: {.columns}
+::: {.column width="55%"}
+- Left: the **truth** (hidden): a disc, a bar and fast edge channels.
+- Right: what EKI recovers from **100 pressure sensors**.
+:::
+::: {.column width="45%"}
+::: {.fragment}
+[The catch: $J=5000$ guesses × 12 iterations = **60,000 simulations**. ≈ **160 minutes** on 90 CPU cores.]{.alert}
+
+Too slow to act **while the resin is still flowing**.
+:::
+:::
+:::
+
+::: {.notes}
+**31:00–32:00 · 1 min.** Synthetic test: we invent a truth, simulate noisy data, and check we recover it. It works — defects and race-tracking channels are found. But 2.7 hours is far longer than an injection (about a minute in the lab). So the bottleneck is not the maths of inversion, it is the cost of running the forward model tens of thousands of times.
+:::
+
+# Making it faster with AI {background-color="#10263B"}
+
+## The plan: an emulator of the forward map {.compact}
+
+EKI calls the PDE solver $\mathcal G$ **60,000 times**. Replace it by a fast approximation $\mathcal G_\theta\approx\mathcal G$, an **emulator**.
+
+<div class="emu">
+<div class="emu-row">
+<div class="emu-box in">material ${\color{#B91C2E}{u}}$<br><small>permeability, porosity</small></div>
+<div class="emu-arrow">→</div>
+<div class="emu-box slow">PDE solver $\mathcal G$<br><small>moving-boundary simulation<br>60,000 runs ≈ 160 min</small></div>
+<div class="emu-arrow">→</div>
+<div class="emu-box out">pressure $p(x,t)$<br><small>and resin front</small></div>
+</div>
+<div class="emu-row fragment">
+<div class="emu-box in">material ${\color{#B91C2E}{u}}$</div>
+<div class="emu-arrow">→</div>
+<div class="emu-box fast">neural network $\mathcal G_\theta$<br><small>almost instant</small></div>
+<div class="emu-arrow">→</div>
+<div class="emu-box out">≈ pressure, front</div>
+</div>
+</div>
+
+::: {.fragment}
+**Function in, function out:** a *neural operator*, learned from examples drawn from the prior.
+:::
+
+::: {.notes}
+**32:00–32:30 · 0.5 min.** Recap the bottleneck from the previous slide: the inversion itself is cheap; what costs is running the forward model G tens of thousands of times. The idea: build a fast approximation G_θ (an emulator, or surrogate) and use it inside EKI in place of G. θ are the network's adjustable parameters. Two requirements: (1) the input and output are functions (a permeability map; a pressure field in space and time), so we need a network that maps functions to functions; (2) it must be accurate wherever the inversion looks, which is where the prior puts its mass: so we train it on materials drawn from the prior.
+:::
+
+## Learning from input–output pairs {.compact}
+
+::: {.columns}
+::: {.column width="50%"}
+**1. Inputs:** draw $N$ random materials from the prior, ${\color{#B91C2E}{u}}^{(1)},\dots,{\color{#B91C2E}{u}}^{(N)}$.
+
+**2. Outputs:** run the PDE solver **once** for each: $\mathcal G({\color{#B91C2E}{u}}^{(j)})$.
+
+**3. Train:** choose the network parameters $\theta$ to fit the pairs:
+$$
+\min_{\theta}\ \frac1N\sum_{j=1}^{N}\big\|\mathcal G({\color{#B91C2E}{u}}^{(j)})-\mathcal G_\theta({\color{#B91C2E}{u}}^{(j)})\big\|^2
+$$
+[Least squares again, but now the unknowns are $\theta$.]{.small-text style="text-align:left"}
+
+**4. Test** on pairs it has **never seen**.
+:::
+::: {.column width="50%"}
+![](assets/rtm/prior-samples-logK.png){fig-alt="Six random permeability maps drawn from the prior"}
+[Inputs: random materials (permeability)]{.small-text}
+
+![](assets/rtm/solver-output-row.png){fig-alt="Pressure field computed by the PDE solver at five times for one material"}
+[Output for one of them: pressure at five times]{.small-text}
+
+::: {.fragment}
+[**Offline, once:** 40,000 simulations (≈ 2 h on 90 cores) + ≈ 13 h training on 3 GPUs.<br>**Online, every inversion:** only the fast emulator.]{.alert}
+:::
+:::
+:::
+
+::: {.notes}
+**32:30–34:00 · 1.5 min.** This is supervised learning, explained as maths the audience knows. Step 1: sample inputs from the prior (the same prior EKI starts from), so the training set covers what the inversion will explore. Step 2: the expensive part, done once: one simulation per input. Step 3: training is an optimisation problem, a (nonlinear) least-squares fit of the network's parameters θ (about 10^8 of them) to 40,000 input–output pairs (36,000 for training, 4,000 held back for validation), solved by stochastic gradient descent. Note the parallel with the start of the talk: there we fitted u to data d; here we fit θ to simulations. Step 4: test on held-out pairs, like an exam on questions not seen in revision. The cost is paid upfront (offline); afterwards each prediction is almost free (online), which is what makes 60,000 calls affordable.
+:::
+
+## Which network? DeepONet {.compact}
+
+How do we build a network that takes a **function** in and gives a **function** out?
+
+::: {.fragment}
+**You have seen this before.** Heat equation, separation of variables:
+$$
+u(x,t)=\sum_{k=1}^{\infty} \underbrace{c_k}_{\text{from the initial data}}\;\underbrace{e^{-k^2t}\sin(kx)}_{\text{fixed basis functions}}
+$$
+:::
+
+::: {.fragment}
+**DeepONet** (Lu et al., 2021) **learns both** the coefficients and the basis:
+$$
+p(x,t)\approx\sum_{k=1}^{r} \underbrace{b_k({\color{#B91C2E}{K,\phi}})}_{\text{branch network}}\;\underbrace{\tau_k(x,t)}_{\text{trunk network}}
+$$
+:::
+
+[🕰 Neural networks can approximate operators (Chen & Chen, 1995); DeepONet (Lu, Jin, Pang, Zhang & Karniadakis, 2021) made it practical.]{.history}
+
+::: {.notes}
+**34:00–35:30 · 1.5 min.** In a second-year PDE course you write the solution as coefficients times basis functions; the coefficients depend on the input (the initial condition) through an integral formula. A DeepONet keeps exactly that structure but learns the coefficient map (branch network, fed the material properties) and the basis functions (trunk network, fed the point x and time t) from the training pairs. In our version the branch is a convolutional network (as in image recognition) reading the permeability and porosity maps, and the network also outputs the resin front (a "filling factor"). Full architecture in the research talk.
+:::
+
+## Training and testing {.compact}
+
+::: {.columns}
+::: {.column width="62%"}
+![](assets/rtm/test-prediction.jpg){.lightbox fig-alt="For a material not used in training: pressure from the PDE solver (top), from the DeepONet (middle) and their difference (bottom), at five times"}
+[A material it has **never seen**. Top: PDE solver. Middle: DeepONet. Bottom: difference. Click to enlarge.]{.small-text}
+:::
+::: {.column width="38%"}
+- **40,000** input–output pairs.
+- About **10⁸** parameters θ.
+- ≈ **13 hours** of training on 3 GPUs, **done once**.
+- Error on unseen cases: pressure **≈ 1%**, resin front **≈ 4%**.
+
+::: {.fragment}
+[During manufacture, each prediction is almost instant.]{.alert}
+:::
+:::
+:::
+
+::: {.notes}
+**35:30–36:30 · 1 min.** One held-out test case: the top row is the PDE solver, the middle row the DeepONet, the bottom row the absolute difference (note its much smaller colour scale). The front shape and pressure are reproduced closely. Errors are relative L² errors on held-out simulations for the adopted model (40,000 samples, 450 epochs, 13.2 h on 3 NVIDIA L40 GPUs; generating the data took about 1.8 h on 90 cores): 1.19% ± 0.71% for pressure and 3.73% ± 1.83% for the filling factor (resin front). The front is harder because it is a sharp jump: a small shift gives a large L² error. With only 10,000 samples training takes 3.6 h but the pressure error doubles (2.2%). More data, better emulator, longer training: a real trade-off. Testing on unseen data is the exam; an average score can hide failures, so we also check difficult cases.
+:::
+
+## Putting it together: EKI with the emulator {.compact}
+
+Back to the inverse problem: **pressure sensors** in the mould give data $d$; we want the material ${\color{#B91C2E}{u}}$.
+
+<div class="emu">
+<div class="emu-row">
+<div class="emu-box in">data $d$<br><small>pressure sensors<br>during injection</small></div>
+<div class="emu-arrow">→</div>
+<div class="emu-box fast">EKI with $\mathcal G_\theta$ in place of $\mathcal G$<br><small>$J=5000$ guesses from the prior,<br>each run through the emulator, nudged towards $d$</small></div>
+<div class="emu-arrow">→</div>
+<div class="emu-box out">material ${\color{#B91C2E}{u}}$<br><small>average + uncertainty<br>(hidden defects)</small></div>
+</div>
+</div>
+
+::: {.fragment}
+- **Same algorithm** as before: only the forward map has changed.
+- Then **predict**: feed the inferred material back into the emulator to forecast how the resin will flow.
+- Two questions: **how fast** is it, and **is it right**?
+:::
+
+::: {.notes}
+**36:30–37:30 · 1 min.** Close the loop. The emulator was trained once, offline. Now an injection happens: sensors record pressure, and we run exactly the EKI from the ERT part (ensemble of guesses from the prior, run the forward map for each, nudge towards the data, repeat), except that each forward run is the DeepONet rather than the PDE solver. The output is an ensemble of materials: its average is our picture of the permeability (where the defects are) and its spread tells us how sure we are. With the inferred material, the emulator also predicts the resin flow, which we can check against something the inversion never saw: the camera. Next two slides answer: how fast, and is it right.
+:::
+
+## How fast? From hours to seconds
+
+::: {.columns}
+::: {.column width="50%"}
+<div class="metric-box">
+<div class="metric-label">Full physics model</div>
+<div class="metric">160 min</div>
+<div class="metric-sub">90 CPU cores</div>
+</div>
+:::
+::: {.column width="50%"}
+<div class="metric-box accent">
+<div class="metric-label">DeepONet + EKI</div>
+<div class="metric">84 s</div>
+<div class="metric-sub">20 CPU cores + 1 GPU</div>
+</div>
+:::
+:::
+
+::: {.fragment}
+**Real lab experiments:** each inversion in **under 42 s**.
+
+![](assets/rtm/lab-logK.png){width="80%" fig-alt="Inferred permeability for four lab experiments, revealing a low-permeability disc and race-tracking channels"}
+:::
+
+[Synthetic benchmark (100 sensors, $J=5000$); excludes the one-off training cost. Iglesias et al., *CMAME* (2026).]{.caption}
+
+::: {.notes}
+**37:30–38:30 · 1 min.** Roughly two orders of magnitude (9,614 s vs 84 s, Table 4 of the paper, 40,000-sample model; the 10,000-sample model is faster still, 52 s, but less accurate). Be honest: the comparison uses different hardware and the AI version also converged in fewer iterations; and we paid about 15 hours upfront (1.8 h of simulations + 13.2 h of training), roughly the cost of five or six full inversions. That pays off because the same emulator is reused for every new part and every sensor layout. But the online cost now fits inside a real injection, which opens the door to **active control** — adjusting the injection while it happens. The bottom figure: four lab experiments; white outlines show the intentionally placed features (disc, edge channels) and the inversion finds them.
+:::
+
+## Is it right? Check with the camera
+
+![](assets/rtm/real-vs-predicted.jpg){width="100%" fig-alt="Top row: photographs of the real resin front at times 1 to 55 seconds. Middle row: predicted front. Bottom row: predicted pressure"}
+
+[Top: camera. Middle: **predicted** resin front. Bottom: **predicted** pressure. Predictions from the DeepONet with properties inferred from **pressure sensors only**.]{.caption}
+
+::: {.notes}
+**38:30–39:30 · 1 min.** We now take the material inferred from the pressure sensors (previous slide) and run the emulator forward to predict how the resin fills the mould. Lab experiment 4 from the paper: race-tracking at the edge and a low-permeability disc. The camera was not used in the inversion, only the pressure sensors. The predicted front reproduces the shape of the real one, including the fast edge.
+:::
+
+# Current project: INSIGHT {background-color="#10263B"}
+
+## INSIGHT: watching landslides from the inside {.compact}
+
+::: {.columns}
+::: {.column width="52%"}
+**Intelligent Subsurface Imaging for GeoHazard Tracking** (NERC)
+
+[Nottingham (Maths) · British Geological Survey · UKCEH · Lancaster University]{.small-text style="text-align:left"}
+
+- **Aim:** an **early warning system** for landslides.
+- Landslides are triggered by **water**; wet ground conducts better.
+- **Hollin Hill** (N. Yorkshire): an **active** landslide, monitored by a permanent **3D ERT** array.
+:::
+::: {.column width="48%"}
+![](assets/insight/hollin-hill-3d-ert.png){.lightbox height="430px" fig-alt="Hollin Hill: (a) electrode layout over the landslide with surface resistivity; (b) 3D resistivity model showing the Staithes Sandstone, Whitby Mudstone and the western and eastern flow lobes"}
+
+[Hollin Hill in 3D (Boyd et al., *Landslides*, 2021)]{.small-text}
+:::
+:::
+
+::: {.fragment}
+[Same maths as today: PDE, inversion for ${\color{#B91C2E}{u(x,t)}}$, ensembles, AI emulators.]{.alert}
+:::
+
+::: {.notes}
+**39:30–41:00 · 1.5 min.** Just to say what the project is about; no technical detail. Partners: BGS (who run the Hollin Hill Landslide Observatory), UKCEH and Lancaster. The idea: watch the moisture inside the slope, not only the movement on the surface, to get earlier warning. Hollin Hill is a slow-moving, clay-rich landslide with a permanent 3D electrical array. Each new set of measurements needs a new 3D inversion, and the electrodes move with the slope, so speed and honest uncertainty both matter: exactly the tools from today. Offer to talk afterwards to anyone interested in projects or PhDs in this area.
+:::
+
+## Three ideas to take away
+
+::: {.columns}
+::: {.column width="33%"}
+### 🔍 Make the invisible visible
+Measurements + a mathematical model let us infer what we cannot see.
+:::
+::: {.column width="33%"}
+### 🎲 Keep track of doubt
+Inverse problems are ill-posed: many answers can fit. Probability tells us how sure to be.
+:::
+::: {.column width="33%"}
+### ⚡ Make it fast
+AI emulators of the physics turn hours into seconds — when they are carefully trained and tested.
+:::
+:::
+
+<br>
+
+::: {.fragment}
+**The maths you are learning is exactly what is used:** ODEs · PDEs · linear algebra · analysis · numerical methods · probability & statistics · machine learning.
+:::
+
+::: {.notes}
+**41:00–42:00 · 1 min.** Recap the three stories: body, ground, mould — one way of thinking. Point at the module list: every item appeared in this talk.
+:::
+
+## Thank you! Questions? {.qr-end}
+
+::: {.columns}
+::: {.column width="60%"}
+**Slides, interactive demos and further reading:**
+
+[marco-iglesias-nottingham.github.io/talks](https://marco-iglesias-nottingham.github.io/talks/Maths_Enrichment/)
+
+**My website:** [marco-iglesias-nottingham.github.io/my-quarto-website](https://marco-iglesias-nottingham.github.io/my-quarto-website/)
+
+[Research talk: DeepONet for RTM](../RTM_DeepOnet/index.html) · [Code (GitHub)](https://github.com/Marco-Iglesias-Nottingham/DeepONetEKI_RTM) · [Data (Zenodo)](https://zenodo.org/records/19318311)
+
+[With thanks to collaborators in Mathematical Sciences, the Composites Research Group, BGS, UKCEH and Lancaster.]{.caption}
+:::
+::: {.column width="40%"}
+![](assets/qr-lecture.svg){width="85%" fig-alt="QR code linking to the lecture webpage"}
+:::
+:::
+
+::: {.notes}
+**42:00–50:00 · questions.** Questions. Prompts if quiet: Could AI replace the physics altogether? (Not without data — and how would we know when it is wrong?) How would you choose where to put sensors? Which extra X-ray restores uniqueness in the 3×3 case?
+:::

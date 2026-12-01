@@ -1,8 +1,12 @@
 project:
   type: website
   output-dir: docs
+  # Keep each presentation's theme in its own output folder.
+  lib-dir: ""
   render:
     - index.qmd
+    - Maths_Enrichment/index.qmd
+    - Maths_Enrichment/slides.qmd
     - RTM_DeepOnet/index.qmd
 
 website:
@@ -11,5 +15,7 @@ website:
     left:
       - href: index.qmd
         text: Home
+      - href: Maths_Enrichment/index.qmd
+        text: Maths Enrichment
       - href: RTM_DeepOnet/index.qmd
         text: RTM DeepONet

@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.5.57">
+<meta name="generator" content="quarto-1.6.42">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -23,22 +23,22 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
-<script src="site_libs/clipboard/clipboard.min.js"></script>
-<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
-<script src="site_libs/quarto-search/fuse.min.js"></script>
-<script src="site_libs/quarto-search/quarto-search.js"></script>
+<script src="index_files/libs/quarto-nav/quarto-nav.js"></script>
+<script src="index_files/libs/quarto-nav/headroom.min.js"></script>
+<script src="index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="index_files/libs/quarto-search/autocomplete.umd.js"></script>
+<script src="index_files/libs/quarto-search/fuse.min.js"></script>
+<script src="index_files/libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<script src="site_libs/quarto-html/quarto.js"></script>
-<script src="site_libs/quarto-html/popper.min.js"></script>
-<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="site_libs/quarto-html/anchor.min.js"></script>
-<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
-<script src="site_libs/bootstrap/bootstrap.min.js"></script>
-<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script src="index_files/libs/quarto-html/quarto.js"></script>
+<script src="index_files/libs/quarto-html/popper.min.js"></script>
+<script src="index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="index_files/libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="index_files/libs/bootstrap/bootstrap-db0cfe06794eb5745f83781367306c57.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -92,6 +92,10 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
+    <a class="nav-link" href="./Maths_Enrichment/index.html"> 
+<span class="menu-text">Maths Enrichment</span></a>
+  </li>  
+  <li class="nav-item">
     <a class="nav-link" href="./RTM_DeepOnet/index.html"> 
 <span class="menu-text">RTM DeepONet</span></a>
   </li>  
@@ -129,8 +133,17 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="talks" class="level2">
-<h2 class="anchored" data-anchor-id="talks">Talks</h2>
+<section id="maths-enrichment-lectures" class="level2">
+<h2 class="anchored" data-anchor-id="maths-enrichment-lectures">Maths Enrichment Lectures</h2>
+<section id="making-the-invisible-visible-with-maths-and-faster-with-ai" class="level3">
+<h3 class="anchored" data-anchor-id="making-the-invisible-visible-with-maths-and-faster-with-ai">Making the Invisible Visible with Maths — and Faster with AI</h3>
+<p>An undergraduate lecture on inverse problems: the mathematics of X-ray CT (with an interactive CT scanner), PDE-based imaging underground and inside composite moulds, and how neural operators (DeepONets) make the inversion hundreds of times faster — including current work on landslide monitoring in the INSIGHT project.</p>
+<p><strong>Marco Iglesias · 50-minute session</strong></p>
+<p><a href="./Maths_Enrichment/index.html">Lecture webpage</a> · <a href="./Maths_Enrichment/slides.html">Slides</a></p>
+</section>
+</section>
+<section id="research-talks" class="level2">
+<h2 class="anchored" data-anchor-id="research-talks">Research talks</h2>
 <ul>
 <li><a href="RTM_DeepOnet/">RTM DeepONet</a></li>
 </ul>
@@ -221,8 +234,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
   });
   clipboard.on('success', onCopySuccess);
   if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    // For code content inside modals, clipBoardJS needs to be initialized with a container option
-    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
     const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
       text: getTextToCopy,
       container: window.document.getElementById('quarto-embedded-source-code-modal')
@@ -333,7 +344,6 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       if (window.Quarto?.typesetMath) {
         window.Quarto.typesetMath(note);
       }
-      // TODO in 1.5, we should make sure this works without a callout special case
       if (note.classList.contains("callout")) {
         return note.outerHTML;
       } else {

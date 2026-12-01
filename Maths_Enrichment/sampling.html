@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why sampling in high dimensions is hard: a random walk</title>
+<style>
+  :root { --blue:#10263B; --sky:#009BC1; --red:#B91C2E; --grey:#5b6b78; --line:#d5dbe0; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:6px 14px; font:17px/1.4 "Roboto","Helvetica Neue",Arial,sans-serif; color:var(--blue); background:white; }
+  .wrap { display:grid; grid-template-columns:440px 1fr; gap:28px; align-items:start; }
+  canvas { width:100%; aspect-ratio:1; display:block; border:1px solid var(--line); border-radius:4px; background:#fbfcfd; }
+  .legend { font-size:14px; color:var(--grey); margin-top:4px; text-align:center; }
+  .legend span { white-space:nowrap; margin:0 6px; }
+  h3 { margin:0 0 4px; font-size:19px; font-weight:600; }
+  p { margin:6px 0; }
+  .rule { font-size:15.5px; }
+  .ctl { display:flex; align-items:center; gap:10px; margin:10px 0; font-size:15.5px; color:var(--grey); }
+  .ctl input[type=range] { flex:1; accent-color:var(--sky); }
+  .val { font-variant-numeric:tabular-nums; font-weight:600; color:var(--blue); min-width:2.6em; text-align:right; }
+  button { font:inherit; font-size:15.5px; background:var(--blue); color:white; border:0; border-radius:4px; padding:6px 14px; cursor:pointer; }
+  button.secondary { background:white; color:var(--blue); border:1px solid var(--blue); }
+  button:focus-visible, input:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .stat { background:#f3f5f7; border-radius:6px; padding:8px 10px; text-align:center; }
+  .stat .lab { font-size:13.5px; color:var(--grey); }
+  .stat .num { font-size:26px; font-weight:600; }
+  .bad { color:var(--red); }
+  .example { font-size:13.5px; color:var(--grey); border-top:1px solid var(--line); margin-top:12px; padding-top:8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <canvas id="rw" width="440" height="440"></canvas>
+    <div class="legend"><span>– – prior</span><span style="color:#007a99">■ posterior (good answers)</span><span style="color:#B91C2E">● walker</span></div>
+  </div>
+  <div>
+    <h3>Random walk (Metropolis)</h3>
+    <p class="rule">Take a random step in <b>every</b> unknown. If the new point fits the data better, move there; if worse, move only sometimes. <b>Every step costs one model run.</b></p>
+    <div class="ctl">Number of unknowns <i>d</i> <input id="dim" type="range" min="0" max="100" value="0"> <span class="val" id="dimv">2</span></div>
+    <div class="ctl">Step size <input id="step" type="range" min="1" max="40" value="16"> <span class="val" id="stepv">0.4</span></div>
+    <div style="display:flex;gap:10px"><button id="play">▶ Walk</button><button id="reset" class="secondary">Restart</button></div>
+    <div class="stats">
+      <div class="stat"><div class="lab">model runs</div><div class="num" id="runs">0</div></div>
+      <div class="stat"><div class="lab">steps accepted</div><div class="num" id="acc">–</div></div>
+    </div>
+    <p class="example"><b>The example</b> (made up, not real data): the posterior is a Gaussian in <i>d</i> unknowns. We plot only unknowns 1 and 2, which form the tilted ellipse. Every other unknown is also pinned down by the data, to about a third of its prior range. The prior is a standard Gaussian in every unknown.</p>
+  </div>
+</div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+// Posterior: independent Gaussians. Unknowns 1-2: rotated ellipse (sd 0.55 and 0.12 along axes at 45°).
+// Unknowns 3..d: sd 0.3 each. Prior (for the picture only): N(0,1) in every unknown.
+const S_OTHER = 0.3, S1 = 0.55, S2 = 0.12, ROT = Math.PI / 4;
+const c = Math.cos(ROT), s = Math.sin(ROT);
+function dims() { const v = +$('dim').value; return Math.round(2 * Math.pow(250, v / 100)); }   // 2 ... 500
+function logpost(x) {
+  const a = c * x[0] + s * x[1], b = -s * x[0] + c * x[1];
+  let L = -0.5 * (a * a / (S1 * S1) + b * b / (S2 * S2));
+  for (let i = 2; i < x.length; i++) L -= 0.5 * x[i] * x[i] / (S_OTHER * S_OTHER);
+  return L;
+}
+let seed = 7;
+function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+function gauss() { return Math.sqrt(-2 * Math.log(rand() + 1e-12)) * Math.cos(2 * Math.PI * rand()); }
+const R = 2.6, cv = $('rw');
+const px = v => (v + R) / (2 * R) * cv.width, py = v => (R - v) / (2 * R) * cv.height;
+function background() {
+  const g = cv.getContext('2d'); g.clearRect(0, 0, cv.width, cv.height);
+  g.strokeStyle = '#e3e7ea'; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(px(0), 0); g.lineTo(px(0), cv.height); g.moveTo(0, py(0)); g.lineTo(cv.width, py(0)); g.stroke();
+  g.fillStyle = '#8a97a2'; g.font = '13px Roboto, Arial';
+  g.fillText('unknown 1 →', cv.width - 92, py(0) - 6); g.save(); g.translate(px(0) + 14, 16); g.fillText('unknown 2 ↑', 0, 0); g.restore();
+  g.setLineDash([5, 5]); g.strokeStyle = '#b8c2ca';
+  g.beginPath(); g.arc(px(0), py(0), 2 / (2 * R) * cv.width, 0, 2 * Math.PI); g.stroke(); g.setLineDash([]);
+  g.fillStyle = 'rgba(0,155,193,.16)'; g.strokeStyle = '#009BC1'; g.lineWidth = 2;
+  g.beginPath();
+  for (let k = 0; k <= 100; k++) { const t = 2 * Math.PI * k / 100, a = 2 * S1 * Math.cos(t), b = 2 * S2 * Math.sin(t);
+    const x = c * a - s * b, y = s * a + c * b; k ? g.lineTo(px(x), py(y)) : g.moveTo(px(x), py(y)); }
+  g.closePath(); g.fill(); g.stroke();
+  return g;
+}
+let x, lp, path, acc, tot, timer = null;
+function reset() {
+  const d = dims(); seed = 99; x = new Float64Array(d);
+  x[0] = -1.9; x[1] = 1.5; for (let i = 2; i < d; i++) x[i] = S_OTHER * gauss();
+  lp = logpost(x); path = [[x[0], x[1]]]; acc = 0; tot = 0; draw();
+}
+function step() {
+  const d = x.length, h = +$('step').value / 40;
+  const y = new Float64Array(d); for (let i = 0; i < d; i++) y[i] = x[i] + h * gauss();
+  const ly = logpost(y); tot++;
+  if (Math.log(rand()) < ly - lp) { x = y; lp = ly; acc++; }
+  path.push([x[0], x[1]]); if (path.length > 800) path.shift();
+}
+function draw() {
+  const g = background();
+  g.strokeStyle = 'rgba(185,28,46,.55)'; g.lineWidth = 1.3; g.beginPath();
+  path.forEach((p, i) => i ? g.lineTo(px(p[0]), py(p[1])) : g.moveTo(px(p[0]), py(p[1]))); g.stroke();
+  const p = path[path.length - 1]; g.fillStyle = '#B91C2E'; g.beginPath(); g.arc(px(p[0]), py(p[1]), 6, 0, 2 * Math.PI); g.fill();
+  $('runs').textContent = tot;
+  if (tot) { const r = Math.round(100 * acc / tot); $('acc').textContent = r + '%'; $('acc').className = 'num' + (tot > 20 && r < 5 ? ' bad' : ''); }
+  else { $('acc').textContent = '–'; $('acc').className = 'num'; }
+}
+function stop() { if (timer) { clearInterval(timer); timer = null; $('play').textContent = '▶ Walk'; } }
+$('play').onclick = () => {
+  if (timer) { stop(); return; }
+  $('play').textContent = '■ Stop';
+  timer = setInterval(() => { for (let k = 0; k < 4; k++) step(); draw(); }, 30);
+};
+$('reset').onclick = () => { stop(); reset(); };
+$('step').oninput = () => { $('stepv').textContent = (+$('step').value / 40).toFixed(2).replace(/0$/, ''); acc = 0; tot = 0; draw(); };
+$('dim').oninput = () => { $('dimv').textContent = dims(); };
+$('dim').onchange = () => { $('dimv').textContent = dims(); stop(); reset(); };
+reset();
+})();
+</script>
+</body>
+</html>

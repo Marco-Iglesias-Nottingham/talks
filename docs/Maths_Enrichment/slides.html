@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="slides_files/libs/clipboard/clipboard.min.js"></script>
+<script src="slides_files/libs/quarto-html/tabby.min.js"></script>
+<script src="slides_files/libs/quarto-html/popper.min.js"></script>
+<script src="slides_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="slides_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-html/quarto-html.min.css" rel="stylesheet" data-mode="light">
+<link href="slides_files/libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="slides_files/libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="slides_files/libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="slides_files/libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.5.57">
+
+  <meta name="author" content="Dr Marco Iglesias">
+  <title>Talks – Making the Invisible Visible with Maths</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="slides_files/libs/revealjs/dist/theme/quarto.css">
+  <link rel="stylesheet" href="enrichment.css">
+  <link href="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/reveal-pointer/pointer.css" rel="stylesheet">
+  <link href="slides_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+
+  .callout {
+    margin-top: 1em;
+    margin-bottom: 1em;  
+    border-radius: .25rem;
+  }
+
+  .callout.callout-style-simple { 
+    padding: 0em 0.5em;
+    border-left: solid #acacac .3rem;
+    border-right: solid 1px silver;
+    border-top: solid 1px silver;
+    border-bottom: solid 1px silver;
+    display: flex;
+  }
+
+  .callout.callout-style-default {
+    border-left: solid #acacac .3rem;
+    border-right: solid 1px silver;
+    border-top: solid 1px silver;
+    border-bottom: solid 1px silver;
+  }
+
+  .callout .callout-body-container {
+    flex-grow: 1;
+  }
+
+  .callout.callout-style-simple .callout-body {
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .callout.callout-style-default .callout-body {
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  .callout.callout-titled.callout-style-simple .callout-body {
+    margin-top: 0.2em;
+  }
+
+  .callout:not(.callout-titled) .callout-body {
+      display: flex;
+  }
+
+  .callout:not(.no-icon).callout-titled.callout-style-simple .callout-content {
+    padding-left: 1.6em;
+  }
+
+  .callout.callout-titled .callout-header {
+    padding-top: 0.2em;
+    margin-bottom: -0.2em;
+  }
+
+  .callout.callout-titled .callout-title  p {
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+  }
+    
+  .callout.callout-titled.callout-style-simple .callout-content  p {
+    margin-top: 0;
+  }
+
+  .callout.callout-titled.callout-style-default .callout-content  p {
+    margin-top: 0.7em;
+  }
+
+  .callout.callout-style-simple div.callout-title {
+    border-bottom: none;
+    font-size: .9rem;
+    font-weight: 600;
+    opacity: 75%;
+  }
+
+  .callout.callout-style-default  div.callout-title {
+    border-bottom: none;
+    font-weight: 600;
+    opacity: 85%;
+    font-size: 0.9rem;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+  }
+
+  .callout.callout-style-default div.callout-content {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+  }
+
+  .callout.callout-style-simple .callout-icon::before {
+    height: 1rem;
+    width: 1rem;
+    display: inline-block;
+    content: "";
+    background-repeat: no-repeat;
+    background-size: 1rem 1rem;
+  }
+
+  .callout.callout-style-default .callout-icon::before {
+    height: 0.9rem;
+    width: 0.9rem;
+    display: inline-block;
+    content: "";
+    background-repeat: no-repeat;
+    background-size: 0.9rem 0.9rem;
+  }
+
+  .callout-title {
+    display: flex
+  }
+    
+  .callout-icon::before {
+    margin-top: 1rem;
+    padding-right: .5rem;
+  }
+
+  .callout.no-icon::before {
+    display: none !important;
+  }
+
+  .callout.callout-titled .callout-body > .callout-content > :last-child {
+    padding-bottom: 0.5rem;
+    margin-bottom: 0;
+  }
+
+  .callout.callout-titled .callout-icon::before {
+    margin-top: .5rem;
+    padding-right: .5rem;
+  }
+
+  .callout:not(.callout-titled) .callout-icon::before {
+    margin-top: 1rem;
+    padding-right: .5rem;
+  }
+
+  /* Callout Types */
+
+  div.callout-note {
+    border-left-color: #4582ec !important;
+  }
+
+  div.callout-note .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAEU0lEQVRYCcVXTWhcVRQ+586kSUMMxkyaElstCto2SIhitS5Ek8xUKV2poatCcVHtUlFQk8mbaaziwpWgglJwVaquitBOfhQXFlqlzSJpFSpIYyXNjBNiTCck7x2/8/LeNDOZxDuEkgOXe++553zfefee+/OYLOXFk3+1LLrRdiO81yNqZ6K9cG0P3MeFaMIQjXssE8Z1JzLO9ls20MBZX7oG8w9GxB0goaPrW5aNMp1yOZIa7Wv6o2ykpLtmAPs/vrG14Z+6d4jpbSKuhdcSyq9wGMPXjonwmESXrriLzFGOdDBLB8Y6MNYBu0dRokSygMA/mrun8MGFN3behm6VVAwg4WR3i6FvYK1T7MHo9BK7ydH+1uurECoouk5MPRyVSBrBHMYwVobG2aOXM07sWrn5qgB60rc6mcwIDJtQrnrEr44kmy+UO9r0u9O5/YbkS9juQckLed3DyW2XV/qWBBB3ptvI8EUY3I9p/67OW+g967TNr3Sotn3IuVlfMLVnsBwH4fsnebJvyGm5GeIUA3jljERmrv49SizPYuq+z7c2H/jlGC+Ghhupn/hcapqmcudB9jwJ/3jvnvu6vu5lVzF1fXyZuZZ7U8nRmVzytvT+H3kilYvH09mLWrQdwFSsFEsxFVs5fK7A0g8gMZjbif4ACpKbjv7gNGaD8bUrlk8x+KRflttr22JEMRUbTUwwDQScyzPgedQHZT0xnx7ujw2jfVfExwYHwOsDTjLdJ2ebmeQIlJ7neo41s/DrsL3kl+W2lWvAga0tR3zueGr6GL78M3ifH0rGXrBC2aAR8uYcIA5gwV8zIE8onoh8u0Fca/ciF7j1uOzEnqcIm59sEXoGc0+z6+H45V1CvAvHcD7THztu669cnp+L0okAeIc6zjbM/24LgGM1gZk7jnRu1aQWoU9sfUOuhrmtaPIO3YY1KLLWZaEO5TKUbMY5zx8W9UJ6elpLwKXbsaZ4EFl7B4bMtDv0iRipKoDQT2sNQI9b1utXFdYisi+wzZ/ri/1m7QfDgEuvgUUEIJPq3DhX/5DWNqIXDOweC2wvIR90Oq3lDpdMIgD2r0dXvGdsEW5H6x6HLRJYU7C69VefO1x8Gde1ZFSJLfWS1jbCnhtOPxmpfv2LXOA2Xk2tvnwKKPFuZ/oRmwBwqRQDcKNeVQkYcOjtWVBuM/JuYw5b6isojIkYxyYAFn5K7ZBF10fea52y8QltAg6jnMqNHFBmGkQ1j+U43HMi2xMar1Nv0zGsf1s8nUsmUtPOOrbFIR8bHFDMB5zL13Gmr/kGlCkUzedTzzmzsaJXhYawnA3UmARpiYj5ooJZiUoxFRtK3X6pgNPv+IZVPcnwbOl6f+aBaO1CNvPW9n9LmCp01nuSaTRF2YxHqZ8DYQT6WsXT+RD6eUztwYLZ8rM+rcPxamv1VQzFUkzFXvkiVrySGQgJNvXHJAxiU3/NwiC03rSf05VBaPtu/Z7/B8Yn/w7eguloAAAAAElFTkSuQmCC');
+  }
+
+  div.callout-note.callout-style-default .callout-title {
+    background-color: #dae6fb
+  }
+
+  div.callout-important {
+    border-left-color: #d9534f !important;
+  }
+
+  div.callout-important .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAEKklEQVRYCcVXTWhcVRS+575MJym48A+hSRFr00ySRQhURRfd2HYjk2SSTokuBCkU2o0LoSKKraKIBTcuFCoidGFD08nkBzdREbpQ1EDNIv8qSGMFUboImMSZd4/f9zJv8ibJMC8xJQfO3HPPPef7zrvvvnvviIkpC9nsw0UttFunbUhpFzFtarSd6WJkStVMw5xyVqYTvkwfzuf/5FgtkVoB0729j1rjXwThS7Vio+Mo6DNnvLfahoZ+i/o32lULuJ3NNiz7q6+pyAUkJaFF6JwaM2lUJlV0MlnQn5aTRbEu0SEqHUa0A4AdiGuB1kFXRfVyg5d87+Dg4DL6m2TLAub60ilj7A1Ec4odSAc8X95sHh7+ZRPCFo6Fnp7HfU/fBng/hi10CjCnWnJjsxvDNxWw0NfV6Rv5GgP3I3jGWXumdTD/3cbEOP2ZbOZp69yniG3FQ9z1jD7bnBu9Fc2tKGC2q+uAJOQHBDRiZX1x36o7fWBs7J9ownbtO+n0/qWkvW7UPIfc37WgT6ZGR++EOJyeQDSb9UB+DZ1G6DdLDzyS+b/kBCYGsYgJbSQHuThGKRcw5xdeQf8YdNHsc6ePXrlSYMBuSIAFTGAtQo+VuALo4BX83N190NWZWbynBjhOHsmNfFWLeL6v+ynsA58zDvvAC8j5PkbOcXCMg2PZFk3q8MjI7WAG/Dp9AwP7jdGBOOQkAvlFUB+irtm16I1Zw9YBcpGTGXYmk3kQIC/Cds55l+iMI3jqhjAuaoe+am2Jw5GT3Nbz3CkE12NavmzN5+erJW7046n/CH1RO/RVa8lBLozXk9uqykkGAyRXLWlLv5jyp4RFsG5vGVzpDLnIjTWgnRy2Rr+tDKvRc7Y8AyZq10jj8DqXdnIRNtFZb+t/ZRtXcDiVnzpqx8mPcDWxgARUqx0W1QB9MeUZiNrV4qP+Ehc+BpNgATsTX8ozYKL2NtFYAHc84fG7ndxUPr+AR/iQSns7uSUufAymwDOb2+NjK27lEFocm/EE2WpyIy/Hi66MWuMKJn8RvxIcj87IM5Vh9663ziW36kR0HNenXuxmfaD8JC7tfKbrhFr7LiZCrMjrzTeGx+PmkosrkNzW94ObzwocJ7A1HokLolY+AvkTiD/q1H0cN48c5EL8Crkttsa/AXQVDmutfyku0E7jShx49XqV3MFK8IryDhYVbj7Sj2P2eBxwcXoe8T8idsKKPRcnZw1b+slFTubwUwhktrfnAt7J++jwQtLZcm3sr9LQrjRzz6cfMv9aLvgmnAGvpoaGLxM4mAEaLV7iAzQ3oU0IvD5x9ix3yF2RAAuYAOO2f7PEFWCXZ4C9Pb2UsgDeVnFSpbFK7/IWu7TPTvBqzbGdCHOJQSxiEjt6IyZmxQyEJHv6xyQsYk//moVFsN2zP6fRImjfq7/n/wFDguUQFNEwugAAAABJRU5ErkJggg==');
+  }
+
+  div.callout-important.callout-style-default .callout-title {
+    background-color: #f7dddc
+  }
+
+  div.callout-warning {
+    border-left-color: #f0ad4e !important;
+  }
+
+  div.callout-warning .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAAETklEQVRYCeVWW2gcVRg+58yaTUnizqbipZeX4uWhBEniBaoUX1Ioze52t7sRq6APio9V9MEaoWlVsFasRq0gltaAPuxms8lu0gcviE/FFOstVbSIxgcv6SU7EZqmdc7v9+9mJtNks51NTUH84ed889/PP+cmxP+d5FIbMJmNbpREu4WUkiTtCicKny0l1pIKmBzovF2S+hIJHX8iEu3hZJ5lNZGqyRrGSIQpq15AzF28jgpeY6yk6GVdrfFqdrD6Iw+QlB8g0YS2g7dyQmXM/IDhBhT0UCiRf59lfqmmDvzRt6kByV/m4JjtzuaujMUM2c5Z2d6JdKrRb3K2q6mA+oYVz8JnDdKPmmNthzkAk/lN63sYPgevrguc72aZX/L9C6x09GYyxBgCX4NlvyGUHOKELlm5rXeR1kchuChJt4SSwyddZRXgvwMGvYo4QSlk3/zkHD8UHxwVJA6zjZZqP8v8kK8OWLnIZtLyCAJagYC4rTGW/9Pqj92N/c+LUaAj27movwbi19tk/whRCIE7Q9vyI6yvRpftAKVTdUjOW40X3h5OXsKCdmFcx0xlLJoSuQngnrJe7Kcjm4OMq9FlC7CMmScQANuNvjfP3PjGXDBaUQmbp296S5L4DrpbrHN1T87ZVEZVCzg1FF0Ft+dKrlLukI+/c9ENo+TvlTDbYFvuKPtQ9+l052rXrgKoWkDAFnvh0wTOmYn8R5f4k/jN/fZiCM1tQx9jQQ4ANhqG4hiL0qIFTGViG9DKB7GYzgubnpofgYRwO+DFjh0Zin2m4b/97EDkXkc+f6xYAPX0KK2I/7fUQuwzuwo/L3AkcjugPNixC8cHf0FyPjWlItmLxWw4Ou9YsQCr5fijMGoD/zpdRy95HRysyXA74MWOnscpO4j2y3HAVisw85hX5+AFBRSHt4ShfLFkIMXTqyKFc46xdzQM6XbAi702a7sy04J0+feReMFKp5q9esYLCqAZYw/k14E/xcLLsFElaornTuJB0svMuJINy8xkIYuL+xPAlWRceH6+HX7THJ0djLUom46zREu7tTkxwmf/FdOZ/sh6Q8qvEAiHpm4PJ4a/doJe0gH1t+aHRgCzOvBvJedEK5OFE5jpm4AGP2a8Dxe3gGJ/pAutug9Gp6he92CsSsWBaEcxGx0FHytmIpuqGkOpldqNYQK8cSoXvd+xLxXADw0kf6UkJNFtdo5MOgaLjiQOQHcn+A6h5NuL2s0qsC2LOM75PcF3yr5STuBSAcGG+meA14K/CI21HcS4LBT6tv0QAh8Dr5l93AhZzG5ZJ4VxAqdZUEl9z7WJ4aN+svMvwHHL21UKTd1mqvChH7/Za5xzXBBKrUcB0TQ+Ulgkfbi/H/YT5EptrGzsEK7tR1B7ln9BBwckYfMiuSqklSznIuoIIOM42MQO+QnduCoFCI0bpkzjCjddHPN/F+2Yu+sd9bKNpVwHhbS3LluK/0zgfwD0xYI5dXuzlQAAAABJRU5ErkJggg==');
+  }
+
+  div.callout-warning.callout-style-default .callout-title {
+    background-color: #fcefdc
+  }
+
+  div.callout-tip {
+    border-left-color: #02b875 !important;
+  }
+
+  div.callout-tip .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAADr0lEQVRYCe1XTWgTQRj9ZjZV8a9SPIkKgj8I1bMHsUWrqYLVg4Ue6v9BwZOxSYsIerFao7UiUryIqJcqgtpimhbBXoSCVxUFe9CTiogUrUp2Pt+3aUI2u5vdNh4dmMzOzHvvezuz8xNFM0mjnbXaNu1MvFWRXkXEyE6aYOYJpdW4IXuA4r0fo8qqSMDBU0v1HJUgVieAXxzCsdE/YJTdFcVIZQNMyhruOMJKXYFoLfIfIvVIMWdsrd+Rpd86ZmyzzjJmLStqRn0v8lzkb4rVIXvnpScOJuAn2ACC65FkPzEdEy4TPWRLJ2h7z4cArXzzaOdKlbOvKKX25Wl00jSnrwVxAg3o4dRxhO13RBSdNvH0xSARv3adTXbBdTf64IWO2vH0LT+cv4GR1DJt+DUItaQogeBX/chhbTBxEiZ6gftlDNXTrvT7co4ub5A6gp9HIcHvzTa46OS5fBeP87Qm0fQkr4FsYgVQ7Qg+ZayaDg9jhg1GkWj8RG6lkeSacrrHgDaxdoBiZPg+NXV/KifMuB6//JmYH4CntVEHy/keA6x4h4CU5oFy8GzrBS18cLJMXcljAKB6INjWsRcuZBWVaS3GDrqB7rdapVIeA+isQ57Eev9eCqzqOa81CY05VLd6SamW2wA2H3SiTbnbSxmzfp7WtKZkqy4mdyAlGx7ennghYf8voqp9cLSgKdqNfa6RdRsAAkPwRuJZNbpByn+RrJi1RXTwdi8RQF6ymDwGMAtZ6TVE+4uoKh+MYkcLsT0Hk8eAienbiGdjJHZTpmNjlbFJNKDVAp2fJlYju6IreQxQ08UJDNYdoLSl6AadO+fFuCQqVMB1NJwPm69T04Wv5WhfcWyfXQB+wXRs1pt+nCknRa0LVzSA/2B+a9+zQJadb7IyyV24YAxKp2Jqs3emZTuNnKxsah+uabKbMk7CbTgJx/zIgQYErIeTKRQ9yD9wxVof5YolPHqaWo7TD6tJlh7jQnK5z2n3+fGdggIOx2kaa2YI9QWarc5Ce1ipNWMKeSG4DysFF52KBmTNMmn5HqCFkwy34rDg05gDwgH3bBi+sgFhN/e8QvRn8kbamCOhgrZ9GJhFDgfcMHzFb6BAtjKpFhzTjwv1KCVuxHvCbsSiEz4CANnj84cwHdFXAbAOJ4LTSAawGWFn5tDhLMYz6nWeU2wJfIhmIJBefcd/A5FWQWGgrWzyORZ3Q6HuV+Jf0Bj+BTX69fm1zWgK7By1YTXchFDORywnfQ7GpzOo6S+qECrsx2ifVQAAAABJRU5ErkJggg==');
+  }
+
+  div.callout-tip.callout-style-default .callout-title {
+    background-color: #ccf1e3
+  }
+
+  div.callout-caution {
+    border-left-color: #fd7e14 !important;
+  }
+
+  div.callout-caution .callout-icon::before {
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAACV0lEQVRYCdVWzWoUQRCuqp2ICBLJXgITZL1EfQDBW/bkzUMUD7klD+ATSHBEfAIfQO+iXsWDxJsHL96EHAwhgzlkg8nBg25XWb0zIb0zs9muYYWkoKeru+vn664fBqElyZNuyh167NXJ8Ut8McjbmEraKHkd7uAnAFku+VWdb3reSmRV8PKSLfZ0Gjn3a6Xlcq9YGb6tADjn+lUfTXtVmaZ1KwBIvFI11rRXlWlatwIAAv2asaa9mlB9wwygiDX26qaw1yYPzFXg2N1GgG0FMF8Oj+VIx7E/03lHx8UhvYyNZLN7BwSPgekXXLribw7w5/c8EF+DBK5idvDVYtEEwMeYefjjLAdEyQ3M9nfOkgnPTEkYU+sxMq0BxNR6jExrAI31H1rzvLEfRIdgcv1XEdj6QTQAS2wtstEALLG1yEZ3QhH6oDX7ExBSFEkFINXH98NTrme5IOaaA7kIfiu2L8A3qhH9zRbukdCqdsA98TdElyeMe5BI8Rs2xHRIsoTSSVFfCFCWGPn9XHb4cdobRIWABNf0add9jakDjQJpJ1bTXOJXnnRXHRf+dNL1ZV1MBRCXhMbaHqGI1JkKIL7+i8uffuP6wVQAzO7+qVEbF6NbS0LJureYcWXUUhH66nLR5rYmva+2tjRFtojkM2aD76HEGAD3tPtKM309FJg5j/K682ywcWJ3PASCcycH/22u+Bh7Aa0ehM2Fu4z0SAE81HF9RkB21c5bEn4Dzw+/qNOyXr3DCTQDMBOdhi4nAgiFDGCinIa2owCEChUwD8qzd03PG+qdW/4fDzjUMcE1ZpIAAAAASUVORK5CYII=');
+  }
+
+  div.callout-caution.callout-style-default .callout-title {
+    background-color: #ffe5d0
+  }
+
+  </style>
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+<script src="mathjax-config.js"></script>
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="title-slide qr-only center" data-background-image="assets/nottingham-tower.jpg" data-background-opacity="0.35" data-background-position="left" data-background-size="cover">
+  <h1 class="title">Making the Invisible Visible with Maths</h1>
+  <p class="subtitle">— and making it faster with AI</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Dr Marco Iglesias 
+</div>
+        <p class="quarto-title-affiliation">
+            School of Mathematical Sciences<br>University of Nottingham
+          </p>
+    </div>
+</div>
+
+</section>
+<section id="what-made-this-shadow" class="slide level2">
+<h2>What made this shadow?</h2>
+<div class="r-stack">
+<p><img data-src="assets/cat-shadow-shadow.png" class="fragment fade-out" data-fragment-index="1" alt="Only the black guitar-shaped shadow is shown." height="440"></p>
+<p><img data-src="assets/cat-shadow-enhanced.png" class="fragment" data-fragment-index="1" alt="Cartoon: a cat sitting on a toilet holding a toilet brush; its shadow looks like a guitar." height="440"></p>
+</div>
+<aside class="notes">
+<p><strong>0:30–2:30 · 2 min.</strong> Show only the shadow. Ask: what object made it? Take two or three guesses (guitar!). Click to reveal the cat with a toilet brush.</p>
+<p>The point: we observe an <em>effect</em> (the shadow) and want the <em>cause</em> (the object). A perfectly sensible answer can be wrong, and one viewing direction is not enough. Hold on to both ideas — they come back with CT scanners. Cartoon signed TANGO.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="inverse-problems" class="slide level2">
+<h2>Inverse problems</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p><strong>Forward problem:</strong> given the cause, predict the effect.</p>
+<p><strong>Inverse problem:</strong> given the effect, infer the cause.</p>
+</div><div class="column" style="width:45%;">
+<div class="cause-effect">
+<div class="ce-box cause">
+Cause<br><small>hidden properties</small>
+</div>
+<div class="ce-arrows">
+<div class="fwd">
+forward&nbsp;→<br><small>physics</small>
+</div>
+<div class="inv">
+←&nbsp;inverse<br><small>maths + data</small>
+</div>
+</div>
+<div class="ce-box effect">
+Effect<br><small>measurements</small>
+</div>
+</div>
+</div></div>
+<div class="fragment">
+<p>Measure what we <strong>can</strong> observe; use maths to infer what we <strong>cannot</strong>: inside a patient, under the ground, inside a material that has been manufactured.</p>
+</div>
+<div class="fragment">
+<p><span class="alert">Inverse problems may have <strong>many</strong> answers, <strong>none</strong>, or answers that <strong>jump</strong> when the data change a little.</span></p>
+</div>
+<aside class="notes">
+<p><strong>2:30–4:00 · 1.5 min.</strong> Physics goes forwards: if I know what is inside, I can predict what my instruments read. We need to go backwards. Preview of the three stories: medical imaging (CT), geophysics (landslides), manufacturing (composites). Last line previews Hadamard’s well-posedness — existence, uniqueness, stability — which we will meet properly in a few minutes.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section>
+<section id="seeing-inside-the-body" class="title-slide slide level1 center" data-background-color="#10263B">
+<h1>Seeing inside the body</h1>
+
+</section>
+<section id="computerised-tomography-ct" class="slide level2">
+<h2>Computerised Tomography (CT)</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<p><img data-src="assets/ct/chest-xray.jpg" alt="Chest X-ray" height="300"></p>
+<p><span class="small-text"><strong>X-ray:</strong> one shadow. Everything along each ray is squashed together.</span></p>
+</div><div class="column" style="width:33%;">
+<p><img data-src="assets/ct/ct-scanner.jpg" alt="A CT scanner" height="300"></p>
+<p><span class="small-text"><strong>CT:</strong> take shadows from <strong>many directions</strong> as the scanner rotates…</span></p>
+</div><div class="column" style="width:33%;">
+<p><img data-src="assets/ct/ct-slice.jpg" alt="CT cross-section of the chest" height="300"></p>
+<p><span class="small-text">…and <strong>reconstruct</strong> a cross-section.</span></p>
+</div></div>
+<p><span class="history">🕰 First patient scan: 1 October 1971, Atkinson Morley Hospital, London. Cormack (a physicist) and Hounsfield (an engineer) shared the 1979 Nobel Prize in Medicine.</span></p>
+<aside class="notes">
+<p><strong>4:00–5:00 · 1 min.</strong> Link back to the cat: a single X-ray is a shadow — many different bodies could produce it. Rotating the source gives many shadows. The question for the next ten minutes: how do you turn shadows into a slice? It is ODEs, integrals and linear algebra — maths you know.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-physics-beerlambert-law" class="slide level2">
+<h2>The physics: Beer–Lambert law</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>An X-ray of intensity <span class="math inline">\(I(x)\)</span> travels through tissue with <strong>absorption coefficient</strong> <span class="math inline">\({\color{#B91C2E}{u(x)}}\)</span>:</p>
+<p><span class="math display">\[
+\frac{\mathrm{d} I}{\mathrm{d} x} = -{\color{#B91C2E}{u(x)}}\, I(x), \qquad I(0)=I_0 .
+\]</span></p>
+<div class="fragment">
+<p><strong>Quiz.</strong> If <span class="math inline">\(u\)</span> is constant, which one solves the ODE?</p>
+<div class="quiz-grid">
+<span>(a) <span class="math inline">\(I=u x^2\)</span></span><span>(b) <span class="math inline">\(I=\sin(u x)\)</span></span><span>(c) <span class="math inline">\(I=I_0e^{-u x}\)</span></span><span>(d) <span class="math inline">\(I=\cos(u x)\)</span></span>
+</div>
+</div>
+</div><div class="column" style="width:45%;">
+<div class="ray-figure">
+<svg viewbox="0 0 420 260" role="img" aria-label="An X-ray passes from a source through a blob of tissue of length L to a detector">
+<circle cx="30" cy="200" r="9" fill="#10263B"></circle><text x="12" y="235" font-size="17">source, I₀</text> <path d="M150,90 C200,40 300,60 320,110 C340,160 300,215 230,210 C160,205 110,140 150,90 Z" fill="#7fd17f" stroke="#2f7d32" stroke-width="2"></path> <text x="225" y="190" font-size="20" fill="#B91C2E" font-style="italic">u(x)</text> <line x1="30" y1="200" x2="395" y2="40" stroke="#009BC1" stroke-width="3"></line> <line x1="372" y1="0" x2="418" y2="105" stroke="#10263B" stroke-width="6"></line><text x="318" y="135" font-size="17">detector, I<tspan font-size="12" dy="4">L</tspan></text> <line x1="133" y1="158" x2="322" y2="75" stroke="#10263B" stroke-width="1.5" stroke-dasharray="5 4"></line> <text x="250" y="145" font-size="17" font-style="italic">L</text>
+</svg>
+</div>
+</div></div>
+<div class="fragment">
+<p><span class="alert">Answer: (c). The ray loses the same <strong>fraction</strong> of its intensity over every centimetre.</span></p>
+</div>
+<aside class="notes">
+<p><strong>5:00–6:30 · 1.5 min.</strong> Read the ODE in words: the rate of loss is proportional to how much intensity is left, and to how absorbing the tissue is at that point. Run the quiz with a show of hands. Differentiate (c) to check. Exponential decay, like radioactivity.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="solving-the-ode-from-physics-to-an-integral" class="slide level2 compact">
+<h2>Solving the ODE: from physics to an integral</h2>
+<div class="columns">
+<div class="column" style="width:62%;">
+<p><span class="math display">\[
+\begin{aligned}
+\frac{1}{I}\frac{\mathrm{d} I}{\mathrm{d} x}&amp;=-{\color{#B91C2E}{u(x)}}\\[4pt]
+\Longrightarrow\quad \big[\log I(x)\big]_{x=0}^{x=L}&amp;=-\int_0^L {\color{#B91C2E}{u(x)}}\,\mathrm{d} x
+\end{aligned}
+\]</span></p>
+<p><span class="math display">\[
+\boxed{\;{\color{#0B5CAD}{\log\!\left(\frac{I_0}{I_L}\right)}}=\int_0^L {\color{#B91C2E}{u(x)}}\,\mathrm{d} x\;}
+\]</span></p>
+</div><div class="column" style="width:38%;">
+<div class="ray-figure ray-small">
+<svg viewbox="0 0 420 260" role="img" aria-label="An X-ray passes from a source through a blob of tissue of length L to a detector">
+<circle cx="30" cy="200" r="9" fill="#10263B"></circle><text x="12" y="235" font-size="17">source, I₀</text> <path d="M150,90 C200,40 300,60 320,110 C340,160 300,215 230,210 C160,205 110,140 150,90 Z" fill="#7fd17f" stroke="#2f7d32" stroke-width="2"></path> <text x="225" y="190" font-size="20" fill="#B91C2E" font-style="italic">u(x)</text> <line x1="30" y1="200" x2="395" y2="40" stroke="#009BC1" stroke-width="3"></line> <line x1="372" y1="0" x2="418" y2="105" stroke="#10263B" stroke-width="6"></line><text x="318" y="135" font-size="17">detector, I<tspan font-size="12" dy="4">L</tspan></text> <line x1="133" y1="158" x2="322" y2="75" stroke="#10263B" stroke-width="1.5" stroke-dasharray="5 4"></line> <text x="250" y="145" font-size="17" font-style="italic">L</text>
+</svg>
+</div>
+<div class="fragment">
+<ul>
+<li><span class="math inline">\({\color{#0B5CAD}{I_0}}\)</span> and <span class="math inline">\({\color{#0B5CAD}{I_L}}\)</span> are <strong>measured</strong>.</li>
+<li><span class="math inline">\({\color{#B91C2E}{u(x)}}\)</span> is what we <strong>want</strong>.</li>
+</ul>
+</div>
+</div></div>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="fragment">
+<p><strong>Forward problem:</strong> given <span class="math inline">\({\color{#B91C2E}{u(x)}}\)</span>, compute an integral. ✔ Easy.</p>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="fragment">
+<p><strong>Inverse problem:</strong> given the integral, find <span class="math inline">\({\color{#B91C2E}{u(x)}}\)</span>. 🤔</p>
+</div>
+</div></div>
+<div class="fragment">
+<p><strong>Quiz.</strong> Find two different functions on <span class="math inline">\([0,1]\)</span> whose integral is <span class="math inline">\(\tfrac12\)</span>.</p>
+</div>
+<aside class="notes">
+<p><strong>6:30–8:30 · 2 min.</strong> Each X-ray gives us one number: the integral of u along its path. Quiz answers: f=1/2, f=x, f=3x²/2, f=1−x, … infinitely many. So one X-ray along one line cannot tell us u(x) along that line: <strong>non-uniqueness</strong>. Same lesson as the cat shadow, now in calculus.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-boring-object-four-squares" class="slide level2 compact">
+<h2>A boring object: four squares</h2>
+<iframe class="demo" style="height:350px" src="pixels.html" title="Interactive four-pixel CT scanner">
+</iframe>
+<p>Each square has width 1 and its own constant <span class="math inline">\({\color{#B91C2E}{u_i}}\)</span>, so the integral along a ray <strong>splits into a sum</strong>. For the top row: <span class="math display">\[
+{\color{#0B5CAD}{\log\frac{I_0}{I}}}=\int_0^2 {\color{#B91C2E}{u(x)}}\,\mathrm{d}x=\int_0^1 {\color{#B91C2E}{u_1}}\,\mathrm{d}x+\int_1^2 {\color{#B91C2E}{u_2}}\,\mathrm{d}x={\color{#B91C2E}{u_1}}+{\color{#B91C2E}{u_2}} .
+\]</span></p>
+<aside class="notes">
+<p><strong>8:30–10:30 · 2 min.</strong> If u is constant in a square, one ray gives it immediately: u = log(I0/IL)/L — we “solved” tomography! Now split the square into four pixels, as in my old slides. Four rays (two rows, two columns) give four equations for four unknowns. Ask: is that enough?</p>
+<p>Move the slider: the picture changes, all four measurements stay the same. Ask them to explain why (adding +1, −1, −1, +1 never changes a row or column sum). Then add the diagonal ray: only the slider position 0 matches the measured value √2·3 ≈ 4.24 (the diagonal crosses each square over a length √2).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-same-thing-in-linear-algebra" class="slide level2 compact">
+<h2>The same thing in linear algebra</h2>
+<p><span class="math inline">\({\color{#0B5CAD}{d_i=\log(I_0/I_i)}}\)</span> is the measurement from ray <span class="math inline">\(i\)</span>: rays 1–2 <strong>rows</strong>, rays 3–4 <strong>columns</strong>.</p>
+<div class="columns">
+<div class="column" style="width:48%;">
+<p><span class="math display">\[
+\underbrace{\begin{pmatrix}1&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;1\\1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\end{pmatrix}}_{A}
+\underbrace{\begin{pmatrix}{\color{#B91C2E}{u_1}}\\{\color{#B91C2E}{u_2}}\\{\color{#B91C2E}{u_3}}\\{\color{#B91C2E}{u_4}}\end{pmatrix}}_{{\color{#B91C2E}{\mathbf u}}}
+=
+\underbrace{\begin{pmatrix}{\color{#0B5CAD}{d_1}}\\{\color{#0B5CAD}{d_2}}\\{\color{#0B5CAD}{d_3}}\\{\color{#0B5CAD}{d_4}}\end{pmatrix}}_{{\color{#0B5CAD}{\mathbf d}}}
+\]</span></p>
+<div class="fragment">
+<ul>
+<li>Row 1 + Row 2 = Row 3 + Row 4: rows <strong>linearly dependent</strong>, <span class="math inline">\(\det A=0\)</span>, no <span class="math inline">\(A^{-1}\)</span>.</li>
+<li>Null space <span class="math inline">\((1,-1,-1,1)^\top\)</span>: four measurements, only <strong>three</strong> pieces of information.</li>
+</ul>
+</div>
+</div><div class="column" style="width:52%;">
+<div class="fragment">
+<p>Ray 5, the <strong>diagonal</strong>, adds a fifth equation, i.e.&nbsp;a new row of <span class="math inline">\(A\)</span>: <span class="math display">\[
+\begin{pmatrix}1&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;1\\1&amp;0&amp;1&amp;0\\0&amp;1&amp;0&amp;1\\{\color{#B91C2E}{\sqrt2}}&amp;{\color{#B91C2E}{0}}&amp;{\color{#B91C2E}{0}}&amp;{\color{#B91C2E}{\sqrt2}}\end{pmatrix}
+\begin{pmatrix}{\color{#B91C2E}{u_1}}\\{\color{#B91C2E}{u_2}}\\{\color{#B91C2E}{u_3}}\\{\color{#B91C2E}{u_4}}\end{pmatrix}
+=
+\begin{pmatrix}{\color{#0B5CAD}{d_1}}\\{\color{#0B5CAD}{d_2}}\\{\color{#0B5CAD}{d_3}}\\{\color{#0B5CAD}{d_4}}\\{\color{#0B5CAD}{d_5}}\end{pmatrix}
+\]</span></p>
+<p>Now <span class="math inline">\(\operatorname{rank}=4\)</span>: <span class="math inline">\(\mathbf u\)</span> is <strong>unique</strong>. <span class="alert">Not <em>how many</em> measurements, but <em>which</em> ones.</span></p>
+</div>
+</div></div>
+<aside class="notes">
+<p><strong>10:30–12:00 · 1.5 min.</strong> The interactive puzzle is exactly a statement about the null space of A. Nice exercise to set: show det A = 0, find the null space. Then: which single extra ray restores uniqueness? (either diagonal). This is why scanners measure in many directions.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="a-real-scanner" class="slide level2 compact">
+<h2>A real scanner</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<ul>
+<li>A clinical CT slice can be <strong>512 × 512 ≈ 260,000</strong> unknowns, or more.</li>
+<li>Hundreds of directions × hundreds of detectors.</li>
+</ul>
+<div class="fragment">
+<p><span class="math inline">\(R{\color{#B91C2E}{\mathbf u}}={\color{#0B5CAD}{\mathbf d}},\)</span> where the <strong>huge, sparse</strong> matrix <span class="math inline">\(R\)</span> is the discretised <strong>Radon transform</strong>. Solving it is a job for numerical linear algebra and scientific computing.</p>
+</div>
+<p><span class="history">🕰 Radon (1917) proved that a function is determined by all its line integrals, 50 years before CT. Cormack only learned of it in 1972.</span></p>
+</div><div class="column" style="width:55%;">
+<p><img data-src="assets/ct/sinogram-to-slice-labelled.png" alt="A sinogram (the raw measurements) and the reconstructed CT slice"></p>
+<div class="sino-note">
+<p><strong>Sinogram</strong> = the raw data <span class="math inline">\({\color{#0B5CAD}{\log(I_0/I)}}\)</span> for every detector position <span class="math inline">\(s\)</span> and angle <span class="math inline">\(\theta\)</span>.</p>
+</div>
+</div></div>
+<aside class="notes">
+<p><strong>12:00–13:00 · 1 min.</strong> Scale up. Bigger images need more directions (2×2 needs 3; 3×3 needs 4: rows, columns, both diagonals). Sinogram: one row per angle; a single point in the body traces a sine curve as the scanner rotates, hence the name. You cannot invert A by hand. In practice there is a beautiful formula (Radon, 1917 — decades before CT existed) and fast algorithms. Let’s build a scanner and try it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="solving-the-equations-least-squares" class="slide level2 compact">
+<h2>Solving the equations: least squares</h2>
+<p><span class="math inline">\(R\)</span> is <strong>not square</strong> (rays ≠ pixels) and the data are noisy, so find the <span class="math inline">\({\color{#B91C2E}{\mathbf u}}\)</span> that <strong>fits best</strong>: <span class="math display">\[
+\min_{\mathbf u}\ \|R{\color{#B91C2E}{\mathbf u}}-{\color{#0B5CAD}{\mathbf d}}\|^2
+\quad\Longrightarrow\quad
+R^\top R\,{\color{#B91C2E}{\mathbf u}}=R^\top{\color{#0B5CAD}{\mathbf d}}\quad\text{(the normal equations).}
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="fragment">
+<p><strong>But: small errors in, big errors out.</strong><br>
+A two-number scanner: <span class="math inline">\(\;{\color{#B91C2E}{u_1}}={\color{#0B5CAD}{d_1}},\quad 0.01\,{\color{#B91C2E}{u_2}}={\color{#0B5CAD}{d_2}}\)</span>.</p>
+<ul>
+<li>True <span class="math inline">\({\color{#B91C2E}{\mathbf u}}=(1,1)\)</span> gives perfect data <span class="math inline">\({\color{#0B5CAD}{\mathbf d}}=(1,\,0.01)\)</span>.</li>
+<li>Error <span class="math inline">\(0.01\)</span> in each: <span class="math inline">\({\color{#0B5CAD}{\mathbf d}}=(1.01,\,0.02)\)</span>, a <strong>1%</strong> change.</li>
+<li>Solve: <span class="math inline">\({\color{#B91C2E}{\mathbf u}}=(1.01,\,2)\)</span>. <span class="math inline">\({\color{#B91C2E}{u_2}}\)</span> is <strong>100% wrong!</strong></li>
+</ul>
+</div>
+</div><div class="column" style="width:40%;">
+<div class="fragment">
+<div title="Well-posed (Hadamard, 1902)">
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Well-posed (Hadamard, 1902)</strong></p>
+</div>
+<div class="callout-content">
+<p>A problem is <em>well-posed</em> if a solution</p>
+<ul>
+<li><strong>exists</strong>,</li>
+<li>is <strong>unique</strong>,</li>
+<li>depends <strong>continuously</strong> on the data.</li>
+</ul>
+<p>CT with few directions fails <strong>uniqueness</strong>; CT with noise fails <strong>stability</strong>.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div>
+<aside class="notes">
+<p><strong>13:00–15:00 · 2 min.</strong> Each row of R is one ray, each column one pixel; the numbers of rays and pixels are chosen independently, so R is rectangular, and with noise the system is inconsistent. Least squares is the natural thing to do (for students who know regression: it is exactly the same idea). Setting the gradient of ||Ru − d||² to zero gives the normal equations. Then the problem: the two-number example. Why two numbers: with one number, u = d/a passes relative errors straight through; the problem appears because the noise is about the same size in every component of the data while the signal is tiny in the components the scanner barely sees. Here u_1 is seen clearly (factor 1) and u_2 barely (factor 0.01): a 1% change in the data becomes a 100% error in u_2. The diagonal entries play the role of the singular values of R; in CT they decay as the patterns get finer, so the noise in fine details is multiplied by huge numbers. Continuity fails: small data errors, large reconstruction errors. Say aloud: in CT, fine details are like u_2: the scanner barely sees them, so their noise is blown up.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="regularisation-tikhonov" class="slide level2 compact">
+<h2>Regularisation (Tikhonov)</h2>
+<p>To stop the noise being amplified, <strong>add a penalty</strong> to least squares: <span class="math display">\[
+{\color{#B91C2E}{\mathbf u_\lambda}}=\underset{\mathbf u}{\operatorname{argmin}}\Big\{\|R{\color{#B91C2E}{\mathbf u}}-{\color{#0B5CAD}{\mathbf d}}\|^2+\lambda\,\|{\color{#B91C2E}{\mathbf u}}\|^2\Big\},\qquad \lambda&gt;0 .
+\]</span></p>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="fragment">
+<p><strong>One number</strong> (calculus!): <span class="math display">\[
+J(u)=(R u-d)^2+\lambda u^2
+\]</span> and <span class="math inline">\(J'(u)=0\)</span> gives <span class="math display">\[
+u_\lambda=\frac{R^2}{R^2+\lambda}\cdot\frac{d}{R}.
+\]</span> <strong>Filter</strong> <span class="math inline">\(\approx1\)</span> if <span class="math inline">\(R^2\gg\lambda\)</span> (<strong>trust</strong> the data), <span class="math inline">\(\approx0\)</span> if <span class="math inline">\(R^2\ll\lambda\)</span> (<strong>ignore</strong> the noise).</p>
+</div>
+</div><div class="column" style="width:48%;">
+<div class="fragment">
+<p><strong>Matrices:</strong> the normal equations become <span class="math display">\[
+(R^\top R+\lambda I)\,\mathbf u_\lambda = R^\top \mathbf d ,
+\]</span> solvable for <strong>every</strong> <span class="math inline">\(\lambda&gt;0\)</span>.</p>
+<p><strong>Choosing <span class="math inline">\(\lambda\)</span>:</strong> too small → noisy, too large → blurry.</p>
+</div>
+<div class="fragment">
+<p><span class="alert">Regularisation = adding <strong>prior knowledge</strong>.</span></p>
+</div>
+</div></div>
+<aside class="notes">
+<p><strong>15:00–17:30 · 2.5 min.</strong> Tikhonov (1963). Derive the scalar formula live if the audience is comfortable: J’(u) = 2R(Ru − d) + 2λu = 0 (R is now just a number). The filter factor is the key idea: keep components the data see well, damp the ones they barely see. λ = 0 gives back plain least squares. Exercise for later: show that RᵀR + λI is invertible for λ &gt; 0 (x^T(RᵀR + λI)x = ||Rx||² + λ||x||² &gt; 0). The penalty λ||u||² is prior knowledge: “the answer should not be wildly large or rough”.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="build-your-own-ct-scanner" class="slide level2">
+<h2>Build your own CT scanner</h2>
+<iframe class="demo" style="height:545px" src="ct-scanner.html" title="Interactive CT scanner: sinogram and Tikhonov reconstruction">
+</iframe>
+<aside class="notes">
+<p><strong>17:30–20:30 · 3 min.</strong> Live demo. The reconstruction is always the Tikhonov solution; with λ = 0 it is plain least squares. The curve underneath shows the error against λ for the current data (red dot = current λ).</p>
+<ol type="1">
+<li>Keep the object hidden, noise 0, λ = 0. Press <strong>Scan</strong>: the sinogram builds row by row and the picture appears. Then tick “reveal it”.</li>
+<li>Drop <strong>Directions</strong> to 4, then 8, then 20: streaks. Too few measurements: non-uniqueness.</li>
+<li>Back to 90 directions. Switch <strong>Grid</strong> to 256 × 256 and raise <strong>Noise</strong> to 10%: the least-squares picture is drowned in noise (error about 180%). Finer grids can represent finer details, exactly the ones the data barely see, so the noise amplification grows; in the continuous limit it is unbounded (ill-posedness). (On 128 × 128 the effect is milder: a coarse grid is itself a crude regulariser.)</li>
+<li>Drag <strong>Regularisation λ</strong> slowly to the right: the noise melts away and the error curve drops to about 40% around λ ≈ 10⁻³; keep going and the picture becomes an over-smoothed blur and the error rises again. Too little prior: noise. Too much prior: blur.</li>
+<li>Optional: switch <strong>Penalty</strong> to “size λ‖u‖²” (the penalty on slide 12). It also works, but less well (best about 45%): shrinking everything is a weaker prior than “the picture is not rough”. Choosing the penalty is choosing your prior knowledge.</li>
+<li>For the curious: the demo does not form R. With all angles, RᵀR acts in Fourier space as division by the frequency |ω|, so least squares (λ = 0) is computed by <em>filtered back-projection</em> (filter each sinogram row with the ramp |ω|, then smear it back along the rays). Tikhonov softens the ramp: |ω|/(1 + λ’|ω|) for the size penalty, |ω|/(1 + λ’|ω|³) for the roughness penalty.</li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="inverse-problems-a-branch-of-mathematics" class="slide level2 compact">
+<h2>Inverse problems: a branch of mathematics</h2>
+<p>What we are really solving is an <strong>integral equation</strong>: one measurement for every line <span class="math inline">\((s,\theta)\)</span>, <span class="math display">\[
+{\color{#0B5CAD}{d(s,\theta)}}=\int_{\text{line}(s,\theta)} {\color{#B91C2E}{u(x,y)}}\,\mathrm{d}\ell ,
+\qquad\text{in short}\qquad {\color{#0B5CAD}{d}}=\mathcal G\,{\color{#B91C2E}{u}} .
+\]</span> <span class="math inline">\(R{\color{#B91C2E}{\mathbf u}}={\color{#0B5CAD}{\mathbf d}}\)</span> is its <strong>discretised</strong> version. Equations like this are ill-posed, and the finer we discretise, the more the noise is amplified (the Grid menu).</p>
+<div class="fragment">
+<p>Understanding when such problems can be solved, and how to stabilise them, grew into a field of its own: <strong>Inverse Problems</strong>.</p>
+<div class="timeline" style="grid-template-columns:repeat(4,1fr); font-size:0.66em">
+<div>
+<b>1902</b>Hadamard: well-posed problems
+</div>
+<div>
+<b>1917</b>Radon: a function from its line integrals
+</div>
+<div>
+<b>1963</b>Tikhonov: regularisation
+</div>
+<div>
+<b>2010</b>Stuart: Bayesian inverse problems on function space
+</div>
+</div>
+</div>
+<aside class="notes">
+<p><strong>20:30–21:30 · 1 min.</strong> Step back from the demo. The matrix R is only an approximation: the real measurements are line integrals of a function, so the problem is an integral equation (a Fredholm equation of the first kind; for CT, the Radon transform). We write it as d = G u, the notation we keep for the rest of the talk: G maps the unknown to the data. Integral equations of the first kind smooth things out, so inverting them is ill-posed; the Grid menu showed it: finer discretisation, stronger noise amplification. Studying existence, uniqueness, stability and regularisation of such problems became the mathematical field of Inverse Problems. Tikhonov’s 1963 regularisation paper was precisely about first-kind integral equations, and he motivated the field with geophysical problems (finding the structure of the Earth from measured fields). The journal Inverse Problems (Institute of Physics) started in 1985. More dates if asked: Tikhonov on stability (1943), Franklin’s statistical view (1970), first CT scan of a patient (1971), Lehtinen, Päivärinta &amp; Somersalo, Bayes for functions (1989). A. N. Tikhonov (1906–1993) was a geophysicist too: he co-invented magnetotellurics (1950), and his group built the first Soviet CT scanner.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="beyond-straight-lines" class="title-slide slide level1 center" data-background-color="#10263B">
+<h1>Beyond straight lines</h1>
+
+</section>
+<section id="inverse-problems-are-everywhere" class="slide level2">
+<h2>Inverse problems are everywhere</h2>
+<div class="gallery">
+<figure>
+<img src="assets/gallery/mri.jpg" alt="MRI brain images">
+<figcaption>
+MRI
+</figcaption>
+</figure>
+<figure>
+<img src="assets/gallery/ultrasound.jpg" alt="Ultrasound image">
+<figcaption>
+Ultrasound
+</figcaption>
+</figure>
+<figure>
+<img src="assets/gallery/mre.jpg" alt="Magnetic resonance elastography of a liver">
+<figcaption>
+Elastography (tissue stiffness)
+</figcaption>
+</figure>
+<figure>
+<img src="assets/gallery/gpr.jpg" alt="Ground-penetrating radar data">
+<figcaption>
+Near-surface geophysics
+</figcaption>
+</figure>
+<figure>
+<img src="assets/gallery/astronomy.jpg" alt="A spiral galaxy">
+<figcaption>
+Astronomy
+</figcaption>
+</figure>
+<figure>
+<img src="assets/gallery/climate.jpg" alt="Global ocean temperature model">
+<figcaption>
+Weather and climate
+</figcaption>
+</figure>
+<figure>
+<img src="assets/gallery/cardiac.jpg" alt="Patient-specific heart models">
+<figcaption>
+Cardiac models
+</figcaption>
+</figure>
+<figure>
+<img src="assets/gallery/composite.jpg" alt="Layered composite material">
+<figcaption>
+Composites manufacturing
+</figcaption>
+</figure>
+</div>
+<aside class="notes">
+<p><strong>21:30–22:00 · 0.5 min.</strong> Quick tour; don’t stop on each. In most of these, the physics is not a straight-line integral but a <strong>partial differential equation</strong> (PDE): waves, diffusion, electrical current, fluid flow. That changes one thing: the forward problem becomes expensive.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="when-the-physics-is-a-pde" class="slide level2 compact">
+<h2>When the physics is a PDE</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><a href="assets/ert-schematic.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="assets/ert-schematic.png" alt="Electrical resistivity tomography: electrodes on a hillside and a reconstructed resistivity image underground"></a></p>
+</div><div class="column" style="width:50%;">
+<p><strong>Looking underground:</strong> inject current, measure voltages, infer the conductivity <span class="math inline">\({\color{#B91C2E}{u(x)}}\)</span>.</p>
+<p>Current <strong>spreads out</strong> (no straight lines). Ohm’s law + conservation of charge: <span class="math display">\[
+\nabla\cdot\big({\color{#B91C2E}{u(x)}}\,\nabla v\big)=0
+\]</span></p>
+<div class="fragment">
+<ul>
+<li><strong>CT:</strong> <span class="math inline">\(\;{\color{#0B5CAD}{\mathbf d}}=R\,{\color{#B91C2E}{\mathbf u}}\)</span>, multiply by a matrix.</li>
+<li><strong>ERT:</strong> <span class="math inline">\(\;{\color{#0B5CAD}{\mathbf d}}=\mathcal G({\color{#B91C2E}{\mathbf u}})\)</span>, where <span class="math inline">\(\mathcal G\)</span> = solve the PDE, read the voltages.</li>
+</ul>
+</div>
+</div></div>
+<div class="fragment">
+<p><span class="alert">Same idea: unknowns in, predicted measurements out. But each evaluation of <span class="math inline">\(\mathcal G\)</span> means <strong>solving a PDE on a computer</strong>: seconds, minutes or hours.</span></p>
+</div>
+<aside class="notes">
+<p><strong>22:00–23:30 · 1.5 min.</strong> Electrical resistivity tomography (ERT). Current follows curved paths, not straight lines, so instead of integrals along lines we have Ohm’s law plus conservation of charge: the divergence equation. v is the voltage; the conductivity u(x) is what we want (we keep the letter u for the unknown throughout). Build G from CT: there the forward map was a matrix, d = R u. Here it is ‘solve the PDE and read off the voltages’, written d = G(u). It is no longer a matrix (not even linear), and every evaluation is a computer simulation. Real data also contain noise; that comes up with ensembles on the next slide. Remember this equation — it comes back in the composites story and in INSIGHT.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="from-one-answer-to-many-the-bayesian-view" class="slide level2 compact">
+<h2>From one answer to many: the Bayesian view</h2>
+<p>Treat the unknown as <strong>random</strong> and ask: <em>how probable is each</em> <span class="math inline">\({\color{#B91C2E}{\mathbf u}}\)</span> <em>given the data?</em></p>
+<p><span class="math display">\[
+\underbrace{\pi({\color{#B91C2E}{\mathbf u}}\mid {\color{#0B5CAD}{\mathbf d}})}_{\text{posterior}}\;\propto\;
+\underbrace{\exp\!\Big(-\tfrac{1}{2\gamma^2}\|{\color{#0B5CAD}{\mathbf d}}-\mathcal G({\color{#B91C2E}{\mathbf u}})\|^2\Big)}_{\text{likelihood: does it fit the data?}}\;
+\underbrace{\exp\!\Big(-\tfrac{\lambda}{2\gamma^2}\|{\color{#B91C2E}{\mathbf u}}\|^2\Big)}_{\text{prior: is it plausible?}}
+\]</span></p>
+<p><span class="center-line"><strong>posterior ∝ likelihood × prior</strong></span></p>
+<div class="columns">
+<div class="column" style="width:52%;">
+<div class="fragment">
+<ul>
+<li><strong>Most probable</strong> <span class="math inline">\({\color{#B91C2E}{\mathbf u}}\)</span> = the <strong>Tikhonov</strong> solution.</li>
+<li>Much more: <strong>averages</strong>, <strong>error bars</strong>, <strong>probability</strong> of an anomaly.</li>
+<li><span class="math inline">\({\color{#B91C2E}{u(x)}}\)</span> is a <strong>function</strong>: the prior is a distribution on functions.</li>
+</ul>
+</div>
+</div><div class="column" style="width:48%;">
+<div class="fragment">
+<p><a href="assets/ert/prior-random-functions.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img data-src="assets/ert/prior-random-functions.jpg" style="width:75.0%" alt="Twelve random functions drawn from Gaussian random field priors with increasing smoothness from left to right"></a></p>
+<p><span class="small-text">Random functions from a prior.</span></p>
+</div>
+<p><span class="history">🕰 Bayes (1763). For functions: Lehtinen, Päivärinta &amp; Somersalo (1989); Stuart (2010).</span></p>
+</div></div>
+<aside class="notes">
+<p><strong>23:30–25:30 · 2 min.</strong> gamma is the noise level (Gaussian noise). Take logs: −log π = J(u)/(2γ²) + const, so the maximiser of π (the MAP estimate) is the Tikhonov minimiser; the regularisation term is now a prior, what we believe before seeing data. The payoff: a whole distribution, so averages, error bars, probabilities. The unknown in CT, ERT or RTM is a function; the pixels are our choice, and refining the grid should give a better answer, not a broken one. So the prior is a distribution on functions, here Gaussian random fields (Matérn family), smoother to the right: choosing the smoothness and length scale is the probabilistic version of choosing the Tikhonov penalty. (If asked: in infinite dimensions there is no volume to define a density, so Bayes’ theorem is written as the density of the posterior relative to the prior, dμ^d/dμ0 ∝ exp(−||d − G(u)||²/2γ²).) History: Franklin (1970) treated ill-posed problems statistically; Tarantola and Valette (1982) in geophysics; Mandelbaum (1984) and Lehtinen, Päivärinta and Somersalo (1989) gave the posterior for Gaussian random functions; Kaipio and Somersalo’s book (2005) made it computational; Stuart’s Acta Numerica article (2010) gave a general framework for nonlinear PDE problems on function space, with algorithms that work under mesh refinement. The catch: to get averages and probabilities we need samples from this distribution, and every sample costs a PDE solve. Next slide: why that is hard.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="why-sampling-in-high-dimensions-is-hard" class="slide level2">
+<h2>Why sampling in high dimensions is hard</h2>
+<iframe class="demo" style="height:468px" src="sampling.html" title="Interactive: a random walk (Metropolis) sampler as the number of unknowns grows">
+</iframe>
+<p><span class="history">🕰 The Metropolis algorithm: Metropolis, the Rosenbluths and the Tellers (1953), Los Alamos; Hastings (1970). Samplers that work on functions, and so survive grid refinement: Cotter, Roberts, Stuart &amp; White (2013).</span></p>
+<aside class="notes">
+<p><strong>25:30–27:30 · 2 min.</strong> <strong>The example</strong> (a made-up toy, not real data): the posterior is a Gaussian in d unknowns. Unknowns 1 and 2, the only ones we draw, form the tilted blue ellipse; every other unknown is pinned down by the data to about a third of its prior range (standard deviation 0.3 against 1). The dashed circle is the prior. Only d changes; the shape of the problem stays the same.</p>
+<p><strong>The rule</strong> (Metropolis random walk): from the current point, take a random step in every unknown at once. If the new point fits better (higher posterior), move there; if worse, move only with probability posterior(new)/posterior(old). Each step needs one model run, i.e.&nbsp;one PDE solve in a real problem.</p>
+<ol type="1">
+<li>d = 2: press <strong>Walk</strong>. The walker heads into the ellipse and wanders around it; about 30% of steps are accepted. Its path traces out the good answers: this is sampling working.</li>
+<li>Move d to about 50 and press <strong>Walk</strong>: only about 3% of steps are accepted and the walker barely moves. To be accepted, a step has to stay inside the narrow good region in all 50 directions at once, which almost never happens.</li>
+<li>Optional: reduce <strong>Step size</strong>. More steps are accepted, but each one is tiny, so the walker crawls and needs far more model runs to explore. (Theory: the step must shrink like 1/√d, so the cost grows with d.)</li>
+<li>Link to the previous slide: increasing d is like refining the grid. The plain random walk is not defined for functions, so it gets worse and worse as the grid is refined; samplers designed on function space (e.g.&nbsp;the preconditioned Crank–Nicolson method, which proposes moves using the prior: Cotter, Roberts, Stuart &amp; White 2013) keep working as the grid is refined.</li>
+<li>Message: a real ERT or RTM problem has thousands of unknowns and each step is a PDE solve. Better samplers, and approximations such as ensemble methods (next slide), are a research field in their own right — and making each model run cheaper is where AI comes in later.</li>
+</ol>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="uncertainty-in-ert-ensemble-methods" class="slide level2 compact">
+<h2>Uncertainty in ERT: ensemble methods</h2>
+<p><img data-src="assets/ert/ert3d-eki.jpg" style="width:72.0%" alt="Ground truth anomaly, inferred mean, probability of anomaly and variance from an ensemble method"></p>
+<div class="fragment">
+<p><strong>Ensemble Kalman inversion</strong> (a method I work on):</p>
+<ol type="1">
+<li>Start with <span class="math inline">\(J\)</span> guesses drawn from the prior.</li>
+<li>Run the physics <span class="math inline">\(\mathcal G\)</span> for <strong>every</strong> guess.</li>
+<li>Nudge all guesses towards the data together (no accept/reject); repeat.</li>
+</ol>
+</div>
+<p><span class="history">🕰 Kalman filter (1960, used to navigate Apollo) → ensemble Kalman filter for weather forecasting (Evensen, 1994) → ensemble Kalman inversion (Iglesias, Law &amp; Stuart, 2013).</span></p>
+<aside class="notes">
+<p><strong>27:30–28:30 · 1 min.</strong> Move a whole ensemble of plausible pictures towards the data at once; from it we get the average, the probability of an anomaly at each point, and how uncertain we are. Synthetic 3D ERT test: true anomaly, mean of the ensemble, probability of anomaly, and variance. The probability and variance pictures say where we should and should not trust the map.</p>
+<p>EKI was developed for weather forecasting (data assimilation); I adapted it to inverse problems. The “nudge” is a regression step: for those who know it, u_j ← u_j + C<sup>{uG}(C</sup>{GG}+Γ)^{-1}(d − G(u_j)). The point to stress: step 2 runs the expensive PDE solver J times per iteration. With J = 5000 and 12 iterations that’s 60,000 PDE solves. Hold that thought.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="inside-a-mould-composites" class="title-slide slide level1 center" data-background-color="#10263B">
+<h1>Inside a mould: composites</h1>
+
+</section>
+<section id="composite-materials" class="slide level2">
+<h2>Composite materials</h2>
+<div class="columns">
+<div class="column" style="width:45%;">
+<p><strong>Strong fibres</strong> (carbon, glass) + <strong>resin</strong> that glues them together: light, strong, stiff.</p>
+<p><img data-src="assets/rtm/b787.jpg" alt="Boeing 787: about 50% of the structure by weight is composite"></p>
+<p><span class="caption">About <strong>50%</strong> of a Boeing 787’s structure (by weight) is composite.</span></p>
+</div><div class="column" style="width:55%;">
+<p><strong>Watching resin fill a mould:</strong></p>
+<video class="rtm-video" src="assets/rtm/rtm-injection.mp4" controls="" muted="" loop="" playsinline="" data-autoplay=""></video>
+<p><span class="caption">Resin Transfer Moulding: fibres in a mould, then inject resin. Lab experiment, Composites Group, Nottingham (2× speed).</span></p>
+</div></div>
+<aside class="notes">
+<p><strong>28:30–29:30 · 1 min.</strong> Planes, cars, wind turbine blades. Then play the video: resin enters from the left; watch the front. RTM is a common way to make composite parts. The fibre “preform” is a porous material and resin must fill all of it before it starts to cure.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="characterising-material-defects" class="slide level2">
+<h2>Characterising material defects</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><img data-src="assets/rtm/defect-dry-spot.jpg" alt="Dry spot defect in a composite panel" height="330"> <span class="small-text">Dry spots</span></p>
+</div><div class="column" style="width:50%;">
+<p><img data-src="assets/rtm/defect-race-tracking.jpg" alt="Race-tracking along the edge of a mould" height="330"> <span class="small-text">Race-tracking at edges</span></p>
+</div></div>
+<p><strong>Inverse problem:</strong> use <strong>pressure sensors</strong> to infer the hidden properties of the fibres, while the part is being made.</p>
+<aside class="notes">
+<p><strong>29:30–30:00 · 0.5 min.</strong> In a real (closed, opaque) mould we cannot see the resin. In the video the front was not straight: the fibres are not uniform. Where they are packed more densely the resin slows; gaps at the edges let it race ahead (race-tracking). If resin surrounds a region before it fills, you get a dry spot — a scrapped part. Goal: detect this from pressure sensors in time to react (active control).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="the-maths-darcys-law-and-a-moving-boundary" class="slide level2 compact">
+<h2>The maths: Darcy’s law and a moving boundary</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Resin flows down pressure gradients (Darcy’s law):</p>
+<p><span class="math display">\[
+\mathbf q=-\frac{{\color{#B91C2E}{K(x)}}}{\mu}\nabla p,
+\qquad
+\nabla\cdot\mathbf q = 0 \;\;\text{in } \Omega(t)
+\]</span></p>
+<p><span class="math display">\[
+\Longrightarrow\;\nabla\cdot\Big(\frac{{\color{#B91C2E}{K(x)}}}{\mu}\nabla p\Big)=0 .
+\]</span></p>
+<div class="fragment">
+<p><span class="alert">Unknown: permeability <span class="math inline">\({\color{#B91C2E}{K(x)}}\)</span> and porosity <span class="math inline">\({\color{#B91C2E}{\phi(x)}}\)</span>. Data: pressure at sensors over time.</span></p>
+</div>
+</div><div class="column" style="width:45%;">
+<p><img data-src="assets/rtm/resin-domain.png" alt="Resin-filled region Omega(t) with moving front, inlet pressure on the left and outlet on the right"></p>
+</div></div>
+<aside class="notes">
+<p><strong>30:00–31:00 · 1 min.</strong> K: how easily resin moves through the fibres. mu here is the resin viscosity. Point out the identical structure to the ERT equation — the same mathematics serves geophysics and manufacturing. The extra difficulty: the resin region Ω(t) grows, with the front moving at speed q·n/φ (φ is the porosity), so this is a free (moving) boundary problem, so every forward solve is a time-dependent simulation. That’s why it’s expensive.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="finding-hidden-defects-from-pressure-data" class="slide level2">
+<h2>Finding hidden defects from pressure data</h2>
+<p><img data-src="assets/rtm/synthetic-logK.png" style="width:100.0%" alt="True permeability with a disc and a bar defect and race-tracking channels; prior; and ensemble reconstructions with 500, 1000 and 5000 members, which recover the defects"></p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<ul>
+<li>Left: the <strong>truth</strong> (hidden): a disc, a bar and fast edge channels.</li>
+<li>Right: what EKI recovers from <strong>100 pressure sensors</strong>.</li>
+</ul>
+</div><div class="column" style="width:45%;">
+<div class="fragment">
+<p><span class="alert">The catch: <span class="math inline">\(J=5000\)</span> guesses × 12 iterations = <strong>60,000 simulations</strong>. ≈ <strong>160 minutes</strong> on 90 CPU cores.</span></p>
+<p>Too slow to act <strong>while the resin is still flowing</strong>.</p>
+</div>
+</div></div>
+<aside class="notes">
+<p><strong>31:00–32:00 · 1 min.</strong> Synthetic test: we invent a truth, simulate noisy data, and check we recover it. It works — defects and race-tracking channels are found. But 2.7 hours is far longer than an injection (about a minute in the lab). So the bottleneck is not the maths of inversion, it is the cost of running the forward model tens of thousands of times.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="making-it-faster-with-ai" class="title-slide slide level1 center" data-background-color="#10263B">
+<h1>Making it faster with AI</h1>
+
+</section>
+<section id="the-plan-an-emulator-of-the-forward-map" class="slide level2 compact">
+<h2>The plan: an emulator of the forward map</h2>
+<p>EKI calls the PDE solver <span class="math inline">\(\mathcal G\)</span> <strong>60,000 times</strong>. Replace it by a fast approximation <span class="math inline">\(\mathcal G_\theta\approx\mathcal G\)</span>, an <strong>emulator</strong>.</p>
+<div class="emu">
+<div class="emu-row">
+<div class="emu-box in">
+material <span class="math inline">\({\color{#B91C2E}{u}}\)</span><br><small>permeability, porosity</small>
+</div>
+<div class="emu-arrow">
+→
+</div>
+<div class="emu-box slow">
+PDE solver <span class="math inline">\(\mathcal G\)</span><br><small>moving-boundary simulation<br>60,000 runs ≈ 160 min</small>
+</div>
+<div class="emu-arrow">
+→
+</div>
+<div class="emu-box out">
+pressure <span class="math inline">\(p(x,t)\)</span><br><small>and resin front</small>
+</div>
+</div>
+<div class="emu-row fragment">
+<div class="emu-box in">
+material <span class="math inline">\({\color{#B91C2E}{u}}\)</span>
+</div>
+<div class="emu-arrow">
+→
+</div>
+<div class="emu-box fast">
+neural network <span class="math inline">\(\mathcal G_\theta\)</span><br><small>almost instant</small>
+</div>
+<div class="emu-arrow">
+→
+</div>
+<div class="emu-box out">
+≈ pressure, front
+</div>
+</div>
+</div>
+<div class="fragment">
+<p><strong>Function in, function out:</strong> a <em>neural operator</em>, learned from examples drawn from the prior.</p>
+</div>
+<aside class="notes">
+<p><strong>32:00–32:30 · 0.5 min.</strong> Recap the bottleneck from the previous slide: the inversion itself is cheap; what costs is running the forward model G tens of thousands of times. The idea: build a fast approximation G_θ (an emulator, or surrogate) and use it inside EKI in place of G. θ are the network’s adjustable parameters. Two requirements: (1) the input and output are functions (a permeability map; a pressure field in space and time), so we need a network that maps functions to functions; (2) it must be accurate wherever the inversion looks, which is where the prior puts its mass: so we train it on materials drawn from the prior.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="learning-from-inputoutput-pairs" class="slide level2 compact">
+<h2>Learning from input–output pairs</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<p><strong>1. Inputs:</strong> draw <span class="math inline">\(N\)</span> random materials from the prior, <span class="math inline">\({\color{#B91C2E}{u}}^{(1)},\dots,{\color{#B91C2E}{u}}^{(N)}\)</span>.</p>
+<p><strong>2. Outputs:</strong> run the PDE solver <strong>once</strong> for each: <span class="math inline">\(\mathcal G({\color{#B91C2E}{u}}^{(j)})\)</span>.</p>
+<p><strong>3. Train:</strong> choose the network parameters <span class="math inline">\(\theta\)</span> to fit the pairs: <span class="math display">\[
+\min_{\theta}\ \frac1N\sum_{j=1}^{N}\big\|\mathcal G({\color{#B91C2E}{u}}^{(j)})-\mathcal G_\theta({\color{#B91C2E}{u}}^{(j)})\big\|^2
+\]</span> <span class="small-text" style="text-align:left">Least squares again, but now the unknowns are <span class="math inline">\(\theta\)</span>.</span></p>
+<p><strong>4. Test</strong> on pairs it has <strong>never seen</strong>.</p>
+</div><div class="column" style="width:50%;">
+<p><img data-src="assets/rtm/prior-samples-logK.png" alt="Six random permeability maps drawn from the prior"> <span class="small-text">Inputs: random materials (permeability)</span></p>
+<p><img data-src="assets/rtm/solver-output-row.png" alt="Pressure field computed by the PDE solver at five times for one material"> <span class="small-text">Output for one of them: pressure at five times</span></p>
+<div class="fragment">
+<p><span class="alert"><strong>Offline, once:</strong> 40,000 simulations (≈ 2 h on 90 cores) + ≈ 13 h training on 3 GPUs.<br><strong>Online, every inversion:</strong> only the fast emulator.</span></p>
+</div>
+</div></div>
+<aside class="notes">
+<p><strong>32:30–34:00 · 1.5 min.</strong> This is supervised learning, explained as maths the audience knows. Step 1: sample inputs from the prior (the same prior EKI starts from), so the training set covers what the inversion will explore. Step 2: the expensive part, done once: one simulation per input. Step 3: training is an optimisation problem, a (nonlinear) least-squares fit of the network’s parameters θ (about 10^8 of them) to 40,000 input–output pairs (36,000 for training, 4,000 held back for validation), solved by stochastic gradient descent. Note the parallel with the start of the talk: there we fitted u to data d; here we fit θ to simulations. Step 4: test on held-out pairs, like an exam on questions not seen in revision. The cost is paid upfront (offline); afterwards each prediction is almost free (online), which is what makes 60,000 calls affordable.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="which-network-deeponet" class="slide level2 compact">
+<h2>Which network? DeepONet</h2>
+<p>How do we build a network that takes a <strong>function</strong> in and gives a <strong>function</strong> out?</p>
+<div class="fragment">
+<p><strong>You have seen this before.</strong> Heat equation, separation of variables: <span class="math display">\[
+u(x,t)=\sum_{k=1}^{\infty} \underbrace{c_k}_{\text{from the initial data}}\;\underbrace{e^{-k^2t}\sin(kx)}_{\text{fixed basis functions}}
+\]</span></p>
+</div>
+<div class="fragment">
+<p><strong>DeepONet</strong> (Lu et al., 2021) <strong>learns both</strong> the coefficients and the basis: <span class="math display">\[
+p(x,t)\approx\sum_{k=1}^{r} \underbrace{b_k({\color{#B91C2E}{K,\phi}})}_{\text{branch network}}\;\underbrace{\tau_k(x,t)}_{\text{trunk network}}
+\]</span></p>
+</div>
+<p><span class="history">🕰 Neural networks can approximate operators (Chen &amp; Chen, 1995); DeepONet (Lu, Jin, Pang, Zhang &amp; Karniadakis, 2021) made it practical.</span></p>
+<aside class="notes">
+<p><strong>34:00–35:30 · 1.5 min.</strong> In a second-year PDE course you write the solution as coefficients times basis functions; the coefficients depend on the input (the initial condition) through an integral formula. A DeepONet keeps exactly that structure but learns the coefficient map (branch network, fed the material properties) and the basis functions (trunk network, fed the point x and time t) from the training pairs. In our version the branch is a convolutional network (as in image recognition) reading the permeability and porosity maps, and the network also outputs the resin front (a “filling factor”). Full architecture in the research talk.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="training-and-testing" class="slide level2 compact">
+<h2>Training and testing</h2>
+<div class="columns">
+<div class="column" style="width:62%;">
+<p><a href="assets/rtm/test-prediction.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img data-src="assets/rtm/test-prediction.jpg" alt="For a material not used in training: pressure from the PDE solver (top), from the DeepONet (middle) and their difference (bottom), at five times"></a> <span class="small-text">A material it has <strong>never seen</strong>. Top: PDE solver. Middle: DeepONet. Bottom: difference. Click to enlarge.</span></p>
+</div><div class="column" style="width:38%;">
+<ul>
+<li><strong>40,000</strong> input–output pairs.</li>
+<li>About <strong>10⁸</strong> parameters θ.</li>
+<li>≈ <strong>13 hours</strong> of training on 3 GPUs, <strong>done once</strong>.</li>
+<li>Error on unseen cases: pressure <strong>≈ 1%</strong>, resin front <strong>≈ 4%</strong>.</li>
+</ul>
+<div class="fragment">
+<p><span class="alert">During manufacture, each prediction is almost instant.</span></p>
+</div>
+</div></div>
+<aside class="notes">
+<p><strong>35:30–36:30 · 1 min.</strong> One held-out test case: the top row is the PDE solver, the middle row the DeepONet, the bottom row the absolute difference (note its much smaller colour scale). The front shape and pressure are reproduced closely. Errors are relative L² errors on held-out simulations for the adopted model (40,000 samples, 450 epochs, 13.2 h on 3 NVIDIA L40 GPUs; generating the data took about 1.8 h on 90 cores): 1.19% ± 0.71% for pressure and 3.73% ± 1.83% for the filling factor (resin front). The front is harder because it is a sharp jump: a small shift gives a large L² error. With only 10,000 samples training takes 3.6 h but the pressure error doubles (2.2%). More data, better emulator, longer training: a real trade-off. Testing on unseen data is the exam; an average score can hide failures, so we also check difficult cases.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="putting-it-together-eki-with-the-emulator" class="slide level2 compact">
+<h2>Putting it together: EKI with the emulator</h2>
+<p>Back to the inverse problem: <strong>pressure sensors</strong> in the mould give data <span class="math inline">\(d\)</span>; we want the material <span class="math inline">\({\color{#B91C2E}{u}}\)</span>.</p>
+<div class="emu">
+<div class="emu-row">
+<div class="emu-box in">
+data <span class="math inline">\(d\)</span><br><small>pressure sensors<br>during injection</small>
+</div>
+<div class="emu-arrow">
+→
+</div>
+<div class="emu-box fast">
+EKI with <span class="math inline">\(\mathcal G_\theta\)</span> in place of <span class="math inline">\(\mathcal G\)</span><br><small><span class="math inline">\(J=5000\)</span> guesses from the prior,<br>each run through the emulator, nudged towards <span class="math inline">\(d\)</span></small>
+</div>
+<div class="emu-arrow">
+→
+</div>
+<div class="emu-box out">
+material <span class="math inline">\({\color{#B91C2E}{u}}\)</span><br><small>average + uncertainty<br>(hidden defects)</small>
+</div>
+</div>
+</div>
+<div class="fragment">
+<ul>
+<li><strong>Same algorithm</strong> as before: only the forward map has changed.</li>
+<li>Then <strong>predict</strong>: feed the inferred material back into the emulator to forecast how the resin will flow.</li>
+<li>Two questions: <strong>how fast</strong> is it, and <strong>is it right</strong>?</li>
+</ul>
+</div>
+<aside class="notes">
+<p><strong>36:30–37:30 · 1 min.</strong> Close the loop. The emulator was trained once, offline. Now an injection happens: sensors record pressure, and we run exactly the EKI from the ERT part (ensemble of guesses from the prior, run the forward map for each, nudge towards the data, repeat), except that each forward run is the DeepONet rather than the PDE solver. The output is an ensemble of materials: its average is our picture of the permeability (where the defects are) and its spread tells us how sure we are. With the inferred material, the emulator also predicts the resin flow, which we can check against something the inversion never saw: the camera. Next two slides answer: how fast, and is it right.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="how-fast-from-hours-to-seconds" class="slide level2">
+<h2>How fast? From hours to seconds</h2>
+<div class="columns">
+<div class="column" style="width:50%;">
+<div class="metric-box">
+<div class="metric-label">
+Full physics model
+</div>
+<div class="metric">
+160 min
+</div>
+<div class="metric-sub">
+90 CPU cores
+</div>
+</div>
+</div><div class="column" style="width:50%;">
+<div class="metric-box accent">
+<div class="metric-label">
+DeepONet + EKI
+</div>
+<div class="metric">
+84 s
+</div>
+<div class="metric-sub">
+20 CPU cores + 1 GPU
+</div>
+</div>
+</div></div>
+<div class="fragment">
+<p><strong>Real lab experiments:</strong> each inversion in <strong>under 42 s</strong>.</p>
+<p><img data-src="assets/rtm/lab-logK.png" style="width:80.0%" alt="Inferred permeability for four lab experiments, revealing a low-permeability disc and race-tracking channels"></p>
+</div>
+<p><span class="caption">Synthetic benchmark (100 sensors, <span class="math inline">\(J=5000\)</span>); excludes the one-off training cost. Iglesias et al., <em>CMAME</em> (2026).</span></p>
+<aside class="notes">
+<p><strong>37:30–38:30 · 1 min.</strong> Roughly two orders of magnitude (9,614 s vs 84 s, Table 4 of the paper, 40,000-sample model; the 10,000-sample model is faster still, 52 s, but less accurate). Be honest: the comparison uses different hardware and the AI version also converged in fewer iterations; and we paid about 15 hours upfront (1.8 h of simulations + 13.2 h of training), roughly the cost of five or six full inversions. That pays off because the same emulator is reused for every new part and every sensor layout. But the online cost now fits inside a real injection, which opens the door to <strong>active control</strong> — adjusting the injection while it happens. The bottom figure: four lab experiments; white outlines show the intentionally placed features (disc, edge channels) and the inversion finds them.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="is-it-right-check-with-the-camera" class="slide level2">
+<h2>Is it right? Check with the camera</h2>
+<p><img data-src="assets/rtm/real-vs-predicted.jpg" style="width:100.0%" alt="Top row: photographs of the real resin front at times 1 to 55 seconds. Middle row: predicted front. Bottom row: predicted pressure"></p>
+<p><span class="caption">Top: camera. Middle: <strong>predicted</strong> resin front. Bottom: <strong>predicted</strong> pressure. Predictions from the DeepONet with properties inferred from <strong>pressure sensors only</strong>.</span></p>
+<aside class="notes">
+<p><strong>38:30–39:30 · 1 min.</strong> We now take the material inferred from the pressure sensors (previous slide) and run the emulator forward to predict how the resin fills the mould. Lab experiment 4 from the paper: race-tracking at the edge and a low-permeability disc. The camera was not used in the inversion, only the pressure sensors. The predicted front reproduces the shape of the real one, including the fast edge.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="current-project-insight" class="title-slide slide level1 center" data-background-color="#10263B">
+<h1>Current project: INSIGHT</h1>
+
+</section>
+<section id="insight-watching-landslides-from-the-inside" class="slide level2 compact">
+<h2>INSIGHT: watching landslides from the inside</h2>
+<div class="columns">
+<div class="column" style="width:52%;">
+<p><strong>Intelligent Subsurface Imaging for GeoHazard Tracking</strong> (NERC)</p>
+<p><span class="small-text" style="text-align:left">Nottingham (Maths) · British Geological Survey · UKCEH · Lancaster University</span></p>
+<ul>
+<li><strong>Aim:</strong> an <strong>early warning system</strong> for landslides.</li>
+<li>Landslides are triggered by <strong>water</strong>; wet ground conducts better.</li>
+<li><strong>Hollin Hill</strong> (N. Yorkshire): an <strong>active</strong> landslide, monitored by a permanent <strong>3D ERT</strong> array.</li>
+</ul>
+</div><div class="column" style="width:48%;">
+<p><a href="assets/insight/hollin-hill-3d-ert.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img data-src="assets/insight/hollin-hill-3d-ert.png" alt="Hollin Hill: (a) electrode layout over the landslide with surface resistivity; (b) 3D resistivity model showing the Staithes Sandstone, Whitby Mudstone and the western and eastern flow lobes" height="430"></a></p>
+<p><span class="small-text">Hollin Hill in 3D (Boyd et al., <em>Landslides</em>, 2021)</span></p>
+</div></div>
+<div class="fragment">
+<p><span class="alert">Same maths as today: PDE, inversion for <span class="math inline">\({\color{#B91C2E}{u(x,t)}}\)</span>, ensembles, AI emulators.</span></p>
+</div>
+<aside class="notes">
+<p><strong>39:30–41:00 · 1.5 min.</strong> Just to say what the project is about; no technical detail. Partners: BGS (who run the Hollin Hill Landslide Observatory), UKCEH and Lancaster. The idea: watch the moisture inside the slope, not only the movement on the surface, to get earlier warning. Hollin Hill is a slow-moving, clay-rich landslide with a permanent 3D electrical array. Each new set of measurements needs a new 3D inversion, and the electrodes move with the slope, so speed and honest uncertainty both matter: exactly the tools from today. Offer to talk afterwards to anyone interested in projects or PhDs in this area.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="three-ideas-to-take-away" class="slide level2">
+<h2>Three ideas to take away</h2>
+<div class="columns">
+<div class="column" style="width:33%;">
+<h3 id="make-the-invisible-visible">🔍 Make the invisible visible</h3>
+<p>Measurements + a mathematical model let us infer what we cannot see.</p>
+</div><div class="column" style="width:33%;">
+<h3 id="keep-track-of-doubt">🎲 Keep track of doubt</h3>
+<p>Inverse problems are ill-posed: many answers can fit. Probability tells us how sure to be.</p>
+</div><div class="column" style="width:33%;">
+<h3 id="make-it-fast">⚡ Make it fast</h3>
+<p>AI emulators of the physics turn hours into seconds — when they are carefully trained and tested.</p>
+</div></div>
+<p><br></p>
+<div class="fragment">
+<p><strong>The maths you are learning is exactly what is used:</strong> ODEs · PDEs · linear algebra · analysis · numerical methods · probability &amp; statistics · machine learning.</p>
+</div>
+<aside class="notes">
+<p><strong>41:00–42:00 · 1 min.</strong> Recap the three stories: body, ground, mould — one way of thinking. Point at the module list: every item appeared in this talk.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="thank-you-questions" class="slide level2 qr-end">
+<h2>Thank you! Questions?</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<p><strong>Slides, interactive demos and further reading:</strong></p>
+<p><a href="https://marco-iglesias-nottingham.github.io/talks/Maths_Enrichment/">marco-iglesias-nottingham.github.io/talks</a></p>
+<p><strong>My website:</strong> <a href="https://marco-iglesias-nottingham.github.io/my-quarto-website/">marco-iglesias-nottingham.github.io/my-quarto-website</a></p>
+<p><a href="../RTM_DeepOnet/index.html">Research talk: DeepONet for RTM</a> · <a href="https://github.com/Marco-Iglesias-Nottingham/DeepONetEKI_RTM">Code (GitHub)</a> · <a href="https://zenodo.org/records/19318311">Data (Zenodo)</a></p>
+<p><span class="caption">With thanks to collaborators in Mathematical Sciences, the Composites Research Group, BGS, UKCEH and Lancaster.</span></p>
+</div><div class="column" style="width:40%;">
+<p><img data-src="assets/qr-lecture.svg" style="width:85.0%" alt="QR code linking to the lecture webpage"></p>
+</div></div>
+<aside class="notes">
+<p><strong>42:00–50:00 · questions.</strong> Questions. Prompts if quiet: Could AI replace the physics altogether? (Not without data — and how would we know when it is wrong?) How would you choose where to put sensors? Which extra X-ray restores uniqueness in the 3×3 case?</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+
+<div class="quarto-auto-generated-content">
+<div class="footer footer-default">
+<p>Maths Enrichment Lecture · © Marco Iglesias – University of Nottingham</p>
+</div>
+</div>
+</section></section>
+    </div>
+  </div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="slides_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="slides_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/reveal-pointer/pointer.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="slides_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="slides_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'pointer': {"key":"q","color":"red","pointerSize":18,"alwaysVisible":false},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealPointer, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+    window.document.addEventListener("DOMContentLoaded", function (event) {
+      const toggleBodyColorMode = (bsSheetEl) => {
+        const mode = bsSheetEl.getAttribute("data-mode");
+        const bodyEl = window.document.querySelector("body");
+        if (mode === "dark") {
+          bodyEl.classList.add("quarto-dark");
+          bodyEl.classList.remove("quarto-light");
+        } else {
+          bodyEl.classList.add("quarto-light");
+          bodyEl.classList.remove("quarto-dark");
+        }
+      }
+      const toggleBodyColorPrimary = () => {
+        const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+        if (bsSheetEl) {
+          toggleBodyColorMode(bsSheetEl);
+        }
+      }
+      toggleBodyColorPrimary();  
+      const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+      tabsets.forEach(function(tabset) {
+        const tabby = new Tabby('#' + tabset.id);
+      });
+      const isCodeAnnotation = (el) => {
+        for (const clz of el.classList) {
+          if (clz.startsWith('code-annotation-')) {                     
+            return true;
+          }
+        }
+        return false;
+      }
+      const onCopySuccess = function(e) {
+        // button target
+        const button = e.trigger;
+        // don't keep focus
+        button.blur();
+        // flash "checked"
+        button.classList.add('code-copy-button-checked');
+        var currentTitle = button.getAttribute("title");
+        button.setAttribute("title", "Copied!");
+        let tooltip;
+        if (window.bootstrap) {
+          button.setAttribute("data-bs-toggle", "tooltip");
+          button.setAttribute("data-bs-placement", "left");
+          button.setAttribute("data-bs-title", "Copied!");
+          tooltip = new bootstrap.Tooltip(button, 
+            { trigger: "manual", 
+              customClass: "code-copy-button-tooltip",
+              offset: [0, -8]});
+          tooltip.show();    
+        }
+        setTimeout(function() {
+          if (tooltip) {
+            tooltip.hide();
+            button.removeAttribute("data-bs-title");
+            button.removeAttribute("data-bs-toggle");
+            button.removeAttribute("data-bs-placement");
+          }
+          button.setAttribute("title", currentTitle);
+          button.classList.remove('code-copy-button-checked');
+        }, 1000);
+        // clear code selection
+        e.clearSelection();
+      }
+      const getTextToCopy = function(trigger) {
+          const codeEl = trigger.previousElementSibling.cloneNode(true);
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+      }
+      const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+        text: getTextToCopy
+      });
+      clipboard.on('success', onCopySuccess);
+      if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+        // For code content inside modals, clipBoardJS needs to be initialized with a container option
+        // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+        const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+          text: getTextToCopy,
+          container: window.document.getElementById('quarto-embedded-source-code-modal')
+        });
+        clipboardModal.on('success', onCopySuccess);
+      }
+        var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+        var mailtoRegex = new RegExp(/^mailto:/);
+          var filterRegex = new RegExp('/' + window.location.host + '/');
+        var isInternal = (href) => {
+            return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+        }
+        // Inspect non-navigation links and adorn them if external
+     	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+        for (var i=0; i<links.length; i++) {
+          const link = links[i];
+          if (!isInternal(link.href)) {
+            // undo the damage that might have been done by quarto-nav.js in the case of
+            // links that we want to consider external
+            if (link.dataset.originalHref !== undefined) {
+              link.href = link.dataset.originalHref;
+            }
+          }
+        }
+      function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+        const config = {
+          allowHTML: true,
+          maxWidth: 500,
+          delay: 100,
+          arrow: false,
+          appendTo: function(el) {
+              return el.closest('section.slide') || el.parentElement;
+          },
+          interactive: true,
+          interactiveBorder: 10,
+          theme: 'light-border',
+          placement: 'bottom-start',
+        };
+        if (contentFn) {
+          config.content = contentFn;
+        }
+        if (onTriggerFn) {
+          config.onTrigger = onTriggerFn;
+        }
+        if (onUntriggerFn) {
+          config.onUntrigger = onUntriggerFn;
+        }
+          config['offset'] = [0,0];
+          config['maxWidth'] = 700;
+        window.tippy(el, config); 
+      }
+      const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+      for (var i=0; i<noterefs.length; i++) {
+        const ref = noterefs[i];
+        tippyHover(ref, function() {
+          // use id or data attribute instead here
+          let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+          try { href = new URL(href).hash; } catch {}
+          const id = href.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note) {
+            return note.innerHTML;
+          } else {
+            return "";
+          }
+        });
+      }
+      const findCites = (el) => {
+        const parentEl = el.parentElement;
+        if (parentEl) {
+          const cites = parentEl.dataset.cites;
+          if (cites) {
+            return {
+              el,
+              cites: cites.split(' ')
+            };
+          } else {
+            return findCites(el.parentElement)
+          }
+        } else {
+          return undefined;
+        }
+      };
+      var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+      for (var i=0; i<bibliorefs.length; i++) {
+        const ref = bibliorefs[i];
+        const citeInfo = findCites(ref);
+        if (citeInfo) {
+          tippyHover(citeInfo.el, function() {
+            var popup = window.document.createElement('div');
+            citeInfo.cites.forEach(function(cite) {
+              var citeDiv = window.document.createElement('div');
+              citeDiv.classList.add('hanging-indent');
+              citeDiv.classList.add('csl-entry');
+              var biblioDiv = window.document.getElementById('ref-' + cite);
+              if (biblioDiv) {
+                citeDiv.innerHTML = biblioDiv.innerHTML;
+              }
+              popup.appendChild(citeDiv);
+            });
+            return popup.innerHTML;
+          });
+        }
+      }
+    });
+    </script>
+    <script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","openEffect":"zoom","selector":".lightbox","descPosition":"bottom","loop":false});
+    (function() {
+      let previousOnload = window.onload;
+      window.onload = () => {
+        if (previousOnload) {
+          previousOnload();
+        }
+        lightboxQuarto.on('slide_before_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          const href = trigger.getAttribute('href');
+          if (href !== null) {
+            const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+            if (imgEl !== null) {
+              const srcAttr = imgEl.getAttribute("src");
+              if (srcAttr && srcAttr.startsWith("data:")) {
+                slideConfig.href = srcAttr;
+              }
+            }
+          } 
+        });
+      
+        lightboxQuarto.on('slide_after_load', (data) => {
+          const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(slideNode);
+          }
+        });
+      
+      };
+      
+    })();
+              </script>
+    
+
+</body></html>

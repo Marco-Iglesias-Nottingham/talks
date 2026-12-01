@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Different shapes, the same area</title>
+<style>
+@font-face{font-family:"Roboto";font-style:normal;font-weight:100 900;src:url("assets/fonts/roboto-latin.woff2") format("woff2");}
+
+*{box-sizing:border-box}body{margin:0;padding:18px 24px;color:#10263B;background:#F3F4F5;font:20px "Roboto",sans-serif}main{max-width:1080px;margin:auto}h2{font-size:27px;line-height:1.2;margin:0 0 8px}p{line-height:1.4;margin:8px 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:center;margin:8px 0}svg{display:block;width:100%;max-height:300px}svg text{font:19px "Segoe UI",sans-serif;fill:#405162}.total{margin:0 0 14px}.total strong{font-size:34px;color:#009BC1}label{display:block;font-weight:600}input{width:100%;margin:12px 0;accent-color:#009BC1}.ends{display:flex;justify-content:space-between;font-size:15px;color:#405162;margin-top:-7px}button{display:block;background:#10263B;color:white;border:0;padding:11px 16px;border-radius:5px;font:inherit;font-size:18px;cursor:pointer;margin-top:16px}button:focus-visible,input:focus-visible{outline:3px solid #B91C2E;outline-offset:3px}#extra{min-height:72px;font-size:18px}#extra strong{color:#B91C2E}.hint{font-size:15px;color:#405162;margin:4px 0 0}#left-fill[hidden],#divider[hidden]{display:none}@media(max-width:600px){body{padding:18px;font-size:16px}h2{font-size:21px}.layout{grid-template-columns:1fr;gap:6px;margin:8px 0}svg{max-height:230px}.total{margin-bottom:12px}.total strong{font-size:29px}button{font-size:16px;margin-top:14px}#extra{font-size:16px;min-height:70px}.hint{font-size:14px}.ends{font-size:14px}}
+</style>
+</head>
+<body><main>
+<h2>Different shapes. The same area.</h2>
+<p>We know the shaded area is ½. Does that tell us the shape?</p>
+<div class="layout">
+<svg viewBox="0 0 440 320" role="img" aria-labelledby="plot-title plot-description">
+<title id="plot-title">A changing shape with a constant total area of one half</title>
+<desc id="plot-description">Move the slider to change a rectangle into a rising or falling triangle. The total area stays the same.</desc>
+<path d="M60 24V284H380" fill="none" stroke="#405162" stroke-width="2"/>
+<path d="M60 24H380V284M60 154H380" fill="none" stroke="#CFD4D8" stroke-width="1" stroke-dasharray="5 5"/>
+<polygon id="area-fill" points="60,284 60,154 380,154 380,284" fill="#CCEBF3"/>
+<polygon id="left-fill" points="60,284 60,154 220,154 220,284" fill="#F1D2D5" hidden/>
+<path id="curve" d="M60 154L380 154" fill="none" stroke="#009BC1" stroke-width="4"/>
+<path id="divider" d="M220 24V284" fill="none" stroke="#B91C2E" stroke-width="2" stroke-dasharray="6 5" hidden/>
+<text x="43" y="290" text-anchor="end">0</text><text x="43" y="160" text-anchor="end">½</text><text x="43" y="31" text-anchor="end">1</text>
+<text x="60" y="311" text-anchor="middle">0</text><text x="220" y="311" text-anchor="middle">½</text><text x="380" y="311" text-anchor="middle">1</text>
+</svg>
+<div class="controls">
+<p class="total">Total shaded area: <strong>½</strong></p>
+<label for="shape">Change the shape</label>
+<input id="shape" type="range" min="0" max="1" step="0.05" value="0.5" aria-describedby="shape-status">
+<div class="ends" aria-hidden="true"><span>Falling</span><span>Flat</span><span>Rising</span></div>
+<p id="shape-status" class="hint" aria-live="polite">A rectangle. The total area is still ½.</p>
+<button id="measure" type="button" aria-pressed="false">Measure the left half</button>
+<div id="extra" aria-live="polite"></div>
+</div></div>
+<p class="hint">A classroom model. The extra measurement selects one shape in this straight-line family. More complicated curves could still match both areas.</p>
+</main>
+<script>
+const slider=document.querySelector('#shape'),button=document.querySelector('#measure');let measured=false;
+const tidy=n=>Number(n.toFixed(4)).toString();
+function update(){const r=Number(slider.value),l=1-r,yl=284-260*l,yr=284-260*r,leftArea=0.375-0.25*r;document.querySelector('#area-fill').setAttribute('points',`60,284 60,${yl} 380,${yr} 380,284`);document.querySelector('#left-fill').setAttribute('points',`60,284 60,${yl} 220,154 220,284`);document.querySelector('#curve').setAttribute('d',`M60 ${yl}L380 ${yr}`);const name=r===0.5?'A rectangle':r===0?'A falling triangle':r===1?'A rising triangle':r<0.5?'A falling trapezium':'A rising trapezium';document.querySelector('#shape-status').textContent=name+'. The total area is still ½.';slider.setAttribute('aria-valuetext',`${name}; left height ${tidy(l)}, right height ${tidy(r)}`);document.querySelector('#left-fill').toggleAttribute('hidden',!measured);document.querySelector('#divider').toggleAttribute('hidden',!measured);button.textContent=measured?'Hide the extra measurement':'Measure the left half';button.setAttribute('aria-pressed',String(measured));document.querySelector('#extra').innerHTML=measured?`<p><strong>Measured left-half area: ⅛ (0.125)</strong><br>Your shape: ${tidy(leftArea)}. ${r===1?'A match!':'Keep trying.'}</p>`:'';document.querySelector('#plot-description').textContent=`${name}. Left height ${tidy(l)}, right height ${tidy(r)}, total area 0.5.${measured?' Left-half area '+tidy(leftArea)+'.':''}`;}
+slider.addEventListener('input',update);button.addEventListener('click',()=>{measured=!measured;update()});update();
+</script></body></html>

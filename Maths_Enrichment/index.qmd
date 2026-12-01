@@ -1,0 +1,175 @@
+---
+title: "Making the Invisible Visible with Maths — and Faster with AI"
+subtitle: "Maths Enrichment Lecture · Marco Iglesias · School of Mathematical Sciences, University of Nottingham"
+format:
+  html:
+    css: web.css
+    toc: true
+    toc-title: On this page
+    page-layout: full
+resources:
+  - ct-scanner.html
+  - pixels.html
+  - sampling.html
+  - assets/ct/**
+  - assets/rtm/**
+  - assets/gallery/**
+  - assets/ert/**
+  - assets/qr-lecture.svg
+---
+
+<a class="launch" href="slides.html">▶ Open the slides</a>
+<a class="launch secondary" href="#build-your-own-ct-scanner">Try the CT scanner</a>
+
+How can we see inside a patient without surgery, look under a hillside without digging, or watch resin flow inside a closed mould? These are **inverse problems**: using measurements we *can* make to infer things we *cannot* see directly.
+
+This lecture starts with the mathematics of X-ray CT — an ODE, an integral and a system of linear equations — and shows why inverse problems are hard: many different answers can fit the same data. It then moves to problems governed by partial differential equations, where every prediction needs an expensive computer simulation, and shows how **AI emulators** (neural operators called DeepONets) make the inversion **hundreds of times faster**. The examples come from my research on composites manufacturing and from **INSIGHT**, a current project on monitoring landslides.
+
+*Audience: undergraduate mathematics students. No PDE course needed. 45 minutes + 5 minutes of questions.*
+
+## A tiny scanner: four pixels
+
+The scanner measures the total absorption along each row and each column. Can you find two different pictures with the same measurements? What does one extra diagonal X-ray do?
+
+<iframe class="demo" src="pixels.html" title="Interactive four-pixel CT scanner" style="height:410px"></iframe>
+
+::: {.callout-note collapse="true" title="The maths behind the puzzle"}
+With pixel width 1, each measurement is a sum of absorption coefficients: $A\mathbf u=\mathbf d$ with
+
+$$
+A=\begin{pmatrix}1&1&0&0\\0&0&1&1\\1&0&1&0\\0&1&0&1\end{pmatrix}.
+$$
+
+The first two rows add up to the same vector as the last two, so $\det A=0$ and $\operatorname{rank}A=3$. The vector $(1,-1,-1,1)^\top$ spans the null space: adding any multiple of it to the picture leaves every measurement unchanged. One diagonal ray, which crosses each square over a length $\sqrt2$ and so measures $\sqrt2\,(u_1+u_4)$, adds the missing piece of information and the picture becomes unique.
+
+**Exercise.** For a $3\times3$ image measured along rows and columns only, what is the dimension of the null space? Which extra rays make the picture unique?
+:::
+
+## Build your own CT scanner
+
+Press **Scan** and watch the measurements (the *sinogram*) and the reconstruction build up. The reconstruction is the Tikhonov solution described below; with λ = 0 it is plain least squares. Then try:
+
+- reducing the number of **directions** to 4 or 8 — where do the streaks come from?
+- adding a few percent of **noise** — a small change in the data, a big change in the picture: *instability*;
+- switching the **grid** to 256 × 256 or 512 × 512 with the same noise — finer pixels can show finer details, which the data barely see, so the noise is amplified even more;
+- then dragging **regularisation λ** — the curve under the pictures shows the error against λ: it falls and then rises again. Too little regularisation leaves noise, too much smooths the picture away;
+- switching the **penalty** between *roughness* λ‖∇u‖² and *size* λ‖u‖² — two different kinds of prior knowledge.
+
+<iframe class="demo" src="ct-scanner.html" title="Interactive CT scanner: sinogram and Tikhonov reconstruction" style="height:560px"></iframe>
+
+## The mathematics in the lecture
+
+### X-ray CT: from an ODE to an integral
+
+An X-ray of intensity $I(x)$ passing through tissue with absorption coefficient $u(x)$ satisfies the **Beer–Lambert law**
+
+$$
+\frac{\mathrm dI}{\mathrm dx}=-u(x)\,I(x)
+\quad\Longrightarrow\quad
+\log\frac{I_0}{I_L}=\int_0^Lu(x)\,\mathrm dx .
+$$
+
+Each X-ray therefore measures one **line integral** of $u$. Recovering a function from its line integrals in all directions is the *Radon transform* inversion problem (Radon, 1917). Allan Cormack and Godfrey Hounsfield shared the 1979 Nobel Prize in Physiology or Medicine for developing CT. The first patient scan took place on 1 October 1971 at Atkinson Morley Hospital in London. The standard reconstruction method, *filtered back-projection*, was found independently in radio astronomy (Bracewell and Riddle, 1967) and electron microscopy (Ramachandran and Lakshminarayanan, 1971); it is an exact inversion formula, not a regularisation method, although in practice its filter is often smoothed, which acts like one.
+
+### Well-posed and ill-posed problems
+
+Hadamard called a problem *well-posed* if a solution exists, is unique, and depends continuously on the data. Inverse problems usually fail at least one of these. The four-pixel puzzle fails uniqueness; the noise slider in the CT scanner shows a failure of stability.
+
+A two-number scanner shows why. Take $u_1=d_1$ and $0.01\,u_2=d_2$: the scanner sees $u_1$ clearly and $u_2$ only faintly. The true values $\mathbf u=(1,1)$ give perfect data $\mathbf d=(1,\,0.01)$. Add an error of $0.01$ to each measurement, $\mathbf d=(1.01,\,0.02)$, which changes the data by about 1%; solving gives $\mathbf u=(1.01,\,2)$, so $u_2$ is 100% wrong. (With a single number, relative errors would pass straight through; the trouble comes from noise of similar size in every component while the signal is tiny in the faintly seen ones.) In CT, fine details play the role of $u_2$, so inverting amplifies the noise in exactly those details.
+
+### Least squares and Tikhonov regularisation
+
+In CT the discretised Radon transform $R$ has one row per ray and one column per pixel, so it is not square, and noisy data are inconsistent. The natural first step is least squares, $\min_{\mathbf u}\|R\mathbf u-\mathbf d\|^2$, whose minimiser solves the normal equations $R^\top R\,\mathbf u=R^\top\mathbf d$. But least squares inherits the instability: noise in the fine details is amplified. Tikhonov regularisation adds a penalty,
+
+$$
+J(\mathbf u)=\|R\mathbf u-\mathbf d\|^2+\lambda\|\mathbf u\|^2,\qquad\lambda>0 .
+$$
+
+For one number, $J(u)=(a u-d)^2+\lambda u^2$ and $J'(u)=0$ gives
+
+$$
+u_\lambda=\frac{a^2}{a^2+\lambda}\cdot\frac{d}{a}.
+$$
+
+The *filter factor* $a^2/(a^2+\lambda)$ is close to 1 when the data see a component well ($a^2\gg\lambda$) and close to 0 when they barely see it ($a^2\ll\lambda$). For a matrix, the singular values of $R$ play the role of $a$. For matrices, $J'(\mathbf u)=\mathbf 0$ gives $(R^\top R+\lambda I)\mathbf u=R^\top\mathbf d$, which is invertible for every $\lambda>0$ because $\mathbf x^\top(R^\top R+\lambda I)\mathbf x=\|R\mathbf x\|^2+\lambda\|\mathbf x\|^2>0$.
+
+*How the demo computes it.* The CT scanner never forms $R$. With all angles, $R^\top R$ acts in Fourier space as division by the frequency $|\omega|$, so least squares can be computed by **filtered back-projection**: filter each row of the sinogram with the ramp $|\omega|$, then smear it back along the rays (that last step is $R^\top$, *back-projection*). Tikhonov softens the ramp: to $|\omega|/(1+\lambda'|\omega|)$ for the size penalty $\lambda\|\mathbf u\|^2$, and to $|\omega|/(1+\lambda'|\omega|^3)$ for the roughness penalty $\lambda\|\nabla u\|^2$, which removes noise more effectively. Back-projection on its own, $R^\top\mathbf d$, is the limit of very large $\lambda$ (up to scaling): stable, but blurred.
+
+*History.* A. N. Tikhonov (1906–1993) studied the stability of inverse problems in 1943 and introduced regularisation in 1963 (D. L. Phillips proposed a closely related method in 1962). Tikhonov was also a geophysicist, a co-inventor of magnetotellurics (1950), and his group built the first Soviet CT scanner in the 1980s.
+
+### When the physics is a PDE
+
+In electrical resistivity tomography (ERT) we inject current and measure voltages to infer the ground's conductivity $u(x)$; in resin transfer moulding (RTM) we measure resin pressure to infer the permeability $K(x)$ of the fibres. Both are governed by the same equation,
+
+$$
+\nabla\cdot\big(u(x)\nabla v\big)=0
+\qquad\text{and}\qquad
+\nabla\cdot\Big(\frac{K(x)}{\mu}\nabla p\Big)=0,
+$$
+
+and in RTM the resin-filled region also grows in time (a moving-boundary problem). We write all of these as $\mathbf d=\mathcal G(\mathbf u)+\boldsymbol\eta$, where evaluating $\mathcal G$ means solving the PDE numerically.
+
+### The Bayesian view and sampling
+
+With Gaussian noise of size $\gamma$, Bayes' theorem gives the posterior distribution
+
+$$
+\pi(\mathbf u\mid\mathbf d)\;\propto\;\exp\!\Big(-\tfrac{1}{2\gamma^2}\|\mathbf d-\mathcal G(\mathbf u)\|^2\Big)\;\exp\!\Big(-\tfrac{\lambda}{2\gamma^2}\|\mathbf u\|^2\Big),
+$$
+
+likelihood times prior. Its most probable point is exactly the Tikhonov solution, but the whole distribution also gives averages, error bars and the probability of a hidden anomaly.
+
+In inverse problems the unknown is really a *function* $u(x)$, and the grid is only a computational choice: refining it makes the number of unknowns grow without limit. The prior is therefore a probability distribution on functions, such as a Gaussian random field, and because there is no notion of volume in infinite dimensions, Bayes' theorem is written as the density of the posterior $\mu^{\mathbf d}$ *relative to the prior* $\mu_0$:
+
+$$
+\frac{\mathrm d\mu^{\mathbf d}}{\mathrm d\mu_0}(u)\;\propto\;\exp\!\Big(-\tfrac{1}{2\gamma^2}\|\mathbf d-\mathcal G(u)\|^2\Big).
+$$
+
+The aim is then to design methods that are defined for functions, so that they do not break down as the grid is refined. *History.* Franklin (1970) first treated ill-posed linear problems statistically in infinite dimensions, and Tarantola and Valette (1982) popularised Bayesian inversion in geophysics. Mandelbaum (1984) and Lehtinen, Päivärinta and Somersalo (1989) derived the posterior for Gaussian random functions, usually regarded as the start of infinite-dimensional Bayesian inverse problems; Kaipio and Somersalo's book (2005) made the approach computational. Stuart's *Acta Numerica* article (2010) gave a general framework for nonlinear and PDE-based problems on function space, and Cotter, Roberts, Stuart and White (2013) showed how to build sampling algorithms that keep working as the grid is refined. To use it we need samples, and $\mathbf u$ has thousands of components. The demo below shows why that is hard. It is a made-up example: the posterior is a Gaussian in $d$ unknowns, we draw only the first two (the tilted ellipse), and every other unknown is pinned down by the data to about a third of its prior range. A random walk (the Metropolis algorithm) samples it easily with $d=2$; with $d\approx50$ it rejects almost every step, because each step must stay inside the narrow good region in every direction at once. Shrinking the step helps acceptance but makes the walk crawl.
+
+<iframe class="demo" src="sampling.html" title="Interactive: a random walk sampler as the number of unknowns grows" style="height:500px"></iframe>
+
+### Ensemble Kalman inversion
+
+Ensemble Kalman inversion (EKI) moves a cloud of $J$ candidate solutions towards the data, using only evaluations of $\mathcal G$:
+
+$$
+\mathbf u_j \leftarrow \mathbf u_j + C^{u\mathcal G}\big(C^{\mathcal G\mathcal G}+\Gamma\big)^{-1}\big(\mathbf d-\mathcal G(\mathbf u_j)\big),\qquad j=1,\dots,J,
+$$
+
+where the $C$'s are sample covariances of the ensemble and $\Gamma$ is the noise covariance. Every iteration needs $J$ forward simulations — in the RTM benchmark, $J=5000$ and 12 iterations, i.e. 60,000 simulations.
+
+### DeepONet: learning the forward map
+
+EKI needs the forward map $\mathcal G$ tens of thousands of times, so we replace it by a fast **emulator** $\mathcal G_\theta\approx\mathcal G$, a neural network with parameters $\theta$. It is learned from **input–output pairs**: draw $N$ materials $u^{(1)},\dots,u^{(N)}$ from the prior, run the PDE solver once for each, and choose $\theta$ to minimise
+$$
+\frac1N\sum_{j=1}^{N}\big\|\mathcal G(u^{(j)})-\mathcal G_\theta(u^{(j)})\big\|^2 ,
+$$
+least squares again, with the network's parameters as the unknowns. The emulator is then tested on pairs it has never seen. The cost is paid once (offline); each later prediction is almost instant (online).
+
+
+A DeepONet approximates the solution operator of the PDE with a learned expansion
+
+$$
+p(x,t)\approx\sum_{k=1}^{r} b_k(K,\phi)\,\tau_k(x,t),
+$$
+
+in the spirit of separation of variables: a *branch* network produces the coefficients from the material properties, and a *trunk* network produces the basis functions of space and time. Trained once on 40,000 simulations (about 1.8 h to generate on 90 CPU cores, then about 13 h of training on 3 GPUs), it predicts pressure with about 1.2% error and the resin front with about 3.7% error on unseen cases, and replaces the PDE solver inside EKI. In the synthetic benchmark the inversion time dropped from about **160 minutes (90 CPU cores)** to **84 seconds (1 GPU)**; inversions of four laboratory experiments took under 42 seconds each. These timings exclude the one-off cost of generating training data and training the network.
+
+### INSIGHT
+
+**Intelligent Subsurface Imaging for GeoHazard Tracking** (NERC; with the British Geological Survey, UKCEH and Lancaster University) aims to turn repeated electrical measurements on landslides, such as at Hollin Hill, into timely images of changes underground. A first DeepONet emulator of the Hollin Hill simulator, tested on 500 unseen synthetic fields, had a median relative prediction error of 0.33% (95th percentile 1.1%, maximum 7.9%). Current work addresses moving terrain and electrodes, real field data, and reliable uncertainty.
+
+## Further reading
+
+- M. A. Iglesias, M. Causon, M. Y. Matveev, A. Endruweit, M. V. Tretyakov (2026). *DeepONet-accelerated Bayesian inversion for moving boundary problems.* Computer Methods in Applied Mechanics and Engineering 457, 118988. [doi:10.1016/j.cma.2026.118988](https://doi.org/10.1016/j.cma.2026.118988) · [code](https://github.com/Marco-Iglesias-Nottingham/DeepONetEKI_RTM) · [data](https://zenodo.org/records/19318311)
+- C.-H. M. Tso, M. Iglesias, P. Wilkinson, O. Kuras, J. Chambers, A. Binley (2021). *Efficient multiscale imaging of subsurface resistivity with uncertainty quantification using ensemble Kalman inversion.* Geophysical Journal International 225, 887–905. [doi:10.1093/gji/ggab013](https://doi.org/10.1093/gji/ggab013)
+- L. Lu, P. Jin, G. Pang, Z. Zhang, G. E. Karniadakis (2021). *Learning nonlinear operators via DeepONet.* Nature Machine Intelligence 3, 218–229. [doi:10.1038/s42256-021-00302-5](https://doi.org/10.1038/s42256-021-00302-5)
+- M. A. Iglesias, K. J. H. Law, A. M. Stuart (2013). *Ensemble Kalman methods for inverse problems.* Inverse Problems 29, 045001. [doi:10.1088/0266-5611/29/4/045001](https://doi.org/10.1088/0266-5611/29/4/045001)
+- For a gentle start on CT: C. L. Epstein, *Introduction to the Mathematics of Medical Imaging* (SIAM, 2008).
+
+**Research talk:** [DeepONet-accelerated Bayesian inversion for Darcy-flow moving boundary problems](../RTM_DeepOnet/index.html).
+
+## Credits
+
+Work with colleagues in the School of Mathematical Sciences and the Composites Research Group (Nottingham), the British Geological Survey, UKCEH and Lancaster University. The cat cartoon is signed TANGO. CT images and the inverse-problems gallery come from my earlier lecture *Inverse Problems: Making visible the invisible with mathematics*; RTM figures and the injection video from the DeepONet research talk; the 3D ERT figure from my inverse-problems research talk; the INSIGHT figure from the project's emulator test gallery. The CT scanner and four-pixel interactives were written for this lecture.
