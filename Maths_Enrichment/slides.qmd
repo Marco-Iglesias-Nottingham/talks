@@ -689,7 +689,7 @@ How do we build a network that takes a **function** in and gives a **function** 
 ::: {.fragment}
 **You have seen this before.** Heat equation, separation of variables:
 $$
-u(x,t)=\sum_{k=1}^{\infty} \underbrace{c_k}_{\text{from the initial data}}\;\underbrace{e^{-k^2t}\sin(kx)}_{\text{fixed basis functions}}
+p(x,t)=\sum_{k=1}^{\infty} \underbrace{c_k}_{\text{from the initial data}}\;\underbrace{e^{-k^2t}\sin(kx)}_{\text{fixed basis functions}}
 $$
 :::
 
